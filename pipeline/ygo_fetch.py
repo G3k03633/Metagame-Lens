@@ -60,7 +60,7 @@ def main():
         offset += 20
     print(f"{added} new decks, {len(decks)} cached", flush=True)
 
-    ids = sorted({i for d in decks.values() for i in d["main"] + d["extra"] + d["side"]} - set(cards))
+    ids = sorted({i for d in decks.values() for i in d["main"] + d["extra"] + d["side"]})  # all, to pick up ban list changes
     for i in range(0, len(ids), 50):
         try:
             res = get("https://db.ygoprodeck.com/api/v7/cardinfo.php?id=" + ",".join(ids[i:i + 50]))
@@ -69,10 +69,11 @@ def main():
         for c in res.get("data", []):
             imgs = c.get("card_images") or [{}]
             info = {"name": c["name"], "type": c.get("type", ""), "frame": c.get("frameType", ""), "race": c.get("race", ""),
-                    "attribute": c.get("attribute", ""), "level": c.get("level") or c.get("linkval") or 0, "img": imgs[0].get("image_url", "")}
+                    "attribute": c.get("attribute", ""), "level": c.get("level") or c.get("linkval") or 0, "img": imgs[0].get("image_url", ""),
+                    "ban": {"Forbidden": "forbidden", "Limited": "limited", "Semi-Limited": "semi"}.get((c.get("banlist_info") or {}).get("ban_tcg"), "")}
             cards[str(c["id"])] = info
             for alt in imgs:  # alternate artworks share the card but have their own passcode
-                cards.setdefault(str(alt.get("id")), info)
+                cards[str(alt.get("id"))] = info
     print(f"{len(cards)} cards known, {len(set(ids) - set(cards))} unresolved", flush=True)
     dpath.write_bytes(gzip.compress(json.dumps(decks, separators=(",", ":")).encode()))
     cpath.write_text(json.dumps(cards, separators=(",", ":")))

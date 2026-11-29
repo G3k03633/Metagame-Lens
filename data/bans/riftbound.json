@@ -1,0 +1,27 @@
+{
+  "_note": "Riftbound Standard ban list, kept by hand from Riot's announcements (no API publishes it). Add new waves with their effective date.",
+  "bans": [
+    {"name": "Called Shot", "date": "2026-03-31"},
+    {"name": "Draven, Vanquisher", "date": "2026-03-31"},
+    {"name": "Fight or Flight", "date": "2026-03-31"},
+    {"name": "Scrapheap", "date": "2026-03-31"},
+    {"name": "The Dreaming Tree", "date": "2026-03-31"},
+    {"name": "Obelisk of Power", "date": "2026-03-31"},
+    {"name": "Reaver's Row", "date": "2026-03-31"},
+    {"name": "Stealthy Pursuer", "date": "2026-07-24"},
+    {"name": "The Arena's Greatest", "date": "2026-07-24"},
+    {"name": "Aspirant's Climb", "date": "2026-07-24"},
+    {"name": "Ekko, Recurrent", "date": "2026-09-18"},
+    {"name": "Stacked Deck", "date": "2026-09-18"},
+    {"name": "Riven, Broken Blade", "date": "2026-11-23"},
+    {"name": "Zhonya's Hourglass", "date": "2026-11-23"},
+    {"name": "Stellacorn Herder", "date": "2026-11-23"},
+    {"name": "Nocturne, Horrifying", "date": "2026-11-23"},
+    {"name": "Rhasa the Sunderer", "date": "2026-11-23"},
+    {"name": "Brynhir Thundersong", "date": "2026-11-23"},
+    {"name": "Dazzling Aurora", "date": "2026-11-23"},
+    {"name": "Baited Hook", "date": "2026-11-23"},
+    {"name": "Emperor's Dais", "date": "2026-11-23"},
+    {"name": "Star Spring", "date": "2026-11-23"}
+  ]
+}

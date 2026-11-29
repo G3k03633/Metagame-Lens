@@ -39,6 +39,13 @@ The data ships as gzip in base64 text because the artifact host doesn't serve `.
 The page data files and card image sheets (`data/cards/`, about 140 MB) live in the artifact, not in git.
 `data/cards/index.json` is kept in git so daily runs can add sheets for new cards without rebuilding the rest.
 
+## Ban lists
+
+Decklists flag cards that break the current ban list. Magic legality comes from Scryfall and the
+Yu-Gi-Oh! TCG Forbidden & Limited list from YGOPRODeck, both refreshed by the pipeline. Riftbound has no
+ban API, so `data/bans/riftbound.json` is kept by hand from Riot's announcements: add each new wave with
+its effective date. Pokémon Standard has no ban list (cards leave by rotation).
+
 ## Daily refresh
 
 `pipeline/update.sh` does the whole rebuild: it pulls the newest results and rules, builds the 24 weeks

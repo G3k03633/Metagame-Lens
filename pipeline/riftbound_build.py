@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--until", required=True)
     ap.add_argument("--cards", required=True, help="Riftcodex card dump cache (refreshed every 3 days)")
     ap.add_argument("--types", required=True, help="output: card details keyed by deck card name, for site_data.py")
+    ap.add_argument("--bans", default=str(Path(__file__).resolve().parent.parent / "data" / "bans" / "riftbound.json"))
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     items = riftcodex(a.cards)
@@ -105,6 +106,10 @@ def main():
     matches = [{**m, "a": short(m["a"]), "b": short(m["b"])} for m in matches]
     matches = [m for m in matches if m["a"] in known and m["b"] in known]
     for d in decks: d.pop("legend")
+    bans = {b["name"].lower(): b["date"] for b in json.loads(Path(a.bans).read_text())["bans"]} if Path(a.bans).exists() else {}
+    for key, t in types.items():
+        date = bans.get(key.replace(" (Champion)", "").lower())
+        if date: t["ban"], t["banDate"] = "banned", date
     Path(a.types).write_text(json.dumps(types, separators=(",", ":"), ensure_ascii=False))
     out = {"format": "Riftbound", "since": a.since, "until": a.until, "events": events, "decks": decks, "matches": matches}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")

@@ -15,6 +15,14 @@ def load_json(path):
     return json.loads(re.sub(r",(\s*[\]}])", r"\1", Path(path).read_text(encoding="utf-8")))
 
 
+def ban_of(t, fmt):
+    """'banned', 'notlegal', 'forbidden', 'limited', 'semi' or '' for this card in this format."""
+    if t.get("ban"):
+        return t["ban"]
+    legal = (t.get("legal") or {}).get(fmt.lower(), "")
+    return {"banned": "banned", "not_legal": "notlegal", "restricted": "limited"}.get(legal, "")
+
+
 def top_finish(d):
     res = d.get("result") or ""
     if res in ("Top 4", "Top 8"):  # Yu-Gi-Oh! placements
@@ -69,7 +77,8 @@ def main():
            "archs": [[n, arch_colors[n].most_common(1)[0][0]] for n in archs],
            "cards": cards,
            "meta": [[(types.get(c) or {}).get("type", ""), (types.get(c) or {}).get("cost", ""), (types.get(c) or {}).get("cmc", 0), (types.get(c) or {}).get("colors", ""),
-                     (types.get(c) or {}).get("set", "") + (" " + str((types.get(c) or {}).get("number", "")) if (types.get(c) or {}).get("number") else "") or str((types.get(c) or {}).get("id", ""))] for c in cards],
+                     (types.get(c) or {}).get("set", "") + (" " + str((types.get(c) or {}).get("number", "")) if (types.get(c) or {}).get("number") else "") or str((types.get(c) or {}).get("id", "")),
+                     ban_of(types.get(c) or {}, raw["format"]), (types.get(c) or {}).get("banDate", "")] for c in cards],
            "lands": [i for i, c in enumerate(cards) if c in land_names],
            "players": players, "results": results, "events": events, "decks": decks, "matches": matches}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")

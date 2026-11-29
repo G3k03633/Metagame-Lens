@@ -45,7 +45,7 @@ def main():
         fr = c.get("frame", "")
         group = "Extra Deck" if any(x in fr for x in EXTRA) else c.get("type", "")
         types[c["name"]] = {"type": f"{group} — {c.get('type', '')}{' · ' + c['race'] if c.get('race') else ''}", "cost": "",
-                            "cmc": c.get("level") or 0, "colors": "", "img": c.get("img", ""), "id": i}
+                            "cmc": c.get("level") or 0, "colors": "", "img": c.get("img", ""), "id": i, "ban": c.get("ban", "")}
     Path(a.types).write_text(json.dumps(types, separators=(",", ":"), ensure_ascii=False))
     out = {"format": "Yu-Gi-Oh! TCG", "since": a.since, "until": a.until, "events": events, "decks": decks, "matches": []}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
