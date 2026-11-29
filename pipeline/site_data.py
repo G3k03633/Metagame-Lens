@@ -1,0 +1,76 @@
+"""Pack build.py output into the compact file the page loads.
+
+Usage: python3 -I site_data.py --raw ../data/modern.raw.json --rules <MTGOFormatData repo> --out ../data/modern.json
+"""
+import argparse, json, re
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+TYPES = {"league": 0, "challenge": 1, "paper": 2, "mtgo-other": 3}
+BASICS = {"Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes"}
+
+
+def load_json(path):
+    return json.loads(re.sub(r",(\s*[\]}])", r"\1", Path(path).read_text(encoding="utf-8")))
+
+
+def top_finish(d):
+    if d["type"] == "league":
+        return True
+    m = re.match(r"^(\d+)(st|nd|rd|th) Place", d.get("result") or "")
+    return bool(m) and int(m[1]) <= 8
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", required=True)
+    ap.add_argument("--rules", required=True)
+    ap.add_argument("--types", help="card_types.json from card_types.py; marks lands by type line")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    raw = json.loads(Path(a.raw).read_text(encoding="utf-8"))
+    land_names = {c["Name"] for c in load_json(Path(a.rules) / "Formats" / "card_colors.json")["Lands"]} | BASICS
+    if a.types and Path(a.types).exists():
+        types = json.loads(Path(a.types).read_text(encoding="utf-8"))
+        land_names |= {n for n, t in types.items() if "Land" in (t.get("type") or "").split(" // ")[0]}
+    else:
+        types = {}
+
+    arch_count = Counter(d["archetype"] for d in raw["decks"])
+    archs = [n for n, _ in arch_count.most_common()]
+    arch_ix = {n: i for i, n in enumerate(archs)}
+    arch_colors = defaultdict(Counter)
+    for d in raw["decks"]:
+        arch_colors[d["archetype"]][d["colors"]] += 1
+
+    cards, card_ix, players, player_ix, results, result_ix = [], {}, [], {}, [], {}
+    def ix(table, index, key):
+        if key not in index:
+            index[key] = len(table); table.append(key)
+        return index[key]
+
+    decks = []
+    for d in raw["decks"]:
+        rec = d["record"] or [0, 0, 0]
+        flat = lambda lst: [v for cnt, name in lst for v in (ix(cards, card_ix, name), cnt)]
+        decks.append([d["event"], arch_ix[d["archetype"]], ix(players, player_ix, d["player"]), ix(results, result_ix, d.get("result") or ""),
+                      rec[0], rec[1], 1 if top_finish(d) else 0, {"rule": 0, "fallback": 1}.get(d["matched"], 2), flat(d["main"]), flat(d["side"])])
+    events = [[e["date"], TYPES[e["type"]], e["name"]] for e in raw["events"]]
+    matches = []
+    for m in raw["matches"]:
+        g1, g2 = m["games"][0], m["games"][1]
+        matches.append([m["event"], arch_ix[m["a"]], arch_ix[m["b"]], 1 if g1 > g2 else 2 if g2 > g1 else 0])
+    out = {"format": raw["format"], "end": raw["until"], "built": date.today().isoformat(),
+           "source": "MTGO and Melee results via MTGODecklistCache (Jiliac fork); archetypes from MTGOFormatData",
+           "archs": [[n, arch_colors[n].most_common(1)[0][0]] for n in archs],
+           "cards": cards,
+           "meta": [[(types.get(c) or {}).get("type", ""), (types.get(c) or {}).get("cost", ""), (types.get(c) or {}).get("cmc", 0), (types.get(c) or {}).get("colors", "")] for c in cards],
+           "lands": [i for i, c in enumerate(cards) if c in land_names],
+           "players": players, "results": results, "events": events, "decks": decks, "matches": matches}
+    Path(a.out).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(decks)} decks, {len(archs)} archetypes, {len(cards)} cards, {len(matches)} matches -> {Path(a.out).stat().st_size/1e6:.2f} MB")
+
+
+if __name__ == "__main__":
+    main()

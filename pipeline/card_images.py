@@ -1,0 +1,89 @@
+"""Download small card images from Scryfall and pack them into sprite sheets for the page.
+
+Usage: python3 -I card_images.py --raw ../data/modern.raw.json ../data/pauper.raw.json ... \
+           --cache <image cache dir> --out ../data/cards
+Writes sheet-NN.jpg files (10 x 10 cards each, 244 x 340 px per card) and index.json,
+which maps each card name to [sheet, slot]. The page shows a drawn tile for any card missing here.
+"""
+import argparse, json, time, urllib.request, urllib.parse
+from io import BytesIO
+from pathlib import Path
+from PIL import Image
+
+UA = {"User-Agent": "MetagameLens/0.1", "Accept": "application/json"}
+COLS, ROWS = 10, 10
+W, H = 244, 340  # downscaled from Scryfall "normal" (488 x 680): sharp at tile size, readable in the pop-up
+
+
+def fetch_json(url, body=None):
+    req = urllib.request.Request(url, data=body, headers={**UA, **({"Content-Type": "application/json"} if body else {})})
+    return json.load(urllib.request.urlopen(req, timeout=30))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", nargs="+", required=True)
+    ap.add_argument("--cache", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    cache, out = Path(a.cache), Path(a.out)
+    cache.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
+
+    # Cards ordered by how often they appear, so the most used cards share the first sheets.
+    counts = {}
+    for p in a.raw:
+        for d in json.loads(Path(p).read_text(encoding="utf-8"))["decks"]:
+            for _, n in d["main"] + d["side"]:
+                counts[n] = counts.get(n, 0) + 1
+    names = sorted(counts, key=lambda n: -counts[n])
+
+    urls_path = cache / "urls.json"
+    urls = json.loads(urls_path.read_text()) if urls_path.exists() else {}
+    todo = [n for n in names if n not in urls]
+    print(f"{len(names)} cards, {len(todo)} need image links")
+    for i in range(0, len(todo), 75):
+        chunk = todo[i:i + 75]
+        res = fetch_json("https://api.scryfall.com/cards/collection", json.dumps({"identifiers": [{"name": n.split(" // ")[0]} for n in chunk]}).encode())
+        found = {}
+        for c in res.get("data", []):
+            iu = c.get("image_uris") or (c.get("card_faces") or [{}])[0].get("image_uris") or {}
+            found[c["name"]] = found[c["name"].split(" // ")[0]] = iu.get("small", "")
+        for n in chunk:
+            urls[n] = found.get(n) or found.get(n.split(" // ")[0]) or ""
+        time.sleep(0.12)
+    urls_path.write_text(json.dumps(urls))
+
+    have = []
+    for n in names:
+        u = urls.get(n)
+        if not u: continue
+        f = cache / (urllib.parse.quote(n, safe="") + ".jpg")
+        if not f.exists():
+            try:
+                data = urllib.request.urlopen(urllib.request.Request(u.replace("/small/", "/normal/"), headers=UA), timeout=30).read()
+                Image.open(BytesIO(data)).convert("RGB").resize((W, H), Image.LANCZOS).save(f, quality=85)
+                time.sleep(0.05)
+            except Exception as e:
+                print("skip", n, e); continue
+        have.append((n, f))
+    print(f"{len(have)} images available")
+
+    index = {}
+    per = COLS * ROWS
+    for s in range(0, len(have), per):
+        sheet = Image.new("RGB", (W * COLS, H * ROWS), (20, 20, 20))
+        for j, (n, f) in enumerate(have[s:s + per]):
+            try:
+                im = Image.open(f).convert("RGB").resize((W, H))
+            except Exception:
+                continue
+            sheet.paste(im, ((j % COLS) * W, (j // COLS) * H))
+            index[n] = [s // per, j]
+        sheet.save(out / f"sheet-{s // per:02d}.jpg", quality=74, optimize=True, progressive=True)
+    (out / "index.json").write_text(json.dumps({"cols": COLS, "rows": ROWS, "cards": index}, separators=(",", ":")))
+    total = sum(p.stat().st_size for p in out.glob("sheet-*.jpg"))
+    print(f"{len(index)} cards in {len(list(out.glob('sheet-*.jpg')))} sheets, {total / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

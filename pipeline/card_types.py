@@ -1,0 +1,46 @@
+"""Fetch type line, mana cost, mana value and colors from Scryfall for every card in a raw build, cached in a JSON file.
+
+Usage: python3 -I card_types.py --raw ../data/modern.raw.json --cache ../data/card_types.json
+Uses the /cards/collection endpoint (75 names per request) and waits between requests,
+as Scryfall's API guidelines ask.
+"""
+import argparse, json, time, urllib.request
+from pathlib import Path
+
+HEADERS = {"User-Agent": "MetagameLens/0.1", "Accept": "application/json", "Content-Type": "application/json"}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", required=True)
+    ap.add_argument("--cache", required=True)
+    a = ap.parse_args()
+    cache = json.loads(Path(a.cache).read_text()) if Path(a.cache).exists() else {}
+    cache = {k: v for k, v in cache.items() if isinstance(v, dict)}  # drop the older type-only entries
+    raw = json.loads(Path(a.raw).read_text(encoding="utf-8"))
+    names = sorted({n for d in raw["decks"] for _, n in d["main"] + d["side"]} - set(cache))
+    print(f"{len(names)} cards to look up")
+    for i in range(0, len(names), 75):
+        chunk = names[i:i + 75]
+        body = json.dumps({"identifiers": [{"name": n.split(" // ")[0]} for n in chunk]}).encode()
+        req = urllib.request.Request("https://api.scryfall.com/cards/collection", data=body, headers=HEADERS)
+        res = json.load(urllib.request.urlopen(req, timeout=30))
+        found = {}
+        for c in res.get("data", []):
+            face = (c.get("card_faces") or [{}])[0]
+            info = {"type": c.get("type_line") or face.get("type_line", ""),
+                    "cost": c.get("mana_cost") if c.get("mana_cost") is not None else face.get("mana_cost", ""),
+                    "cmc": c.get("cmc", 0),
+                    "colors": "".join(x for x in "WUBRG" if x in (c.get("colors") if c.get("colors") is not None else face.get("colors", [])))}
+            found[c["name"]] = info
+            found[c["name"].split(" // ")[0]] = info
+        for n in chunk:
+            cache[n] = found.get(n) or found.get(n.split(" // ")[0]) or {}
+        time.sleep(0.12)
+    Path(a.cache).write_text(json.dumps(cache, indent=0, sort_keys=True), encoding="utf-8")
+    missing = [n for n, t in cache.items() if not t.get("type")]
+    print(f"cached {len(cache)} cards, {len(missing)} not found: {missing[:8]}")
+
+
+if __name__ == "__main__":
+    main()

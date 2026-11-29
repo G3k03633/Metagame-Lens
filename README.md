@@ -1,0 +1,47 @@
+# Metagame Lens
+
+A private Magic: The Gathering metagame explorer for Modern, Pauper and Standard.
+
+- **Metagame:** field share, trends, win rates with 95% intervals, top-finish conversion and matchups.
+- **Cards:** most played main deck and sideboard cards, sideboard purposes, card win rates.
+- **Decks:** average decklists, every decklist with spiciness ratings, card pop-ups, sample hands and export.
+- **Deck of the Week:** biggest riser, overperformer, breakout brew and new cards breaking out.
+
+The site is a single page (`index.html`) that loads compact data files from `data/`.
+
+## Data sources
+
+- Tournament results: [MTGODecklistCache](https://github.com/Jiliac/MTGODecklistCache) (Jiliac's fork): MTGO Challenges and 5-0 leagues, plus paper events from Melee and GetPaird.
+- Archetype rules: [MTGOFormatData](https://github.com/Jiliac/MTGOFormatData).
+- Card types, mana costs and images: [Scryfall](https://scryfall.com).
+
+Card images are © Wizards of the Coast. This site is for private use.
+
+## Rebuilding the data
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/Jiliac/MTGODecklistCache cache
+git -C cache sparse-checkout set --no-cone "Tournaments/*/2026/*/*/*modern*" "Tournaments/*/2026/*/*/*pauper*" "Tournaments/*/2026/*/*/*standard*"
+git clone --depth 1 https://github.com/Jiliac/MTGOFormatData rules
+
+cd pipeline
+for F in Modern Pauper Standard; do
+  f=$(echo $F | tr A-Z a-z)
+  python3 -I build.py --decks ../cache --rules ../rules --format $F --since 2026-06-08 --until 2026-11-22 --out ../data/$f.raw.json
+  python3 -I card_types.py --raw ../data/$f.raw.json --cache ../data/card_types.json
+  python3 -I site_data.py --raw ../data/$f.raw.json --rules ../rules --types ../data/card_types.json --out ../data/$f.json
+  gzip -9 -k -f ../data/$f.json && base64 -w0 ../data/$f.json.gz > ../data/$f.gz.b64.txt
+done
+python3 -I card_images.py --raw ../data/*.raw.json --cache /tmp/card-images --out ../data/cards
+```
+
+The data ships as gzip in base64 text because the artifact host doesn't serve `.gz` files.
+Card image sheets (`data/cards/`, about 140 MB) are rebuilt by `card_images.py` and aren't kept in git.
+
+| Script | What it does |
+|---|---|
+| `pipeline/classify.py` | Applies MTGOFormatData archetype rules to a decklist |
+| `pipeline/build.py` | Reads tournament files for one format and date range, cleans card names, classifies decks |
+| `pipeline/card_types.py` | Looks up type line, mana cost and colors on Scryfall (cached in `data/card_types.json`) |
+| `pipeline/site_data.py` | Packs a build into the compact file the page loads |
+| `pipeline/card_images.py` | Downloads card images and packs them into sprite sheets |
