@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Daily data refresh: rebuilds the last 24 weeks of Modern, Pauper and Standard data.
+# Daily data refresh: rebuilds Magic (Modern, Pauper, Standard), Pokémon and Yu-Gi-Oh! data.
 # Usage: pipeline/update.sh [work dir]   (run from anywhere; default work dir /tmp/mlens)
-# Leaves fresh data/*.gz.b64.txt, data/card_types.json and any new data/cards sheets in the repo.
+# Leaves fresh data/*.gz.b64.txt, updated card caches and any new data/cards sheets in the repo.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="${1:-/tmp/mlens}"
@@ -32,4 +32,25 @@ for F in Modern Pauper Standard; do
 done
 python3 -I -u card_images.py --append --raw ../data/modern.raw.json ../data/pauper.raw.json ../data/standard.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
-echo "Done: data through $UNTIL"
+
+# Pokémon: Limitless online events with 64+ players. Only new tournaments are fetched (cached in data/cache/ptcg).
+TODAY=$(date -u +%F)
+PT_SINCE=$(date -u -d "$TODAY -167 days" +%F); [ "$PT_SINCE" \< "2026-09-06" ] && PT_SINCE=2026-09-06
+python3 -I -u pokemon_fetch.py --cache ../data/cache/ptcg --since "$PT_SINCE" | tail -3
+PT_UNTIL=$(date -u -d "$TODAY -1 day" +%F)
+python3 -I -u pokemon_build.py --cache ../data/cache/ptcg --since "$PT_SINCE" --until "$PT_UNTIL" --cards ../data/ptcg_cards.json --out ../data/ptcg.raw.json | grep -v retrying | tail -4
+python3 -I site_data.py --raw ../data/ptcg.raw.json --types ../data/ptcg_cards.json --out ../data/ptcg.json
+gzip -9 -k -f ../data/ptcg.json && base64 -w0 ../data/ptcg.json.gz > ../data/ptcg.gz.b64.txt
+
+# Yu-Gi-Oh!: YGOPRODeck tournament top cuts (cached in data/cache/ygo).
+YG_SINCE=$(date -u -d "$TODAY -167 days" +%F)
+python3 -I -u ygo_fetch.py --cache ../data/cache/ygo --since "$YG_SINCE"
+python3 -I ygo_build.py --cache ../data/cache/ygo --since "$YG_SINCE" --until "$TODAY" --types ../data/ygo_cards.json --out ../data/ygo.raw.json
+python3 -I site_data.py --raw ../data/ygo.raw.json --types ../data/ygo_cards.json --out ../data/ygo.json
+gzip -9 -k -f ../data/ygo.json && base64 -w0 ../data/ygo.json.gz > ../data/ygo.gz.b64.txt
+
+python3 -I -u card_images.py --append --urls ../data/ptcg_cards.json --prefix "ptcg:" --raw ../data/ptcg.raw.json \
+  --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
+python3 -I -u card_images.py --append --urls ../data/ygo_cards.json --prefix "ygo:" --raw ../data/ygo.raw.json \
+  --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
+echo "Done: Magic data through $UNTIL, Pokémon through $PT_UNTIL, Yu-Gi-Oh! through $TODAY"

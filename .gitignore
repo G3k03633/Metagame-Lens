@@ -3,6 +3,8 @@ data/*.raw.json
 data/modern.json
 data/pauper.json
 data/standard.json
+data/ptcg.json
+data/ygo.json
 data/*.json.gz
 data/cards/*
 !data/cards/index.json

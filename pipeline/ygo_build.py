@@ -1,0 +1,56 @@
+"""Turn cached YGOPRODeck tournament decks into the raw build format used by site_data.py.
+
+Usage: python3 -I ygo_build.py --cache ../data/cache/ygo --since 2026-06-08 --until 2026-11-28 \
+           --types ../data/ygo_cards.json --out ../data/ygo.raw.json
+Only top-cut decklists are published, with no match records, so the site shows share and card data
+for Yu-Gi-Oh! but not win rates or matchups. The Extra Deck is kept in the main list and grouped by type.
+"""
+import argparse, gzip, json
+from collections import Counter
+from pathlib import Path
+
+PLACE = {"Winner": "1st Place", "Runner-Up": "2nd Place"}
+EXTRA = ("fusion", "synchro", "xyz", "link")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cache", required=True)
+    ap.add_argument("--since", required=True)
+    ap.add_argument("--until", required=True)
+    ap.add_argument("--types", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    decks_in = json.loads(gzip.decompress((Path(a.cache) / "decks.json.gz").read_bytes()))
+    cards = json.loads((Path(a.cache) / "cards.json").read_text())
+    name = lambda i: cards.get(i, {}).get("name") or f"Unknown card {i}"
+
+    events, ev_ix, decks = [], {}, []
+    for k, d in sorted(decks_in.items(), key=lambda kv: kv[1]["date"]):
+        if not (a.since <= d["date"] <= a.until): continue
+        key = (d["event"], d["date"])
+        if key not in ev_ix:
+            ev_ix[key] = len(events)
+            etype = "league" if "regional" in (d["event"] or "").lower() else "challenge"  # shown as Regionals / Majors
+            events.append({"id": len(events), "name": d["event"], "date": d["date"], "type": etype, "url": f"https://ygoprodeck.com/deck/{k}", "decks": 0})
+        e = ev_ix[key]; events[e]["decks"] += 1
+        count = lambda ids: [[n, name(i)] for i, n in Counter(ids).items()]
+        decks.append({"event": e, "date": d["date"], "type": events[e]["type"], "player": d["player"] or "",
+                      "result": PLACE.get(d["placement"], d["placement"] or ""), "record": [0, 0, 0],
+                      "archetype": d["name"], "colors": "", "matched": "rule",
+                      "main": count(d["main"]) + count(d["extra"]), "side": count(d["side"])})
+    # Card details in the shape site_data.py expects
+    types = {}
+    for i, c in cards.items():
+        fr = c.get("frame", "")
+        group = "Extra Deck" if any(x in fr for x in EXTRA) else c.get("type", "")
+        types[c["name"]] = {"type": f"{group} — {c.get('type', '')}{' · ' + c['race'] if c.get('race') else ''}", "cost": "",
+                            "cmc": c.get("level") or 0, "colors": "", "img": c.get("img", ""), "id": i}
+    Path(a.types).write_text(json.dumps(types, separators=(",", ":"), ensure_ascii=False))
+    out = {"format": "Yu-Gi-Oh! TCG", "since": a.since, "until": a.until, "events": events, "decks": decks, "matches": []}
+    Path(a.out).write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"{len(events)} events, {len(decks)} decks")
+
+
+if __name__ == "__main__":
+    main()

@@ -25,6 +25,8 @@ def main():
     ap.add_argument("--raw", nargs="+", required=True)
     ap.add_argument("--cache", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--urls", help="JSON file mapping card name -> {img: url} (Pokémon/Yu-Gi-Oh! card files) instead of Scryfall")
+    ap.add_argument("--prefix", default="", help="index key prefix for this game, e.g. ptcg: or ygo:")
     ap.add_argument("--append", action="store_true",
                     help="keep the existing index.json in --out and only add sheets for cards it lacks (daily updates)")
     a = ap.parse_args()
@@ -37,6 +39,7 @@ def main():
         for d in json.loads(Path(p).read_text(encoding="utf-8"))["decks"]:
             for _, n in d["main"] + d["side"]:
                 counts[n] = counts.get(n, 0) + 1
+    counts = {a.prefix + n: k for n, k in counts.items()}
     names = sorted(counts, key=lambda n: -counts[n])
     old = {}
     if a.append and (out / "index.json").exists():
@@ -46,7 +49,10 @@ def main():
 
     urls_path = cache / "urls.json"
     urls = json.loads(urls_path.read_text()) if urls_path.exists() else {}
-    todo = [n for n in names if n not in urls]
+    if a.urls:
+        given = json.loads(Path(a.urls).read_text(encoding="utf-8"))
+        urls.update({a.prefix + k: (v.get("img") or "") for k, v in given.items()})
+    todo = [] if a.urls else [n for n in names if n not in urls]
     print(f"{len(names)} cards, {len(todo)} need image links")
     for i in range(0, len(todo), 75):
         chunk = todo[i:i + 75]
@@ -67,7 +73,8 @@ def main():
         f = cache / (urllib.parse.quote(n, safe="") + ".jpg")
         if not f.exists():
             try:
-                data = urllib.request.urlopen(urllib.request.Request(u.replace("/small/", "/normal/"), headers=UA), timeout=30).read()
+                src = u.replace("cards.scryfall.io/small/", "cards.scryfall.io/normal/")
+                data = urllib.request.urlopen(urllib.request.Request(src, headers=UA), timeout=30).read()
                 Image.open(BytesIO(data)).convert("RGB").resize((W, H), Image.LANCZOS).save(f, quality=85)
                 time.sleep(0.05)
             except Exception as e:

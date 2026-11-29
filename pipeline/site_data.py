@@ -16,7 +16,10 @@ def load_json(path):
 
 
 def top_finish(d):
-    if d["type"] == "league":
+    res = d.get("result") or ""
+    if res in ("Top 4", "Top 8"):  # Yu-Gi-Oh! placements
+        return True
+    if d["type"] == "league" and res in ("", "5-0"):  # MTGO 5-0 league lists
         return True
     m = re.match(r"^(\d+)(st|nd|rd|th) Place", d.get("result") or "")
     return bool(m) and int(m[1]) <= 8
@@ -25,12 +28,12 @@ def top_finish(d):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
-    ap.add_argument("--rules", required=True)
+    ap.add_argument("--rules", help="MTGOFormatData repo (Magic only; supplies land names)")
     ap.add_argument("--types", help="card_types.json from card_types.py; marks lands by type line")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     raw = json.loads(Path(a.raw).read_text(encoding="utf-8"))
-    land_names = {c["Name"] for c in load_json(Path(a.rules) / "Formats" / "card_colors.json")["Lands"]} | BASICS
+    land_names = ({c["Name"] for c in load_json(Path(a.rules) / "Formats" / "card_colors.json")["Lands"]} | BASICS) if a.rules else set()
     if a.types and Path(a.types).exists():
         types = json.loads(Path(a.types).read_text(encoding="utf-8"))
         land_names |= {n for n, t in types.items() if "Land" in (t.get("type") or "").split(" // ")[0]}
@@ -65,7 +68,8 @@ def main():
            "source": "MTGO and Melee results via MTGODecklistCache (Jiliac fork); archetypes from MTGOFormatData",
            "archs": [[n, arch_colors[n].most_common(1)[0][0]] for n in archs],
            "cards": cards,
-           "meta": [[(types.get(c) or {}).get("type", ""), (types.get(c) or {}).get("cost", ""), (types.get(c) or {}).get("cmc", 0), (types.get(c) or {}).get("colors", "")] for c in cards],
+           "meta": [[(types.get(c) or {}).get("type", ""), (types.get(c) or {}).get("cost", ""), (types.get(c) or {}).get("cmc", 0), (types.get(c) or {}).get("colors", ""),
+                     (types.get(c) or {}).get("set", "") + (" " + str((types.get(c) or {}).get("number", "")) if (types.get(c) or {}).get("number") else "") or str((types.get(c) or {}).get("id", ""))] for c in cards],
            "lands": [i for i, c in enumerate(cards) if c in land_names],
            "players": players, "results": results, "events": events, "decks": decks, "matches": matches}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
