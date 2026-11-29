@@ -1217,7 +1217,7 @@ function renderDotw(){
   const riser=list=>list.filter(c=>c.lastWk>=2&&c.base4>0).sort((x,y)=>y.lastWk/y.base4-x.lastWk/x.base4)[0];
   const card=(G().side?riser(cardStats(r,"sb").map(c=>({...c,sb:true}))):null)||riser(cardStats(r,"main"));
   const br=r.real?realBreakout(r):BREAKOUT[r.fk];
-  const archive=[22,21,20,19,18,17].map(k=>({k,p:pick(k)}));
+  const archive=[22,21,20,19,18,17].map(k=>({k,p:pick(k)})).filter(x=>x.p);
   $("#v-dotw").innerHTML=`<div class="dotw">
     <section class="panel hero">
       <span class="eyebrow">Deck of the Week · ${r.F.label} · ${wk(23)}</span>
