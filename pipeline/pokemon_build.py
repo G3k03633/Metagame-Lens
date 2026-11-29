@@ -17,6 +17,10 @@ def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')} Place"
 
 
+def limitless_img(st, num):
+    return f"https://limitlesstcg.nyc3.digitaloceanspaces.com/tpci/{st}/{st}_{num.zfill(3) if num.isdigit() else num}_R_EN_SM.png"
+
+
 def _query(keys, prints):
     q = " OR ".join(f'(set.ptcgoCode:{prints[k][1]} number:{prints[k][2]})' for k in keys)
     url = "https://api.pokemontcg.io/v2/cards?pageSize=250&select=name,supertype,subtypes,types,images,set,number&q=" + urllib.parse.quote(q)
@@ -34,7 +38,7 @@ def lookup_cards(prints, cards_path):
     Cards the API returned no match for are marked "missing" and not asked about again; cards whose
     lookup failed with a server error are left out of the cache so the next run retries them."""
     cards = json.loads(Path(cards_path).read_text()) if Path(cards_path).exists() else {}
-    todo = [k for k in prints if k not in cards or (not cards[k].get("img") and not cards[k].get("missing"))]
+    todo = [k for k in prints if k not in cards or ((not cards[k].get("img") or cards[k].get("src") == "limitless") and not cards[k].get("missing"))]
     print(f"{len(todo)} cards to look up", flush=True)
     for i in range(0, len(todo), 10):
         chunk = todo[i:i + 10]
@@ -54,10 +58,14 @@ def lookup_cards(prints, cards_path):
                 kind = {"pokemon": "Pokémon", "trainer": "Trainer", "energy": "Energy"}[sec]
                 basic = sec == "energy" and name.replace("Basic ", "").replace(" Energy", "") in ENERGY
                 cards[k] = {"type": f"{kind}{' — Basic' if basic else ''}", "cost": "", "cmc": 0, "colors": "", "img": "", "set": st, "number": num, "missing": True}
+    for k, (name, st, num, sec) in prints.items():  # no image from the API: use Limitless' scan of the same printing
+        c = cards.get(k)
+        if c is not None and (not c.get("img") or "images.pokemontcg.io" not in c["img"]) and st and num:
+            c["img"], c["src"] = limitless_img(st, num), "limitless"
     for k, (name, st, num, sec) in prints.items():  # anything still unknown gets a basic entry for this build
         if k not in cards:
             kind = {"pokemon": "Pokémon", "trainer": "Trainer", "energy": "Energy"}[sec]
-            cards[k] = {"type": kind, "cost": "", "cmc": 0, "colors": "", "img": "", "set": st, "number": num}
+            cards[k] = {"type": kind, "cost": "", "cmc": 0, "colors": "", "img": limitless_img(st, num) if st and num else "", "set": st, "number": num, "src": "limitless"}
     Path(cards_path).write_text(json.dumps(cards, separators=(",", ":"), ensure_ascii=False))
     print(f"{sum(1 for k in prints if cards[k].get('img'))} of {len(prints)} cards have details", flush=True)
     return cards
