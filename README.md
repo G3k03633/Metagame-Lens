@@ -36,7 +36,14 @@ python3 -I card_images.py --raw ../data/*.raw.json --cache /tmp/card-images --ou
 ```
 
 The data ships as gzip in base64 text because the artifact host doesn't serve `.gz` files.
-Card image sheets (`data/cards/`, about 140 MB) are rebuilt by `card_images.py` and aren't kept in git.
+The page data files and card image sheets (`data/cards/`, about 140 MB) live in the artifact, not in git.
+`data/cards/index.json` is kept in git so daily runs can add sheets for new cards without rebuilding the rest.
+
+## Daily refresh
+
+`pipeline/update.sh` does the whole rebuild: it pulls the newest results and rules, builds the 24 weeks
+ending on the newest tournament day, updates the card-type cache and adds image sheets for new cards.
+A Claude scheduled task runs it every day, republishes the artifact and commits the cache updates.
 
 | Script | What it does |
 |---|---|
@@ -44,4 +51,5 @@ Card image sheets (`data/cards/`, about 140 MB) are rebuilt by `card_images.py` 
 | `pipeline/build.py` | Reads tournament files for one format and date range, cleans card names, classifies decks |
 | `pipeline/card_types.py` | Looks up type line, mana cost and colors on Scryfall (cached in `data/card_types.json`) |
 | `pipeline/site_data.py` | Packs a build into the compact file the page loads |
-| `pipeline/card_images.py` | Downloads card images and packs them into sprite sheets |
+| `pipeline/card_images.py` | Downloads card images and packs them into sprite sheets (`--append` adds only new cards) |
+| `pipeline/update.sh` | Runs the full daily refresh |

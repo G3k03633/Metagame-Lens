@@ -25,6 +25,8 @@ def main():
     ap.add_argument("--raw", nargs="+", required=True)
     ap.add_argument("--cache", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--append", action="store_true",
+                    help="keep the existing index.json in --out and only add sheets for cards it lacks (daily updates)")
     a = ap.parse_args()
     cache, out = Path(a.cache), Path(a.out)
     cache.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
@@ -36,6 +38,11 @@ def main():
             for _, n in d["main"] + d["side"]:
                 counts[n] = counts.get(n, 0) + 1
     names = sorted(counts, key=lambda n: -counts[n])
+    old = {}
+    if a.append and (out / "index.json").exists():
+        old = json.loads((out / "index.json").read_text())["cards"]
+        names = [n for n in names if n not in old]
+        print(f"append mode: {len(old)} cards already packed")
 
     urls_path = cache / "urls.json"
     urls = json.loads(urls_path.read_text()) if urls_path.exists() else {}
@@ -68,8 +75,9 @@ def main():
         have.append((n, f))
     print(f"{len(have)} images available")
 
-    index = {}
+    index = dict(old)
     per = COLS * ROWS
+    first = (max(v[0] for v in old.values()) + 1) if old else 0
     for s in range(0, len(have), per):
         sheet = Image.new("RGB", (W * COLS, H * ROWS), (20, 20, 20))
         for j, (n, f) in enumerate(have[s:s + per]):
@@ -78,8 +86,9 @@ def main():
             except Exception:
                 continue
             sheet.paste(im, ((j % COLS) * W, (j // COLS) * H))
-            index[n] = [s // per, j]
-        sheet.save(out / f"sheet-{s // per:02d}.jpg", quality=74, optimize=True, progressive=True)
+            index[n] = [first + s // per, j]
+        sheet.save(out / f"sheet-{first + s // per:02d}.jpg", quality=74, optimize=True, progressive=True)
+        print(f"wrote sheet-{first + s // per:02d}.jpg")
     (out / "index.json").write_text(json.dumps({"cols": COLS, "rows": ROWS, "cards": index}, separators=(",", ":")))
     total = sum(p.stat().st_size for p in out.glob("sheet-*.jpg"))
     print(f"{len(index)} cards in {len(list(out.glob('sheet-*.jpg')))} sheets, {total / 1e6:.1f} MB")

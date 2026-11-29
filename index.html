@@ -559,7 +559,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 
   <section class="notes">
     <h2>About this prototype</h2>
-    <p>The site uses real results: MTGO Challenges and 5-0 league lists, plus paper events from Melee and GetPaird, collected by the community MTGODecklistCache project (Jiliac's fork). Archetypes come from the MTGOFormatData rules, and card details from Scryfall. All three formats use real results from Jun 8 to Nov 22, 2026.</p>
+    <p>The site uses real results: MTGO Challenges and 5-0 league lists, plus paper events from Melee and GetPaird, collected by the community MTGODecklistCache project (Jiliac's fork). Archetypes come from the MTGOFormatData rules, and card details from Scryfall. All three formats use real results from the last 24 weeks, refreshed daily.</p>
     <p>Matchups only come from rounds where both players' decklists are public, mostly paper events and Challenge top 8s. The proven-players filter doesn't apply to matchups.</p>
   </section>
 </div>
@@ -781,7 +781,7 @@ function renderControls(){
 
 function renderSummary(r){
   const start=weekDate(24-r.N),end=new Date(END.getTime()+6*864e5);
-  $("#summary").innerHTML=`<span><b>${r.F.label}</b> · ${fmtDate(start)} – ${fmtDate(end)}, 2026</span><span><b>${nf(r.decks)}</b> ${state.top?"top-finishing decklists":"decklists"}</span>${r.proven?`<span>from <b>${nf(r.players)}</b> proven players (${proText()} in the last 2 months)</span>`:""}<span><b>${nf(r.totalMatches)}</b> matches</span><span>${r.real?`Real results through ${fmtDate(end)}, 2026`:"Updated Nov 28, 2026"}</span>`;
+  $("#summary").innerHTML=`<span><b>${r.F.label}</b> · ${fmtDate(start)} – ${fmtDate(end)}, ${end.getUTCFullYear()}</span><span><b>${nf(r.decks)}</b> ${state.top?"top-finishing decklists":"decklists"}</span>${r.proven?`<span>from <b>${nf(r.players)}</b> proven players (${proText()} in the last 2 months)</span>`:""}<span><b>${nf(r.totalMatches)}</b> matches</span><span>${r.real?`Real results through ${fmtDate(end)}, ${end.getUTCFullYear()}`:"Updated Nov 28, 2026"}</span>`;
 }
 
 function sparkSvg(vals,color){

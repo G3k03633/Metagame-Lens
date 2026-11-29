@@ -4,5 +4,8 @@ data/modern.json
 data/pauper.json
 data/standard.json
 data/*.json.gz
-data/cards/
+data/cards/*
+!data/cards/index.json
+# The page data files change every day; they live in the artifact, not in git
+data/*.gz.b64.txt
 __pycache__/
