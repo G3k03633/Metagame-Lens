@@ -12,7 +12,8 @@ from PIL import Image
 
 UA = {"User-Agent": "MetagameLens/0.1", "Accept": "application/json"}
 COLS, ROWS = 10, 10
-W, H = 244, 340  # downscaled from Scryfall "normal" (488 x 680): sharp at tile size, readable in the pop-up
+W, H = 244, 340  # cached size; sheets are written at SHEET_W x SHEET_H
+SHEET_W, SHEET_H, QUALITY = 210, 293, 62  # matches repack_images.py
 
 
 def fetch_json(url, body=None):
@@ -86,15 +87,15 @@ def main():
     per = COLS * ROWS
     first = (max(v[0] for v in old.values()) + 1) if old else 0
     for s in range(0, len(have), per):
-        sheet = Image.new("RGB", (W * COLS, H * ROWS), (20, 20, 20))
+        sheet = Image.new("RGB", (SHEET_W * COLS, SHEET_H * ROWS), (20, 20, 20))
         for j, (n, f) in enumerate(have[s:s + per]):
             try:
-                im = Image.open(f).convert("RGB").resize((W, H))
+                im = Image.open(f).convert("RGB").resize((SHEET_W, SHEET_H), Image.LANCZOS)
             except Exception:
                 continue
-            sheet.paste(im, ((j % COLS) * W, (j // COLS) * H))
+            sheet.paste(im, ((j % COLS) * SHEET_W, (j // COLS) * SHEET_H))
             index[n] = [first + s // per, j]
-        sheet.save(out / f"sheet-{first + s // per:02d}.jpg", quality=74, optimize=True, progressive=True)
+        sheet.save(out / f"sheet-{first + s // per:02d}.jpg", quality=QUALITY, optimize=True, progressive=True)
         print(f"wrote sheet-{first + s // per:02d}.jpg")
     (out / "index.json").write_text(json.dumps({"cols": COLS, "rows": ROWS, "cards": index}, separators=(",", ":")))
     total = sum(p.stat().st_size for p in out.glob("sheet-*.jpg"))
