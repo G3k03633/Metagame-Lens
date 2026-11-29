@@ -46,6 +46,13 @@ Yu-Gi-Oh! TCG Forbidden & Limited list from YGOPRODeck, both refreshed by the pi
 ban API, so `data/bans/riftbound.json` is kept by hand from Riot's announcements: add each new wave with
 its effective date. Pokémon Standard has no ban list (cards leave by rotation).
 
+## Rotation
+
+`data/rotation.json` holds the next rotation for Magic Standard and Pokémon Standard (date, label, whether it's
+confirmed, and the sets leaving). Update it when a rotation is announced. For Magic, `mtg_rotation.py` asks
+Scryfall which Standard cards have no printing in a set that stays, so reprints aren't flagged. For Pokémon,
+a card is flagged when every printing seen in decklists is from a leaving set.
+
 ## Daily refresh
 
 `pipeline/update.sh` does the whole rebuild: it pulls the newest results and rules, builds the 24 weeks

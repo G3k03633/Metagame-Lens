@@ -1,0 +1,7 @@
+{
+  "_note": "Upcoming rotations, kept by hand. Update when a rotation is announced or happens.",
+  "standard": {"date": "2027-01-29", "label": "Standard rotation with Nauctis: The Sunken Realm", "confirmed": true,
+               "leaving": ["woe", "lci", "mkm", "otj", "big", "blb", "dsk"]},
+  "ptcg": {"date": "2027-04-10", "label": "Expected H regulation mark rotation", "confirmed": false,
+           "leaving": ["TEF", "TWM", "SFA", "SCR", "SSP", "PRE"]}
+}

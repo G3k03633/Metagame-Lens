@@ -79,7 +79,7 @@ def main():
     ap.add_argument("--cards", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    events, decks, matches, prints = [], [], [], {}
+    events, decks, matches, prints, seen_sets = [], [], [], {}, {}
     for f in sorted(Path(a.cache).glob("*.json.gz")):
         d = json.loads(gzip.decompress(f.read_bytes()))
         t = d["tournament"]; day = t["date"][:10]
@@ -95,6 +95,7 @@ def main():
                 for c in dl.get(sec) or []:
                     key = f"{c['name']} {c.get('set', '')}".strip() if sec == "pokemon" else c["name"]
                     prints.setdefault(key, (c["name"], c.get("set", ""), str(c.get("number", "")), sec))
+                    seen_sets.setdefault(key, set()).add(c.get("set", ""))
                     main_.append([c["count"], key])
                     if sec == "energy":
                         e = c["name"].replace("Basic ", "").replace(" Energy", "")
@@ -117,7 +118,10 @@ def main():
             w = p.get("winner")
             games = [1, 0] if w == p1 else [0, 1] if w == p2 else [0, 0]
             matches.append({"event": eid, "round": p.get("round"), "a": arch_of[p1], "b": arch_of[p2], "games": games})
-    lookup_cards(prints, a.cards)
+    cards = lookup_cards(prints, a.cards)
+    for k, sets in seen_sets.items():  # every printing seen in lists, for rotation (a reprint in a newer set keeps a card legal)
+        cards[k]["sets"] = sorted(x for x in sets if x)
+    Path(a.cards).write_text(json.dumps(cards, separators=(",", ":"), ensure_ascii=False))
     out = {"format": "Pokémon Standard", "since": a.since, "until": a.until, "events": events, "decks": decks, "matches": matches}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     print(f"{len(events)} events, {len(decks)} decks, {len(matches)} matches")

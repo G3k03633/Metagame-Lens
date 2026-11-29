@@ -22,11 +22,12 @@ SINCE=$(date -u -d "$UNTIL -167 days" +%F)
 echo "Building $SINCE .. $UNTIL"
 
 cd "$REPO/pipeline"
+python3 -I mtg_rotation.py --rotation ../data/rotation.json --out ../data/rotation_mtg.json || echo "rotation lookup failed; keeping the previous list"
 for F in Modern Pauper Standard; do
   f=$(echo "$F" | tr 'A-Z' 'a-z')
   python3 -I build.py --decks "$WORK/cache" --rules "$WORK/rules" --format "$F" --since "$SINCE" --until "$UNTIL" --out "../data/$f.raw.json" | head -4
   python3 -I card_types.py --raw "../data/$f.raw.json" --cache ../data/card_types.json | head -1
-  python3 -I site_data.py --raw "../data/$f.raw.json" --rules "$WORK/rules" --types ../data/card_types.json --out "../data/$f.json"
+  python3 -I site_data.py --raw "../data/$f.raw.json" --rules "$WORK/rules" --types ../data/card_types.json --rotation ../data/rotation.json --rotation-names ../data/rotation_mtg.json --out "../data/$f.json"
   gzip -9 -k -f "../data/$f.json"
   base64 -w0 "../data/$f.json.gz" > "../data/$f.gz.b64.txt"
 done
@@ -39,7 +40,7 @@ PT_SINCE=$(date -u -d "$TODAY -167 days" +%F); [ "$PT_SINCE" \< "2026-09-06" ] &
 python3 -I -u pokemon_fetch.py --cache ../data/cache/ptcg --since "$PT_SINCE" | tail -3
 PT_UNTIL=$(date -u -d "$TODAY -1 day" +%F)
 python3 -I -u pokemon_build.py --cache ../data/cache/ptcg --since "$PT_SINCE" --until "$PT_UNTIL" --cards ../data/ptcg_cards.json --out ../data/ptcg.raw.json | grep -v retrying | tail -4
-python3 -I site_data.py --raw ../data/ptcg.raw.json --types ../data/ptcg_cards.json --out ../data/ptcg.json
+python3 -I site_data.py --raw ../data/ptcg.raw.json --types ../data/ptcg_cards.json --rotation ../data/rotation.json --out ../data/ptcg.json
 gzip -9 -k -f ../data/ptcg.json && base64 -w0 ../data/ptcg.json.gz > ../data/ptcg.gz.b64.txt
 
 # Yu-Gi-Oh!: YGOPRODeck tournament top cuts (cached in data/cache/ygo).

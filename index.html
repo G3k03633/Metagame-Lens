@@ -500,6 +500,13 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .banwarn{margin:0 16px 12px;padding:8px 12px;border-radius:8px;font-size:13px;background:color-mix(in oklab,var(--neg) 12%,var(--surface));box-shadow:inset 3px 0 0 var(--neg)}
 .ctile.banned{outline:3px solid var(--neg);outline-offset:-1px}
 .ct-ban{position:absolute;right:5px;top:5px;z-index:1;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--neg);border-radius:4px;padding:2px 5px;box-shadow:0 1px 3px rgb(0 0 0 / .5)}
+/* rotation */
+.rottag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);background:color-mix(in oklab,var(--s4) 35%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--s4) 70%,var(--surface));border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;white-space:nowrap;font-family:var(--font-body)}
+.rotwarn{margin:0 16px 12px;padding:8px 12px;border-radius:8px;font-size:13px;background:color-mix(in oklab,var(--s4) 16%,var(--surface));box-shadow:inset 3px 0 0 var(--s4)}
+.ctile.rotating{outline:3px solid var(--s4);outline-offset:-1px}
+.ct-rot{position:absolute;right:5px;top:5px;z-index:1;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1a1300;background:var(--s4);border-radius:4px;padding:2px 5px;box-shadow:0 1px 3px rgb(0 0 0 / .5)}
+.rotstat b{color:var(--ink)}
+.summary .rotnote{color:var(--ink);background:color-mix(in oklab,var(--s4) 22%,var(--surface));border-radius:6px;padding:1px 8px;font-weight:500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -845,7 +852,8 @@ function renderControls(){
 function renderSummary(r){
   const start=weekDate(24-r.N),end=new Date(END.getTime()+6*864e5);
   const thin=r.real&&r.decks<1000?`<span class="thin" title="Few results in this window, so shares can swing a lot">⚠ Small sample: ${nf(r.decks)} decks. Try a longer window.</span>`:"";
-  $("#summary").innerHTML=thin+`<span><b>${r.F.label}</b> · ${fmtDate(start)} – ${fmtDate(end)}, ${end.getUTCFullYear()}</span><span><b>${nf(r.decks)}</b> ${state.top?"top-finishing decklists":"decklists"}</span>${r.proven?`<span>from <b>${nf(r.players)}</b> proven players (${proText()} in the last 2 months)</span>`:""}${r.noWR?"":`<span><b>${nf(r.totalMatches)}</b> matches</span>`}<span>${r.real?`Real results through ${fmtDate(end)}, ${end.getUTCFullYear()}`:"Updated Nov 28, 2026"}</span>`;
+  const ri=r.real&&REAL&&REAL.rotation,rd=ri&&new Date(ri.date+"T00:00:00Z"),rnote=ri&&rd>new Date(END.getTime()+7*DAY)?`<span class="rotnote" title="${esc(ri.label)}">↻ ${ri.confirmed?"Rotation "+fmtDate(rd)+", "+ri.date.slice(0,4):"Rotation expected around "+rd.toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"})}. Cards leaving are marked.</span>`:"";
+  $("#summary").innerHTML=thin+rnote+`<span><b>${r.F.label}</b> · ${fmtDate(start)} – ${fmtDate(end)}, ${end.getUTCFullYear()}</span><span><b>${nf(r.decks)}</b> ${state.top?"top-finishing decklists":"decklists"}</span>${r.proven?`<span>from <b>${nf(r.players)}</b> proven players (${proText()} in the last 2 months)</span>`:""}${r.noWR?"":`<span><b>${nf(r.totalMatches)}</b> matches</span>`}<span>${r.real?`Real results through ${fmtDate(end)}, ${end.getUTCFullYear()}`:"Updated Nov 28, 2026"}</span>`;
 }
 
 function sparkSvg(vals,color){
@@ -969,7 +977,7 @@ function prepReal(d){
   const endDay=Math.round(Date.parse(d.end+"T00:00:00Z")/DAY);
   d.lands.forEach(i=>LANDSET.add(d.cards[i]));
   d.endDay=endDay;
-  d.metaByName=new Map(d.cards.map((c,i)=>[c,{type:d.meta?.[i]?.[0]||"",cost:d.meta?.[i]?.[1]||"",cmc:d.meta?.[i]?.[2]||0,colors:d.meta?.[i]?.[3]||"",code:d.meta?.[i]?.[4]||"",ban:d.meta?.[i]?.[5]||"",banDate:d.meta?.[i]?.[6]||""}]));
+  d.metaByName=new Map(d.cards.map((c,i)=>[c,{type:d.meta?.[i]?.[0]||"",cost:d.meta?.[i]?.[1]||"",cmc:d.meta?.[i]?.[2]||0,colors:d.meta?.[i]?.[3]||"",code:d.meta?.[i]?.[4]||"",ban:d.meta?.[i]?.[5]||"",banDate:d.meta?.[i]?.[6]||"",rot:d.meta?.[i]?.[7]||""}]));
   d.ev=d.events.map(([date,t,name])=>({date,day:Math.round(Date.parse(date+"T00:00:00Z")/DAY),type:TYPE_NAMES[t],name}));
   const pairs=f=>{const o=[];for(let i=0;i<f.length;i+=2)o.push([f[i],f[i+1]]);return o};
   d.dk=d.decks.map(([e,a,p,res,w,l,top,m,main,side],idx)=>{const ev=d.ev[e];return{idx,e,a,p,res:d.results[res],w,l,top:!!top,m,main:pairs(main),side:pairs(side),L:main.length>0,type:ev.type,day:ev.day,wk:23-Math.floor((endDay-ev.day)/7)}}).filter(k=>k.wk>=0&&k.type!=="mtgo-other");
@@ -1090,7 +1098,7 @@ function realRogue(r){
 }
 function rogueHtml(r){
   const x=realRogue(r);if(!x)return`<section class="panel rogue"><div class="phead"><h2>Rogue Deck of the Week</h2></div><p class="samplenote" style="padding:0 16px 16px;margin:0">No rarely played deck has won an event in the last few weeks.</p></section>`;
-  const cfg=G(),cols=grouped(x.main).map(([g2,cs])=>`<div><h3>${g2} · ${cs.reduce((t,c)=>t+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${esc(n)}</span>${banTag(n,x.date,k)}</li>`).join("")}</ul></div>`).join("")
+  const cfg=G(),cols=grouped(x.main).map(([g2,cs])=>`<div><h3>${g2} · ${cs.reduce((t,c)=>t+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${esc(n)}</span>${banTag(n,x.date,k)}${rotTag(n)}</li>`).join("")}</ul></div>`).join("")
     +(x.side.size?`<div><h3>${cfg.sideName} · ${total(x.side)}</h3><ul>${[...x.side].sort((a,b)=>b[1]-a[1]).map(([n,k])=>`<li><span class="num">${k}</span><span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${esc(n)}</span></li>`).join("")}</ul></div>`:"");
   const text=[...grouped(x.main).flatMap(([,cs])=>cs).map(([n,k])=>`${k} ${deckName(n)}`),...(x.side.size?["",...[...x.side].map(([n,k])=>`${k} ${deckName(n)}`)]:[])].join("\n");
   const how=x.league?`went 5-0 in an MTGO league`:`won ${esc(x.event)}`;
@@ -1142,7 +1150,7 @@ function renderCardTable(r){
   const max=Math.max(...CS.map(c=>c.pct));
   const th=(k,l,cls="")=>`<th class="${cls}"><button data-csort="${k}" data-active="${key===k}" aria-label="Sort by ${l}">${l}${key===k?(dir<0?" ↓":" ↑"):""}</button></th>`;
   $("#cards-table").innerHTML=`<thead><tr><th class="rank">#</th><th>Card</th>${th("pct","Decks")}${th("avg","Avg","r c-avg")}${th("delta","Δ","r c-delta")}${th("wr","Win rate","r")}<th class="c-trend">12 wks</th>${sb?'<th class="c-tag">Purpose</th>':""}</tr></thead><tbody>`+
-    (list.length?list.map(c=>`<tr data-card="${esc(c.name)}" tabindex="0" aria-selected="${c.name===state.card}"><td class="rank num">${CS.indexOf(c)+1}</td><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${banTag(c.name)}</td><td><div class="decks"><span class="num">${pct(c.pct)}</span>${segbar(c,max)}</div></td><td class="r num c-avg">${c.avg.toFixed(1)}</td><td class="r num c-delta">${r.noPrev?'<span class="muted">–</span>':dlt(c.delta)}</td><td class="r"><div class="wrcell"><span class="num">${c.n>=100?pct(c.wr*100):'<span class="muted">–</span>'}</span><span class="c-ci">${c.n>=100?ciSvg(c.wr,c.ci):""}</span></div></td><td class="c-trend">${sparkSvg(c.spark,"var(--ink-2)")}</td>${sb?`<td class="c-tag"><span class="tag">${c.tag}</span></td>`:""}</tr>`).join("")
+    (list.length?list.map(c=>`<tr data-card="${esc(c.name)}" tabindex="0" aria-selected="${c.name===state.card}"><td class="rank num">${CS.indexOf(c)+1}</td><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${banTag(c.name)}${rotTag(c.name)}</td><td><div class="decks"><span class="num">${pct(c.pct)}</span>${segbar(c,max)}</div></td><td class="r num c-avg">${c.avg.toFixed(1)}</td><td class="r num c-delta">${r.noPrev?'<span class="muted">–</span>':dlt(c.delta)}</td><td class="r"><div class="wrcell"><span class="num">${c.n>=100?pct(c.wr*100):'<span class="muted">–</span>'}</span><span class="c-ci">${c.n>=100?ciSvg(c.wr,c.ci):""}</span></div></td><td class="c-trend">${sparkSvg(c.spark,"var(--ink-2)")}</td>${sb?`<td class="c-tag"><span class="tag">${c.tag}</span></td>`:""}</tr>`).join("")
     :`<tr><td colspan="8" class="muted">No cards match “${esc(state.q)}”. Try part of the name.</td></tr>`)+"</tbody>";
 }
 function renderCardDetail(r){
@@ -1196,7 +1204,7 @@ function openCard(n){const m=cardMeta(n),st=imgStyle(n);let ctx="";
       ${mc||sc2?`<button class="linkbtn" data-cardfilter="${esc(n)}">Show ${esc(a.name)} lists with this card</button>`:""}`}
   else if(CS&&CS.length){const c=CS.find(x=>x.name===n);if(c)ctx=`<div class="cm-stats"><span><b>${pct(c.pct)}</b> of ${R.F.label} decks</span><span><b>${c.avg.toFixed(1)}</b> average copies</span></div>`}
   $("#cm-body").innerHTML=`${st?`<div class="cm-img" style="${st}" role="img" aria-label="${esc(n)}"></div>`:`<div class="cm-img fallback">${tile(n,1)}</div>`}
-    <div class="cm-info"><h3 id="cm-title">${esc(n)}</h3>${m.cost?`<span class="cm-cost">${costHtml(m.cost)}</span>`:""}<p class="muted">${esc(m.type||"")}</p>${(()=>{const b=banInfo(n);return b?`<p class="banwarn" style="margin:0">${esc(b.title)}.</p>`:""})()}${ctx}</div>`;
+    <div class="cm-info"><h3 id="cm-title">${esc(n)}</h3>${m.cost?`<span class="cm-cost">${costHtml(m.cost)}</span>`:""}<p class="muted">${esc(m.type||"")}</p>${(()=>{const b=banInfo(n);return b?`<p class="banwarn" style="margin:0">${esc(b.title)}.</p>`:""})()}${(()=>{const r=rotInfo(n);return r?`<p class="rotwarn" style="margin:0">${esc(r.title)}.</p>`:""})()}${ctx}</div>`;
   lastFocus=document.activeElement;$("#cardmodal").hidden=false;hideTip();setTimeout(()=>$("#cm-close").focus(),20)}
 function closeCard(){$("#cardmodal").hidden=true;if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(_){}}
 function filterByCard(n){state.listCard=n;state.listShow=10;state.deckList="avg";renderDecks(R);$("#browser").scrollIntoView({behavior:smooth(),block:"start"})}
@@ -1355,7 +1363,7 @@ function renderDecks(r){
   const avgDist=Math.round(lists.reduce((s,L)=>s+L.dist,0)/(lists.length||1));
   $("#v-decks").innerHTML=`
   <section class="panel dpick"><div class="picker" role="group" aria-label="Archetype">${r.rows.map(x=>`<button data-pick="${x.id}" aria-pressed="${x.id===a.id}">${pips(x.c)}${x.short}</button>`).join("")}${r.real&&r.moreArch>0?`<button class="morepick" data-morearch="1">+ ${Math.min(14,r.moreArch)} more</button>`:""}</div>
-    <div class="dtitle"><h2>${pips(a.c)}${a.name}</h2><div class="dstats"><span><b>${pct(a.share)}</b> of field</span>${r.noWR?"":`<span><b>${pct(a.wr*100)}</b> win rate</span>`}<span><b>${nf(a.listN??a.lists)}</b> ${G().partialLists?"published ":""}lists</span><span>Typical list is <b>${SPICE_TIERS[clamp(SPICE_TIERS.findIndex(t=>avgDist<=t[1]),0,3)][0].toLowerCase()}</b> (${avgDist} cards off the average)</span></div></div></section>
+    <div class="dtitle"><h2>${pips(a.c)}${a.name}</h2><div class="dstats"><span><b>${pct(a.share)}</b> of field</span>${r.noWR?"":`<span><b>${pct(a.wr*100)}</b> win rate</span>`}<span><b>${nf(a.listN??a.lists)}</b> ${G().partialLists?"published ":""}lists</span><span>Typical list is <b>${SPICE_TIERS[clamp(SPICE_TIERS.findIndex(t=>avgDist<=t[1]),0,3)][0].toLowerCase()}</b> (${avgDist} cards off the average)</span>${(()=>{const lr=listRot(avgM,avgS);return lr.copies?`<span class="rotstat">Rotation: <b>${lr.copies}</b> of ${total(avgM)+total(avgS)} average-list cards leave</span>`:""})()}</div></div></section>
   <div class="grid deckgrid">
     <section class="panel" id="dlpanel"></section>
     <section class="panel" id="browser"></section>
@@ -1364,7 +1372,7 @@ function renderDecks(r){
     <div class="ctools">${cfg.side?`<button class="toggle" id="dk-sb" aria-pressed="${state.dkSb}"><span class="sw"></span>${cfg.sideName} only</button>`:""}${cfg.res?`<button class="toggle" id="dk-nl" aria-pressed="${state.dkNoLands}"><span class="sw"></span>Hide ${cfg.resLabel}</button>`:""}${neSeg()}<span class="muted" style="font-size:12px">${sorted.length} of ${cards.length} cards</span></div>
     ${r.noWR?`<p class="samplenote" style="padding:0 16px 10px;margin:0">Only top-cut decklists are published for this game, without match records, so there are no card win rates.</p>`:`<div class="perf"><div><span class="lbl">Highest win rate when played</span><div class="pchips">${best.length?best.map(chip).join(""):'<span class="muted">Nothing stands out yet</span>'}</div></div><div><span class="lbl">Lowest win rate when played</span><div class="pchips">${worst.length?worst.map(chip).join(""):'<span class="muted">Nothing stands out yet</span>'}</div></div></div>`}
     <div class="scroll"><table class="meta ptab"><thead><tr>${th("name","Card")}${th("pNow","Lists","r")}${th("avg","Avg","r c-avg")}${r.noWR?"":th("wrW","With","r")+th("wrWo","Without","r c-wo")+th("diff","Difference","r")}</tr></thead><tbody>
-    ${sorted.map(c=>`<tr class="${c.small&&!c.every?"dim":""} cardrow" data-filtercard="${esc(c.name)}" tabindex="0" aria-selected="${state.listCard===c.name}"><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${boardTag(c.board)}${banTag(c.name)}</td><td class="r num">${Math.round(c.pNow)}%</td><td class="r num c-avg">${c.avg.toFixed(1)}</td>${r.noWR?"":`<td class="r num">${pct(c.wrW*100)}</td>
+    ${sorted.map(c=>`<tr class="${c.small&&!c.every?"dim":""} cardrow" data-filtercard="${esc(c.name)}" tabindex="0" aria-selected="${state.listCard===c.name}"><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${boardTag(c.board)}${banTag(c.name)}${rotTag(c.name)}</td><td class="r num">${Math.round(c.pNow)}%</td><td class="r num c-avg">${c.avg.toFixed(1)}</td>${r.noWR?"":`<td class="r num">${pct(c.wrW*100)}</td>
       ${c.every?`<td class="r muted c-wo">–</td><td class="r muted">In every list</td>`:`<td class="r num c-wo">${pct(c.wrWo*100)}</td><td class="r"><span class="wrcell">${c.small?'<span class="muted" title="Fewer than 40 matches on one side">small sample</span>':dlt(c.diff)}${diffSvg(c.small?0:c.diff)}</span></td>`}`}</tr>`).join("")}
     </tbody></table></div>
     <div class="tfoot">Cards in every list can't be compared, and cards with under ${MIN_N} matches on either side are greyed out. A gap of a couple of points within a single archetype is a hint, not proof.</div></section>
@@ -1388,7 +1396,7 @@ let CARDIMG=null;
 async function loadCardImages(){try{const res=await fetch("data/cards/index.json");if(res.ok)CARDIMG=await res.json()}catch(e){console.warn("Card images unavailable",e)}}
 function imgStyle(n){const pre=G().img,e=CARDIMG&&(CARDIMG.cards[pre+n]||CARDIMG.cards[pre+n.split(" // ")[0]]);if(!e)return null;const [sh,j]=e,c=CARDIMG.cols,rw=CARDIMG.rows;
   return`background-image:url(data/cards/sheet-${String(sh).padStart(2,"0")}.jpg);background-size:${c*100}% ${rw*100}%;background-position:${(j%c)/(c-1)*100}% ${Math.floor(j/c)/(rw-1)*100}%`}
-function tile(n,k,extra=""){const bi=banInfo(n);if(bi&&bi.hard)extra+=" banned";const st=imgStyle(n);if(st)return`<div class="ctile pic${extra}" data-pop="${esc(n)}" style="${st}" role="img" aria-label="${esc(n)}${k>1?", "+k+" copies":""}" title="${esc(n)}${bi&&bi.hard?" · "+esc(bi.text):""}">${k>1?`<b class="ct-k">${k}</b>`:""}${bi&&bi.hard?`<span class="ct-ban">${esc(bi.kind==="notlegal"?"Not legal":bi.kind==="forbidden"?"Forbidden":"Banned")}</span>`:""}</div>`;
+function tile(n,k,extra=""){const bi=banInfo(n),ri=!(bi&&bi.hard)&&rotInfo(n);if(bi&&bi.hard)extra+=" banned";else if(ri)extra+=" rotating";const st=imgStyle(n);if(st)return`<div class="ctile pic${extra}" data-pop="${esc(n)}" style="${st}" role="img" aria-label="${esc(n)}${k>1?", "+k+" copies":""}" title="${esc(n)}${bi&&bi.hard?" · "+esc(bi.text):""}">${k>1?`<b class="ct-k">${k}</b>`:""}${bi&&bi.hard?`<span class="ct-ban">${esc(bi.kind==="notlegal"?"Not legal":bi.kind==="forbidden"?"Forbidden":"Banned")}</span>`:ri?`<span class="ct-rot" title="${esc(ri.title)}">Rotating</span>`:""}</div>`;
   const m=cardMeta(n);return`<div class="ctile${extra}" data-pop="${esc(n)}" style="--fc:${frameOf(n)}" title="${esc(n)}"><div class="ct-top">${k>1?`<b class="ct-k">${k}</b>`:""}<span class="ct-name">${esc(n)}</span><span class="ct-cost">${costHtml(m.cost)}</span></div><div class="ct-art"><span>${esc((m.type||"").split(" // ")[0].split(" — ")[0])}</span></div><div class="ct-type">${esc((m.type||"").split(" // ")[0])}</div></div>`}
 function currentList(){const D=DECK;if(state.deckList==="avg")return{key:"avg",title:"Average list",main:D.avgM,sb:D.avgS,avg:true};const L=D.lists.find(x=>x.key===state.deckList);return{...L,title:L.event}}
 const isRes=n=>!!G().res&&groupOf(n)===G().res;
@@ -1399,6 +1407,13 @@ function banInfo(n,date){const m=cardMeta(n);if(!m.ban)return null;
   const label={banned:"Banned",forbidden:"Forbidden",notlegal:"Not legal",limited:"Limited",semi:"Semi-limited"}[m.ban]||"Banned";
   return{kind:m.ban,hard:["banned","forbidden","notlegal"].includes(m.ban),limit:BAN_LIMIT[m.ban],later,
     text:later?`${label} on ${when}`:when?`${label} since ${when}`:label,title:later?`Legal when this list was played; ${label.toLowerCase()} from ${when}`:`${label} in the current format${when?" since "+when:""}`}}
+/* Upcoming rotation for a card in the current format (Magic Standard, Pokémon Standard). */
+function rotInfo(n){const m=cardMeta(n);if(!m.rot||!REAL||!REAL.rotation)return null;const ri=REAL.rotation,d=new Date(m.rot+"T00:00:00Z");
+  if(d<new Date(END.getTime()+7*DAY))return null;
+  const when=ri.confirmed?fmtDate(d):d.toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
+  return{date:d,short:ri.confirmed?`Rotates ${when}`:`Expected to rotate ${when}`,title:`${ri.label}${ri.confirmed?"":" (not yet confirmed)"}: leaves the format ${ri.confirmed?"on":"around"} ${ri.confirmed?fmtDate(d)+", "+d.getUTCFullYear():when}`}}
+const rotTag=n=>{const r=rotInfo(n);return r&&!(banInfo(n)||{}).hard?` <span class="rottag" title="${esc(r.title)}">${esc(r.short)}</span>`:""};
+function listRot(main,sb){const out=[];let k=0;for(const m of [main,sb])m&&m.forEach((c,n)=>{if(rotInfo(n)){out.push(n);k+=c}});return{names:[...new Set(out)],copies:k}}
 function banTag(n,date,k){const b=banInfo(n,date);if(!b)return"";const over=b.limit&&k>b.limit;
   if(!b.hard&&!over&&k!==undefined)return` <span class="bantag soft" title="${esc(b.title)}">${b.kind==="limited"?"1":"2"} max</span>`;
   return` <span class="bantag${b.later?" later":""}" title="${esc(b.title)}">${b.hard?esc(b.text):`Over limit (${b.limit} max)`}</span>`}
@@ -1443,8 +1458,8 @@ function renderDeckPanel(){
       const col=(G,cs,sb)=>`<div class="vcol"><h3>${G} · ${cs.reduce((s,c)=>s+c[1],0)}</h3><div class="stack">${cs.map(([n,k])=>tile(n,k,(!L.avg&&L.off&&L.off.has(n))?" off":"")).join("")}</div></div>`;
       body=`<div class="visual">${grouped(L.main).map(([G,cs])=>col(G,cs)).join("")}${G().side?`<div class="vcol sbcol"><h3>${G().sideName} · ${total(L.sb)}</h3><div class="stack">${[...L.sb.entries()].sort((x,y)=>y[1]-x[1]).map(([n,k])=>tile(n,k,(!L.avg&&L.off&&L.off.has(n))?" off":"")).join("")}</div></div>`:""}</div>`;
     }else{
-      body=`<div class="dl">${grouped(L.main).map(([G,cs])=>`<div><h3>${G} · ${cs.reduce((s,c)=>s+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgM)}</span>${banTag(n,L.date,k)}<span class="lcost">${costHtml(cardMeta(n).cost)}</span></li>`).join("")}</ul></div>`).join("")}
-        ${G().side?`<div><h3>${G().sideName} · ${total(L.sb)}</h3><ul>${[...L.sb.entries()].sort((x,y)=>y[1]-x[1]).map(([n,k])=>`<li><span class="num">${k}</span><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgS)}</span>${banTag(n,L.date,k)}</li>`).join("")}</ul></div>`:""}</div>`;
+      body=`<div class="dl">${grouped(L.main).map(([G,cs])=>`<div><h3>${G} · ${cs.reduce((s,c)=>s+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgM)}</span>${banTag(n,L.date,k)}${rotTag(n)}<span class="lcost">${costHtml(cardMeta(n).cost)}</span></li>`).join("")}</ul></div>`).join("")}
+        ${G().side?`<div><h3>${G().sideName} · ${total(L.sb)}</h3><ul>${[...L.sb.entries()].sort((x,y)=>y[1]-x[1]).map(([n,k])=>`<li><span class="num">${k}</span><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgS)}</span>${banTag(n,L.date,k)}${rotTag(n)}</li>`).join("")}</ul></div>`:""}</div>`;
       if(!L.avg){const cut=L.diffs.filter(x=>x.d<0&&!(x.b==="main"?L.main:L.sb).has(x.n));if(cut.length)body+=`<p class="samplenote" style="margin:0 16px 8px">Cut from the average: ${cut.map(x=>`${x.d} ${esc(x.n)}`).join(", ")}</p>`}
     }
     if(L.avg)body+=`<div class="tfoot">Every card in at least half the lists at its usual copy count, then topped up to the usual deck size with the next most played cards. It's built from what people played, so it can include cards banned since.</div>`;
@@ -1475,10 +1490,11 @@ function renderDeckPanel(){
       <p class="samplenote" id="copy-msg" role="status">Downloads are blocked inside this page, so copy the text and paste it where you need it.</p></div>`;
   }
   const lb=listBans(L.main,L.sb,L.date),warn=lb.length?`<p class="banwarn" role="note">${lb.every(x=>x.b.later)?"Legal when played, but ":""}${lb.length===1?"1 card":lb.length+" cards"} in this list ${lb.every(x=>x.b.later)?"have since been":"break the current"} ${lb.every(x=>x.b.later)?"banned":"ban list"}: ${lb.map(x=>`<b>${esc(x.n)}</b> (${esc(x.b.hard?x.b.text.charAt(0).toLowerCase()+x.b.text.slice(1):"over the "+x.b.limit+"-copy limit")})`).join(", ")}.</p>`:"";
+  const lr=listRot(L.main,L.sb),ri=REAL&&REAL.rotation,rwarn=lr.names.length&&ri?`<p class="rotwarn" role="note"><b>${lr.copies} of ${total(L.main)+total(L.sb)} cards</b> ${ri.confirmed?"rotate out on "+fmtDate(new Date(ri.date+"T00:00:00Z"))+", "+ri.date.slice(0,4):"are expected to rotate around "+new Date(ri.date+"T00:00:00Z").toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"})+" (not yet confirmed)"}: ${lr.names.slice(0,8).map(esc).join(", ")}${lr.names.length>8?` and ${lr.names.length-8} more`:""}.</p>`:"";
   $("#dlpanel").innerHTML=`<div class="phead dlhead"><div><h2>${esc(L.title)}</h2><span class="hint">${sub}</span></div>
     ${L.avg?"":`<button class="ghost small" data-list="avg">Back to average</button>`}</div>
     <div class="dltools"><div class="seg" role="tablist" aria-label="Deck panel">${seg("dtab","list","Decklist",tab)}${seg("dtab","hand","Sample hand",tab)}${seg("dtab","export","Export",tab)}</div>
-    ${warn?"":""}${tab==="list"?`<div class="dlright">${gameOf(state.format)==="ygo"?`<div class="seg" aria-label="Group cards">${seg("dgroup","type","By type",state.deckGroup)}${seg("dgroup","engine","Engine / non-engine",state.deckGroup)}</div>`:""}<div class="seg" aria-label="Layout">${seg("dview","visual","Visual",view)}${seg("dview","list","List",view)}</div></div>`:""}</div>${warn}${body}`;
+    ${warn?"":""}${tab==="list"?`<div class="dlright">${gameOf(state.format)==="ygo"?`<div class="seg" aria-label="Group cards">${seg("dgroup","type","By type",state.deckGroup)}${seg("dgroup","engine","Engine / non-engine",state.deckGroup)}</div>`:""}<div class="seg" aria-label="Layout">${seg("dview","visual","Visual",view)}${seg("dview","list","List",view)}</div></div>`:""}</div>${warn}${rwarn}${body}`;
 }
 function newHand(L){const lib=[],cfg=G();L.main.forEach((k,n)=>{if(groupOf(n)==="Extra Deck"||(cfg.draw&&!cfg.draw.includes(groupOf(n))))return;for(let i=0;i<k;i++)lib.push(n)});for(let i=lib.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[lib[i],lib[j]]=[lib[j],lib[i]]}
   const mull=HAND&&HAND.key===L.key+"|"+DECK.a.id&&HAND.mulling?HAND.mull:0;
@@ -1507,7 +1523,7 @@ function renderBrowser(){
 }
 function renderBrowserList(){
   const D=DECK,all=filteredLists(),show=all.slice(0,state.listShow),card=state.listCard;
-  const item=L=>`<li><button class="lpick" data-list="${L.key}" aria-pressed="${state.deckList===L.key}"><span class="lrow"><span class="lmeta"><b>${esc(L.event)}</b><span class="muted">${L.player?esc(L.player)+" · ":""}${fmtDate(L.date)}</span></span><span class="lspice">${(()=>{const lb=listBans(L.main,L.sb,L.date);return lb.length?`<span class="bantag${lb.every(x=>x.b.later)?" later":""}" title="${esc(lb.map(x=>x.n+": "+x.b.text).join("; "))}">${lb.length} banned</span>`:""})()}${card?`<span class="dchip">${(L.main.get(card)||0)+(L.sb.has(card)?` + ${L.sb.get(card)} SB`:"")} ${esc(card)}</span>`:""}${meterHtml(L.tier)}<span class="muted num">${L.dist} off</span></span></span>
+  const item=L=>`<li><button class="lpick" data-list="${L.key}" aria-pressed="${state.deckList===L.key}"><span class="lrow"><span class="lmeta"><b>${esc(L.event)}</b><span class="muted">${L.player?esc(L.player)+" · ":""}${fmtDate(L.date)}</span></span><span class="lspice">${(()=>{const lr=listRot(L.main,L.sb);return lr.copies?`<span class="rottag" title="${esc(lr.names.join(", "))}">${lr.copies} rotating</span>`:""})()}${(()=>{const lb=listBans(L.main,L.sb,L.date);return lb.length?`<span class="bantag${lb.every(x=>x.b.later)?" later":""}" title="${esc(lb.map(x=>x.n+": "+x.b.text).join("; "))}">${lb.length} banned</span>`:""})()}${card?`<span class="dchip">${(L.main.get(card)||0)+(L.sb.has(card)?` + ${L.sb.get(card)} SB`:"")} ${esc(card)}</span>`:""}${meterHtml(L.tier)}<span class="muted num">${L.dist} off</span></span></span>
     <span class="dchips">${L.diffs.length?L.diffs.slice(0,3).map(x=>`<span class="dchip${x.off?" off":""}">${x.d>0?"+":"−"}${Math.abs(x.d)} ${esc(x.n)}${x.b==="sb"?" (SB)":""}</span>`).join(""):'<span class="muted">Card for card the average list</span>'}</span></button></li>`;
   const filt=card||state.listPlayer.trim();
   $("#blist").innerHTML=`${filt?`<div class="activef">${card?`<span class="fchip">Runs ${esc(card)} <button data-clearf="card" aria-label="Clear card filter">×</button></span>`:""}${state.listPlayer.trim()?`<span class="fchip">Player “${esc(state.listPlayer.trim())}” <button data-clearf="player" aria-label="Clear player filter">×</button></span>`:""}<span class="muted">${nf(all.length)} of ${nf(D.lists.length)} lists${card&&D.lists.length?` (${Math.round(all.length/D.lists.length*100)}%)`:""}</span></div>`:""}

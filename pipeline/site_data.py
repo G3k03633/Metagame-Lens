@@ -38,6 +38,8 @@ def main():
     ap.add_argument("--raw", required=True)
     ap.add_argument("--rules", help="MTGOFormatData repo (Magic only; supplies land names)")
     ap.add_argument("--types", help="card_types.json from card_types.py; marks lands by type line")
+    ap.add_argument("--rotation", help="data/rotation.json; adds upcoming-rotation dates for formats listed there")
+    ap.add_argument("--rotation-names", help="Magic: data/rotation_mtg.json from mtg_rotation.py")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     raw = json.loads(Path(a.raw).read_text(encoding="utf-8"))
@@ -54,6 +56,24 @@ def main():
     arch_colors = defaultdict(Counter)
     for d in raw["decks"]:
         arch_colors[d["archetype"]][d["colors"]] += 1
+
+    # Upcoming rotation: Magic Standard by card name (mtg_rotation.py), Pokémon by the sets a card was seen in.
+    rot_info, rot_names, rot_sets = None, set(), set()
+    if a.rotation and Path(a.rotation).exists():
+        key = {"standard": "standard", "pokémon standard": "ptcg"}.get(raw["format"].lower())
+        cfg = json.loads(Path(a.rotation).read_text()).get(key) if key else None
+        if cfg:
+            rot_info = {k: cfg[k] for k in ("date", "label", "confirmed")}
+            rot_sets = set(cfg.get("leaving") or [])
+            if key == "standard" and a.rotation_names and Path(a.rotation_names).exists():
+                rot_names = set(json.loads(Path(a.rotation_names).read_text())["names"])
+    def rotates(c):
+        if not rot_info: return ""
+        if rot_names: return rot_info["date"] if c in rot_names else ""
+        t = types.get(c) if a.types else None
+        sets = set((t or {}).get("sets") or ([t.get("set")] if t and t.get("set") else []))
+        basic_energy = "Basic" in (t or {}).get("type", "") and (t or {}).get("type", "").startswith("Energy")
+        return rot_info["date"] if sets and sets <= rot_sets and not basic_energy else ""
 
     cards, card_ix, players, player_ix, results, result_ix = [], {}, [], {}, [], {}
     def ix(table, index, key):
@@ -78,7 +98,8 @@ def main():
            "cards": cards,
            "meta": [[(types.get(c) or {}).get("type", ""), (types.get(c) or {}).get("cost", ""), (types.get(c) or {}).get("cmc", 0), (types.get(c) or {}).get("colors", ""),
                      (types.get(c) or {}).get("set", "") + (" " + str((types.get(c) or {}).get("number", "")) if (types.get(c) or {}).get("number") else "") or str((types.get(c) or {}).get("id", "")),
-                     ban_of(types.get(c) or {}, raw["format"]), (types.get(c) or {}).get("banDate", "")] for c in cards],
+                     ban_of(types.get(c) or {}, raw["format"]), (types.get(c) or {}).get("banDate", ""), rotates(c)] for c in cards],
+           "rotation": rot_info,
            "lands": [i for i, c in enumerate(cards) if c in land_names],
            "players": players, "results": results, "events": events, "decks": decks, "matches": matches}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
