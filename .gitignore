@@ -6,6 +6,7 @@ data/standard.json
 data/ptcg.json
 data/ygo.json
 data/rb.json
+data/op.json
 data/riftcodex.json
 data/*.json.gz
 data/cards/*

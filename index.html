@@ -507,6 +507,9 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .ct-rot{position:absolute;right:5px;top:5px;z-index:1;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1a1300;background:var(--s4);border-radius:4px;padding:2px 5px;box-shadow:0 1px 3px rgb(0 0 0 / .5)}
 .rotstat b{color:var(--ink)}
 .summary .rotnote{color:var(--ink);background:color-mix(in oklab,var(--s4) 22%,var(--surface));border-radius:6px;padding:1px 8px;font-weight:500}
+/* name caption for card games that print the name low on the card */
+.ct-cap{position:absolute;left:0;right:0;top:0;padding:6px 8px 10px 30px;font-size:11px;font-weight:600;line-height:1.2;color:#fff;background:linear-gradient(rgb(0 0 0 / .82),rgb(0 0 0 / .55) 70%,transparent);border-radius:7px 7px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.hcard .ct-cap,.nctop .ct-cap,.cdimg .ct-cap{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -604,7 +607,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 
   <section class="notes">
     <h2>About this prototype</h2>
-    <p>Magic uses MTGO Challenges and 5-0 league lists plus paper events, collected by the community MTGODecklistCache project (Jiliac's fork), with archetypes from MTGOFormatData and card details from Scryfall. Pokémon uses Limitless online events with 64 or more players, with Limitless' own deck labels and card details from the Pokémon TCG API. Yu-Gi-Oh! uses the curated top-cut decklists on YGOPRODeck. Riftbound uses BoundRift's public data from UVS and Riot events with 32 or more players, with card details from Riftcodex. Data refreshes daily.</p>
+    <p>Magic uses MTGO Challenges and 5-0 league lists plus paper events, collected by the community MTGODecklistCache project (Jiliac's fork), with archetypes from MTGOFormatData and card details from Scryfall. Pokémon uses Limitless online events with 64 or more players, with Limitless' own deck labels and card details from the Pokémon TCG API. Yu-Gi-Oh! uses the curated top-cut decklists on YGOPRODeck. Riftbound uses BoundRift's public data from UVS and Riot events with 32 or more players, with card details from Riftcodex. One Piece uses Limitless online events with 24 or more players. Data refreshes daily.</p>
     <p>Matchups only come from rounds where both players' decklists are public, mostly paper events and Challenge top 8s. The proven-players filter doesn't apply to matchups.</p>
   </section>
 </div>
@@ -616,9 +619,9 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 </nav>
 <div class="modal" id="cardmodal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cm-title"><button class="cm-x" id="cm-close" aria-label="Close">×</button><div id="cm-body"></div></div></div>
 <footer class="sitefoot"><div class="footin">
-  <p><b>Data and thanks.</b> Magic results come from <a href="https://github.com/Jiliac/MTGODecklistCache">MTGODecklistCache</a>, maintained by Jiliac, with archetypes from <a href="https://github.com/Jiliac/MTGOFormatData">MTGOFormatData</a> and card data and images from <a href="https://scryfall.com">Scryfall</a>. Pokémon results come from the <a href="https://play.limitlesstcg.com">Limitless</a> tournament platform, with card data and images from the <a href="https://pokemontcg.io">Pokémon TCG API</a>. Yu-Gi-Oh! decklists, card data and images come from <a href="https://ygoprodeck.com">YGOPRODeck</a>. Riftbound results come from <a href="https://boundrift.com">BoundRift</a>, with card data from <a href="https://riftcodex.com">Riftcodex</a>. Thank you to everyone who keeps these projects running.</p>
+  <p><b>Data and thanks.</b> Magic results come from <a href="https://github.com/Jiliac/MTGODecklistCache">MTGODecklistCache</a>, maintained by Jiliac, with archetypes from <a href="https://github.com/Jiliac/MTGOFormatData">MTGOFormatData</a> and card data and images from <a href="https://scryfall.com">Scryfall</a>. Pokémon results come from the <a href="https://play.limitlesstcg.com">Limitless</a> tournament platform, with card data and images from the <a href="https://pokemontcg.io">Pokémon TCG API</a>. Yu-Gi-Oh! decklists, card data and images come from <a href="https://ygoprodeck.com">YGOPRODeck</a>. Riftbound results come from <a href="https://boundrift.com">BoundRift</a>, with card data from <a href="https://riftcodex.com">Riftcodex</a>. One Piece results and card images come from <a href="https://play.limitlesstcg.com">Limitless</a>. Thank you to everyone who keeps these projects running.</p>
   <p>Metagame Lens is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p>
-  <p>Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. Yu-Gi-Oh! is a trademark of Konami Digital Entertainment, Studio Dice and Shueisha. Riftbound and League of Legends are trademarks of Riot Games, Inc. This site isn't affiliated with or endorsed by The Pokémon Company, Nintendo, Konami or Riot Games. It's a free, non-commercial fan project, and nothing is sold here.</p>
+  <p>Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. Yu-Gi-Oh! is a trademark of Konami Digital Entertainment, Studio Dice and Shueisha. Riftbound and League of Legends are trademarks of Riot Games, Inc. ONE PIECE is © Eiichiro Oda/Shueisha, Toei Animation, and the card game is by Bandai. This site isn't affiliated with or endorsed by The Pokémon Company, Nintendo, Konami, Riot Games or Bandai. It's a free, non-commercial fan project, and nothing is sold here.</p>
 </div></footer>
 <div class="tip" id="tip" hidden></div>
 
@@ -659,7 +662,8 @@ const WINDOWS=[[2,"2 wks"],[4,"4 wks"],[12,"12 wks"],[24,"24 wks"]];
 FORMATS.ptcg={label:"Pokémon",game:"ptcg",decks:0,arch:[]};
 FORMATS.ygo={label:"Yu-Gi-Oh!",game:"ygo",decks:0,arch:[]};
 FORMATS.rb={label:"Riftbound",game:"rb",decks:0,arch:[]};
-const GAMES={mtg:{label:"Magic",formats:["modern","pauper","standard"]},ptcg:{label:"Pokémon",formats:["ptcg"]},ygo:{label:"Yu-Gi-Oh!",formats:["ygo"]},rb:{label:"Riftbound",formats:["rb"]}};
+FORMATS.op={label:"One Piece",game:"op",decks:0,arch:[]};
+const GAMES={mtg:{label:"Magic",formats:["modern","pauper","standard"]},ptcg:{label:"Pokémon",formats:["ptcg"]},ygo:{label:"Yu-Gi-Oh!",formats:["ygo"]},rb:{label:"Riftbound",formats:["rb"]},op:{label:"One Piece",formats:["op"]}};
 const GCFG={
   mtg:{events:EVENTS,res:"Lands",resName:"Land",resLabel:"lands",side:15,sideName:"Sideboard",cap:4,hand:7,mull:"london",img:"",source:"MTGO + paper",
     groups:["Creatures","Planeswalkers","Battles","Instants","Sorceries","Artifacts","Enchantments","Lands","Other"],pro:["5-0 league","Challenge Top 8","Paper Top 8"]},
@@ -668,7 +672,9 @@ const GCFG={
   ygo:{events:[["all","All",1],["leagues","Regionals",.6],["challenges","Majors",.4]],res:null,resLabel:"",side:15,sideName:"Side Deck",cap:3,hand:5,mull:"none",img:"ygo:",source:"YGOPRODeck top cuts",noWR:true,
     groups:["Monsters","Spells","Traps","Extra Deck","Other"],pro:["Regional top cut","Major top cut"]},
   rb:{events:[["all","All",1],["leagues","Skirmishes",.6],["challenges","Showdowns & Regionals",.4]],res:"Runes",resName:"Rune",resLabel:"runes",side:8,sideName:"Sideboard",cap:3,hand:4,mull:"rb",img:"rb:",source:"BoundRift (UVS and Riot events)",
-    groups:["Champion","Units","Spells","Gear","Battlefields","Runes","Other"],pro:["Skirmish top 8","Showdown or Regional top 8"],partialLists:true,draw:["Units","Spells","Gear","Other"]}};
+    groups:["Champion","Units","Spells","Gear","Battlefields","Runes","Other"],pro:["Skirmish top 8","Showdown or Regional top 8"],partialLists:true,draw:["Units","Spells","Gear","Other"],nameCap:true},
+  op:{events:[["all","All",1],["leagues","24–63 players",.6],["challenges","64+ players",.4]],res:null,resLabel:"",side:0,sideName:"Sideboard",cap:4,hand:5,mull:"op",img:"op:",source:"Limitless online events",
+    groups:["Leader","Characters","Events","Stages","Other"],pro:["Top 8 at 24–63 players","Top 8 at 64+ players"],partialLists:true,draw:["Characters","Events","Stages","Other"],nameCap:true}};
 const gameOf=fk=>(FORMATS[fk]&&FORMATS[fk].game)||"mtg";
 const G=()=>GCFG[gameOf(state.format)];
 const SB={
@@ -873,7 +879,7 @@ function moreBtn(r){return r.moreArch>0?`<button class="ghost small" data-morear
 function renderTable(r){
   $("#field-more").innerHTML=r.real?moreBtn(r):"";
   $("#mxsec").hidden=!!r.noWR;
-  $("#field-note").textContent=r.noWR?"Only top-cut decklists are published for Yu-Gi-Oh!, without match records, so share is the share of top cuts and there are no win rates or matchups. Top 8 conversion compares Top 8 share with top-cut share.":r.real&&r.fk==="rb"?"Win rate is each legend's match record across BoundRift events with 32+ players, mirrors included, from every player whose legend is known. Matchups exclude mirrors. Only some players publish decklists, so card stats and average lists use those lists alone.":r.real&&r.fk==="ptcg"?"Win rate is each archetype's match record across Limitless events with 64+ players, mirrors included. Every player's record is published, so these are true win rates. The bar shows a 95% interval.":r.real?"Win rate compares each archetype's match record in Challenges and paper events with the average published deck, centered on 50%. MTGO only publishes the top 32 of each Challenge, so raw records run high; leagues only publish 5-0s and are left out. Mirrors are included. The bar shows a 95% interval; points are blue or red only when it clears 50%.":"Win rate excludes mirrors and always counts every match in the selected events, so the top-finishes filter doesn't inflate it. The bar shows a 95% interval; points are blue or red only when the interval clears 50%.";
+  $("#field-note").textContent=r.noWR?"Only top-cut decklists are published for Yu-Gi-Oh!, without match records, so share is the share of top cuts and there are no win rates or matchups. Top 8 conversion compares Top 8 share with top-cut share.":r.real&&r.fk==="op"?"Win rate is each leader's match record across Limitless events with 24+ players, mirrors included. Every player's record is published, but most events don't publish full decklists, so card stats and average lists use the lists that are public.":r.real&&r.fk==="rb"?"Win rate is each legend's match record across BoundRift events with 32+ players, mirrors included, from every player whose legend is known. Matchups exclude mirrors. Only some players publish decklists, so card stats and average lists use those lists alone.":r.real&&r.fk==="ptcg"?"Win rate is each archetype's match record across Limitless events with 64+ players, mirrors included. Every player's record is published, so these are true win rates. The bar shows a 95% interval.":r.real?"Win rate compares each archetype's match record in Challenges and paper events with the average published deck, centered on 50%. MTGO only publishes the top 32 of each Challenge, so raw records run high; leagues only publish 5-0s and are left out. Mirrors are included. The bar shows a 95% interval; points are blue or red only when it clears 50%.":"Win rate excludes mirrors and always counts every match in the selected events, so the top-finishes filter doesn't inflate it. The bar shows a 95% interval; points are blue or red only when the interval clears 50%.";
   const {key,dir}=state.sort;
   const rows=[...r.rows].sort((a,b)=>key==="name"?dir*a.name.localeCompare(b.name):dir*(a[key]-b[key]));
   const maxShare=Math.max(...r.rows.map(x=>x.share));
@@ -955,7 +961,7 @@ function renderMatrix(r){
 
 /* ---------- real data (Modern) ---------- */
 let REAL=null,REAL_STATUS="loading";
-const REALS={},REAL_ST={modern:"loading",pauper:"loading",standard:"loading",ptcg:"loading",ygo:"loading",rb:"loading"};
+const REALS={},REAL_ST={modern:"loading",pauper:"loading",standard:"loading",ptcg:"loading",ygo:"loading",rb:"loading",op:"loading"};
 const TYPE_NAMES=["league","challenge","paper","mtgo-other"];
 const DAY=864e5;
 async function loadReal(fk){
@@ -1341,7 +1347,7 @@ function diffSvg(d){const W=64,H=10,x=v=>W/2+clamp(v/6,-1,1)*(W/2-2),col=d>=0?"v
 function renderDecks(r){
   const a=r.rows.find(x=>x.id===state.sel);
   const mainE=r.real?a.cards:[...a.cards,...landList(a.id)],sbE=r.real?a.sb:SB[a.id]||[];
-  const med=v=>{const q=[...v].sort((x,y)=>x-y);return q.length?q[Math.floor(q.length/2)]:0},isY=r.real&&["ygo","rb"].includes(gameOf(r.fk));
+  const med=v=>{const q=[...v].sort((x,y)=>x-y);return q.length?q[Math.floor(q.length/2)]:0},isY=r.real&&["ygo","rb","op"].includes(gameOf(r.fk));
   const tM=isY?med(a.decks.map(k=>k.main.reduce((s2,x)=>s2+x[1],0))):60,tS=!G().side?0:isY?med(a.decks.map(k=>k.side.reduce((s2,x)=>s2+x[1],0))):15;
   if(r.real&&!a.listN){$("#v-decks").innerHTML=`<section class="panel dpick"><div class="picker" role="group" aria-label="Archetype">${r.rows.map(x=>`<button data-pick="${x.id}" aria-pressed="${x.id===a.id}">${pips(x.c)}${x.short}</button>`).join("")}</div>
     <div class="dtitle"><h2>${pips(a.c)}${a.name}</h2><div class="dstats"><span><b>${pct(a.share)}</b> of field</span><span><b>${pct(a.wr*100)}</b> win rate</span></div></div></section>
@@ -1387,6 +1393,7 @@ function cardMeta(n){const m=REAL&&REAL.metaByName&&REAL.metaByName.get(n);if(m&
 function groupOf(n){const t=(cardMeta(n).type||"").split(" // ")[0],g=gameOf(state.format);
   if(g==="ptcg"){if(t.startsWith("Pokémon"))return"Pokémon";if(t.startsWith("Energy")||/ Energy$/.test(n))return"Energy";if(/Supporter/.test(t))return"Supporters";if(/Tool/.test(t))return"Tools";if(/Stadium/.test(t))return"Stadiums";if(/Item|Trainer/.test(t))return"Items";return"Other"}
   if(g==="rb"){const k=t.split(" — ")[0];return["Champion","Units","Spells","Gear","Battlefields","Runes"].includes(k)?k:"Other"}
+  if(g==="op"){const k=t.split(" — ")[0];return["Leader","Characters","Events","Stages"].includes(k)?k:"Other"}
   if(g==="ygo"){if(t.startsWith("Extra Deck"))return"Extra Deck";if(/Monster/.test(t))return"Monsters";if(/Spell/.test(t))return"Spells";if(/Trap/.test(t))return"Traps";return"Other"}
   if(/\bLand\b/.test(t))return"Lands";
   for(const [k,g] of [["Creature","Creatures"],["Planeswalker","Planeswalkers"],["Battle","Battles"],["Instant","Instants"],["Sorcery","Sorceries"],["Artifact","Artifacts"],["Enchantment","Enchantments"]])if(t.includes(k))return g;return"Other"}
@@ -1396,7 +1403,7 @@ let CARDIMG=null;
 async function loadCardImages(){try{const res=await fetch("data/cards/index.json");if(res.ok)CARDIMG=await res.json()}catch(e){console.warn("Card images unavailable",e)}}
 function imgStyle(n){const pre=G().img,e=CARDIMG&&(CARDIMG.cards[pre+n]||CARDIMG.cards[pre+n.split(" // ")[0]]);if(!e)return null;const [sh,j]=e,c=CARDIMG.cols,rw=CARDIMG.rows;
   return`background-image:url(data/cards/sheet-${String(sh).padStart(2,"0")}.jpg);background-size:${c*100}% ${rw*100}%;background-position:${(j%c)/(c-1)*100}% ${Math.floor(j/c)/(rw-1)*100}%`}
-function tile(n,k,extra=""){const bi=banInfo(n),ri=!(bi&&bi.hard)&&rotInfo(n);if(bi&&bi.hard)extra+=" banned";else if(ri)extra+=" rotating";const st=imgStyle(n);if(st)return`<div class="ctile pic${extra}" data-pop="${esc(n)}" style="${st}" role="img" aria-label="${esc(n)}${k>1?", "+k+" copies":""}" title="${esc(n)}${bi&&bi.hard?" · "+esc(bi.text):""}">${k>1?`<b class="ct-k">${k}</b>`:""}${bi&&bi.hard?`<span class="ct-ban">${esc(bi.kind==="notlegal"?"Not legal":bi.kind==="forbidden"?"Forbidden":"Banned")}</span>`:ri?`<span class="ct-rot" title="${esc(ri.title)}">Rotating</span>`:""}</div>`;
+function tile(n,k,extra=""){const bi=banInfo(n),ri=!(bi&&bi.hard)&&rotInfo(n);if(bi&&bi.hard)extra+=" banned";else if(ri)extra+=" rotating";const st=imgStyle(n);if(st)return`<div class="ctile pic${extra}" data-pop="${esc(n)}" style="${st}" role="img" aria-label="${esc(n)}${k>1?", "+k+" copies":""}" title="${esc(n)}${bi&&bi.hard?" · "+esc(bi.text):""}">${G().nameCap?`<span class="ct-cap">${esc(deckName(n))}</span>`:""}${k>1?`<b class="ct-k">${k}</b>`:""}${bi&&bi.hard?`<span class="ct-ban">${esc(bi.kind==="notlegal"?"Not legal":bi.kind==="forbidden"?"Forbidden":"Banned")}</span>`:ri?`<span class="ct-rot" title="${esc(ri.title)}">Rotating</span>`:""}</div>`;
   const m=cardMeta(n);return`<div class="ctile${extra}" data-pop="${esc(n)}" style="--fc:${frameOf(n)}" title="${esc(n)}"><div class="ct-top">${k>1?`<b class="ct-k">${k}</b>`:""}<span class="ct-name">${esc(n)}</span><span class="ct-cost">${costHtml(m.cost)}</span></div><div class="ct-art"><span>${esc((m.type||"").split(" // ")[0].split(" — ")[0])}</span></div><div class="ct-type">${esc((m.type||"").split(" // ")[0])}</div></div>`}
 function currentList(){const D=DECK;if(state.deckList==="avg")return{key:"avg",title:"Average list",main:D.avgM,sb:D.avgS,avg:true};const L=D.lists.find(x=>x.key===state.deckList);return{...L,title:L.event}}
 const isRes=n=>!!G().res&&groupOf(n)===G().res;
@@ -1429,7 +1436,7 @@ const neSeg=()=>gameOf(state.format)!=="ygo"?"":`<div class="seg" aria-label="En
 const neOk=n=>gameOf(state.format)!=="ygo"||state.neFilter==="all"||(state.neFilter==="non")===isNonEngine(n);
 const isBasicRes=n=>{const g=gameOf(state.format);return g==="mtg"?BASICS.has(n):g==="ptcg"?(/Basic/.test(cardMeta(n).type)||/^Basic /.test(n))&&groupOf(n)==="Energy":g==="rb"?groupOf(n)==="Runes":false};
 const isBasicMon=n=>/^Pokémon — Basic/.test(cardMeta(n).type);
-const deckName=n=>{if(gameOf(state.format)==="rb")return n.replace(/ \(Champion\)$/,"");const c=cardMeta(n).code||"";const set=c.split(" ")[0];return gameOf(state.format)==="ptcg"&&set&&n.endsWith(" "+set)?n.slice(0,-set.length-1):n};
+const deckName=n=>{if(gameOf(state.format)==="rb")return n.replace(/ \(Champion\)$/,"");if(gameOf(state.format)==="op")return n.replace(/ \([A-Z0-9]+-[0-9A-Za-z]+\)$/,"");const c=cardMeta(n).code||"";const set=c.split(" ")[0];return gameOf(state.format)==="ptcg"&&set&&n.endsWith(" "+set)?n.slice(0,-set.length-1):n};
 function grouped(m){const g=new Map(),eng=gameOf(state.format)==="ygo"&&state.deckGroup==="engine";
   if(eng){const order=["Engine","Non-engine","Extra Deck"];[...m.entries()].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])).forEach(([n,k])=>{const G2=groupOf(n)==="Extra Deck"?"Extra Deck":isNonEngine(n)?"Non-engine":"Engine";if(!g.has(G2))g.set(G2,[]);g.get(G2).push([n,k])});return order.filter(x=>g.has(x)).map(x=>[x,g.get(x)])}
   [...m.entries()].sort((x,y)=>(cardMeta(x[0]).cmc-cardMeta(y[0]).cmc)||y[1]-x[1]||x[0].localeCompare(y[0])).forEach(([n,k])=>{const G=groupOf(n);if(!g.has(G))g.set(G,[]);g.get(G).push([n,k])});return G().groups.filter(x=>g.has(x)).map(x=>[x,g.get(x)])}
@@ -1439,6 +1446,7 @@ function exportText(L,fmt){const ord=m=>grouped(m).flatMap(([,cs])=>cs);const li
   const sideName=G().sideName;
   if(fmt==="ptcgl"){const sec=(title,gs)=>{const cs=grouped(L.main).filter(([x])=>gs.includes(x)).flatMap(([,c])=>c);return cs.length?[`${title}: ${cs.reduce((s2,c)=>s2+c[1],0)}`,...cs.map(([n,k])=>`${k} ${deckName(n)}${cardMeta(n).code?" "+cardMeta(n).code:""}`),""]:[]};
     return[...sec("Pokémon",["Pokémon"]),...sec("Trainer",["Supporters","Items","Tools","Stadiums","Other"]),...sec("Energy",["Energy"])].join("\n").trim()}
+  if(fmt==="optext"){const cs=grouped(L.main).flatMap(([,c])=>c);return cs.map(([n,k])=>`${k}x${cardMeta(n).code||deckName(n)}`).join("\n")}
   if(fmt==="rbtext"){const sec=(title,gs,m)=>{const cs=grouped(m).filter(([x])=>gs.includes(x)).flatMap(([,c])=>c);return cs.length?[`${title}:`,...cs.map(([n,k])=>`${k} ${deckName(n)}`),""]:[]};
     return[`Legend: ${DECK.a.name}`,"",...sec("Champion",["Champion"],L.main),...sec("Main Deck",["Units","Spells","Gear","Other"],L.main),...sec("Battlefields",["Battlefields"],L.main),...sec("Runes",["Runes"],L.main),...(total(L.sb)?["Sideboard:",...[...L.sb].map(([n,k])=>`${k} ${deckName(n)}`)]:[])].join("\n").trim()}
   if(fmt==="ydk"){const ids=(m,f)=>[...m].filter(([n])=>f(n)).flatMap(([n,k])=>Array(k).fill(cardMeta(n).code||("# "+n)));
@@ -1473,16 +1481,18 @@ function renderDeckPanel(){
     else if(cfg.mull==="ptcg"){const basics=HAND.hand.filter(c=>isBasicMon(c.n)).length,libB=[...L.main].filter(([n])=>isBasicMon(n)).reduce((s2,[,k])=>s2+k,0);
       stat=` · ${basics} Basic Pokémon · 6 prize cards set aside`;odds=`This list runs ${libB} Basic Pokémon. An opening seven has at least one ${Math.round((1-hyper(deckN,libB,7,0,0))*100)}% of the time.`;
       if(!basics&&!HAND.turn)note="No Basic Pokémon in this hand, so it's a forced mulligan. Your opponent may draw an extra card."}
+    else if(cfg.mull==="op"){odds=`You open with ${cfg.hand} cards and may shuffle them back and redraw once. Your leader starts in play, and life cards come off the top after that.`}
     else if(cfg.mull==="rb"){odds=`You open with ${cfg.hand} cards from the main deck; your champion, battlefields and runes start outside it. Mulligan lets you swap up to 2 cards once.`;
       if(HAND.toBottom)note=`Mulligan: tap up to ${HAND.toBottom} card${HAND.toBottom===1?"":"s"} to swap for new ones, then keep.`}
     else{odds=`Going first you open with ${cfg.hand} cards and don't draw. The Extra Deck isn't part of the draw pile.`}
-    body=`<div class="handbar"><button class="linkbtn" data-hand="new">New hand</button>${cfg.mull==="none"?"":HAND.replace?`<button class="ghost" data-hand="keep">Keep hand</button>`:`<button class="ghost" data-hand="mull"${cfg.mull==="rb"&&HAND.mull?" disabled":""}>Mulligan</button>`}<button class="ghost" data-hand="draw"${HAND.toBottom||!HAND.lib.length?" disabled":""}>Draw a card</button>
+    body=`<div class="handbar"><button class="linkbtn" data-hand="new">New hand</button>${cfg.mull==="none"?"":HAND.replace?`<button class="ghost" data-hand="keep">Keep hand</button>`:`<button class="ghost" data-hand="mull"${["rb","op"].includes(cfg.mull)&&HAND.mull?" disabled":""}>Mulligan</button>`}<button class="ghost" data-hand="draw"${HAND.toBottom||!HAND.lib.length?" disabled":""}>Draw a card</button>
       <span class="handstat">${HAND.mull?`Mulligan ${HAND.mull} · `:""}${HAND.hand.length} in hand${stat} · ${HAND.lib.length} in library</span></div>
       ${note?`<p class="handnote" role="status">${note}</p>`:""}
       <div class="hand${HAND.toBottom?" picking":""}">${HAND.hand.map((c,i)=>`<button class="hcard${c.t?" drawn":""}" data-hcard="${i}" ${HAND.toBottom?"":"tabindex=\"-1\""} aria-label="${esc(c.n)}${HAND.toBottom?", put on bottom":""}">${tile(c.n,1)}${c.t?`<span class="turn">Draw ${c.t}</span>`:""}</button>`).join("")}</div>
       <p class="samplenote" style="margin:0 16px 14px">${odds}</p>`;
   }else{
     const g=gameOf(state.format),fm=g==="ptcg"?[["ptcgl","Pokémon TCG Live","Pokémon, Trainer and Energy sections with set codes."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card."]]
+      :g==="op"?[["optext","OPTCGSim and Limitless","One line per card: count x card number, leader first."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card."]]
       :g==="rb"?[["rbtext","Decklist","Champion, main deck, battlefields, runes and sideboard sections."],["csv","Spreadsheet (CSV)","One row per card with its zone."]]
       :g==="ygo"?[["ydk","YDK file","Paste into a .ydk file for EDOPro, Dueling Book and most deck builders."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card with its deck."]]
       :[["mtgo","MTGO and most deck sites","Main deck, a blank line, then the sideboard."],["arena","MTG Arena","Deck and Sideboard headings."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card with its board."]];
@@ -1502,6 +1512,7 @@ function newHand(L){const lib=[],cfg=G();L.main.forEach((k,n)=>{if(groupOf(n)===
   HAND={key:L.key+"|"+DECK.a.id,lib,hand,prizes,mull,toBottom:cfg.mull==="london"?mull:0,turn:0,mulling:false,replace:false}}
 function handAction(act,idx){const L=currentList();
   if(act==="new"){HAND=null;newHand(L)}
+  else if(act==="mull"&&G().mull==="op"){if(HAND.mull)return;HAND.mulling=true;HAND.mull=1;newHand(L)}
   else if(act==="mull"&&G().mull==="rb"){if(HAND.mull)return;HAND.mull=1;HAND.toBottom=2;HAND.replace=true}
   else if(act==="keep"){HAND.toBottom=0;HAND.replace=false}
   else if(act==="mull"){if(HAND.mull>=6)return;HAND.mulling=true;HAND.mull++;newHand(L)}
@@ -1624,6 +1635,6 @@ addEventListener("hashchange",()=>{const f=state.format,v=state.view;readHash();
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(state.view==="meta")renderTrend(R)},120)});
 render();
 loadCardImages().then(()=>{if(["decks","dotw"].includes(state.view)&&R!==undefined)render()});
-(async()=>{const order=[state.format,...["modern","pauper","standard","ptcg","ygo","rb"].filter(f=>f!==state.format)];
+(async()=>{const order=[state.format,...["modern","pauper","standard","ptcg","ygo","rb","op"].filter(f=>f!==state.format)];
   for(const f of order){await loadReal(f);if(f===state.format){R=null;render()}}})();
 </script>

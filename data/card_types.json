@@ -1,5 +1,4 @@
 {
-"A Most Helpful Weaver": {},
 "A.I.M. Labs": {
 "cmc": 0.0,
 "colors": "",
@@ -528,7 +527,6 @@
 },
 "type": "Legendary Creature \u2014 Human Knight"
 },
-"Ademi of the Silkchutes": {},
 "Adept Watershaper": {
 "cmc": 3.0,
 "colors": "W",
@@ -2146,7 +2144,6 @@
 },
 "type": "Enchantment \u2014 Aura"
 },
-"Aquila Empirea": {},
 "Aquitect's Defenses": {
 "cmc": 2.0,
 "colors": "U",
@@ -3962,7 +3959,6 @@
 },
 "type": "Artifact \u2014 Food"
 },
-"Baia Tranquilla": {},
 "Bake into a Pie": {
 "cmc": 4.0,
 "colors": "B",
@@ -4293,7 +4289,6 @@
 },
 "type": "Legendary Creature \u2014 Human Bird"
 },
-"Basi del Boomerang": {},
 "Basic Conjuration": {
 "cmc": 3.0,
 "colors": "G",
@@ -4514,7 +4509,6 @@
 },
 "type": "Creature \u2014 Centaur"
 },
-"Bayo, Irritable Instructor": {},
 "Bayou Groff": {
 "cmc": 2.0,
 "colors": "G",
@@ -4702,7 +4696,6 @@
 },
 "type": "Creature \u2014 Wolf"
 },
-"Belion, the Parched": {},
 "Belladonna Took": {
 "cmc": 2.0,
 "colors": "W",
@@ -8212,7 +8205,6 @@
 },
 "type": "Sorcery"
 },
-"Cam and Farrik, Havoc Duo": {},
 "Campfire": {
 "cmc": 1.0,
 "colors": "",
@@ -9301,6 +9293,17 @@
 "standard": "legal"
 },
 "type": "Enchantment"
+},
+"Chameleon, Master of Disguise": {
+"cmc": 4.0,
+"colors": "U",
+"cost": "{3}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Shapeshifter Villain"
 },
 "Champion of Dusan": {
 "cmc": 3.0,
@@ -10798,7 +10801,6 @@
 },
 "type": "Artifact \u2014 Equipment"
 },
-"Colpo Pirrico": {},
 "Combat Courier": {
 "cmc": 1.0,
 "colors": "",
@@ -12053,7 +12055,6 @@
 },
 "type": "Instant"
 },
-"Cren, Undercity Dreamer": {},
 "Creosote Heath": {
 "cmc": 0.0,
 "colors": "",
@@ -13330,7 +13331,6 @@
 },
 "type": "Creature \u2014 Human Cleric"
 },
-"Darval, Whose Web Protects": {},
 "Dash Hopes": {
 "cmc": 2.0,
 "colors": "B",
@@ -14409,7 +14409,6 @@
 },
 "type": "Creature \u2014 Demon"
 },
-"Desecrex, Gift of Servitude": {},
 "Desert": {
 "cmc": 0.0,
 "colors": "",
@@ -14608,7 +14607,6 @@
 },
 "type": "Instant"
 },
-"Detect Intrusion": {},
 "Detective's Phoenix": {
 "cmc": 3.0,
 "colors": "R",
@@ -14951,6 +14949,17 @@
 "type": "Sorcery"
 },
 "Dirgur Island Dragon": {
+"cmc": 6.0,
+"colors": "U",
+"cost": "{5}{U} // {1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Dragon // Instant \u2014 Omen"
+},
+"Dirgur Island Dragon // Skimming Strike": {
 "cmc": 6.0,
 "colors": "U",
 "cost": "{5}{U} // {1}{U}",
@@ -15544,7 +15553,6 @@
 },
 "type": "Legendary Creature \u2014 Mutant Ninja Turtle"
 },
-"Donamiraggi": {},
 "Donatello's Technique": {
 "cmc": 3.0,
 "colors": "U",
@@ -15710,7 +15718,6 @@
 },
 "type": "Creature \u2014 Frog Wizard"
 },
-"Dovere Oltre la Morte": {},
 "Dovin's Veto": {
 "cmc": 2.0,
 "colors": "WU",
@@ -15821,7 +15828,6 @@
 },
 "type": "Instant"
 },
-"Drago dell'Isola Dirgur // Attacco Sorvolante": {},
 "Dragon Breath": {
 "cmc": 2.0,
 "colors": "R",
@@ -17220,6 +17226,17 @@
 "type": "Land"
 },
 "Eddie Brock": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Hero Villain // Legendary Creature \u2014 Symbiote Hero Villain"
+},
+"Eddie Brock // Venom, Lethal Protector": {
 "cmc": 3.0,
 "colors": "B",
 "cost": "{2}{B}",
@@ -18990,7 +19007,6 @@
 },
 "type": "Creature \u2014 Dwarf Artificer"
 },
-"Eredit\u00e0 dei Nomadi dell'Aria": {},
 "Eriette's Tempting Apple": {
 "cmc": 4.0,
 "colors": "",
@@ -19266,7 +19282,6 @@
 },
 "type": "Artifact Creature \u2014 Phyrexian Fox"
 },
-"Eterizzare": {},
 "Eternal Scourge": {
 "cmc": 3.0,
 "colors": "",
@@ -20246,7 +20261,6 @@
 },
 "type": "Instant"
 },
-"Falco del Guaritore": {},
 "Falkenrath Noble": {
 "cmc": 4.0,
 "colors": "B",
@@ -21447,7 +21461,6 @@
 },
 "type": "Sorcery"
 },
-"Fire-Brained Scheme": {},
 "Fire-Lit Thicket": {
 "cmc": 0.0,
 "colors": "",
@@ -23802,7 +23815,6 @@
 },
 "type": "Instant"
 },
-"Gelolampo": {},
 "Gemhide Sliver": {
 "cmc": 2.0,
 "colors": "G",
@@ -24364,7 +24376,6 @@
 },
 "type": "Artifact"
 },
-"Giantcraft Helm": {},
 "Gideon of the Trials": {
 "cmc": 3.0,
 "colors": "W",
@@ -27083,6 +27094,17 @@
 "type": "Creature \u2014 Vampire Rogue"
 },
 "Gwen Stacy": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Performer Hero // Legendary Creature \u2014 Spider Human Hero"
+},
+"Gwen Stacy // Ghost-Spider": {
 "cmc": 2.0,
 "colors": "R",
 "cost": "{1}{R}",
@@ -31108,7 +31130,6 @@
 },
 "type": "Artifact"
 },
-"Isola": {},
 "Isolated Chapel": {
 "cmc": 0.0,
 "colors": "",
@@ -32033,7 +32054,6 @@
 },
 "type": "Legendary Creature \u2014 Human Warrior Ally"
 },
-"Kavaero, Mind-Bitten": {},
 "Kavaron Harrier": {
 "cmc": 1.0,
 "colors": "R",
@@ -32826,7 +32846,6 @@
 },
 "type": "Legendary Enchantment Creature \u2014 God"
 },
-"Knife Trick": {},
 "Knight of Autumn": {
 "cmc": 3.0,
 "colors": "WG",
@@ -33289,7 +33308,6 @@
 },
 "type": "Legendary Creature \u2014 Human Warrior Villain"
 },
-"Kraza, the Swarm as One": {},
 "Krenko's Buzzcrusher": {
 "cmc": 4.0,
 "colors": "R",
@@ -33686,7 +33704,6 @@
 },
 "type": "Artifact"
 },
-"Lanterna Guidaspiriti": {},
 "Lapse of Certainty": {
 "cmc": 3.0,
 "colors": "W",
@@ -34281,7 +34298,6 @@
 },
 "type": "Enchantment"
 },
-"Leyline Weaver": {},
 "Leyline of Abundance": {
 "cmc": 4.0,
 "colors": "G",
@@ -35525,7 +35541,6 @@
 },
 "type": "Instant"
 },
-"Luis, Pompous Pillager": {},
 "Lull": {
 "cmc": 2.0,
 "colors": "G",
@@ -36021,7 +36036,6 @@
 },
 "type": "Creature \u2014 Lizard"
 },
-"Magia Rigenerativa": {},
 "Magic Damper": {
 "cmc": 1.0,
 "colors": "U",
@@ -36209,7 +36223,6 @@
 },
 "type": "Legendary Creature \u2014 Human Noble Ally"
 },
-"Makdee and Itla, Skysnarers": {},
 "Make Disappear": {
 "cmc": 2.0,
 "colors": "U",
@@ -36595,7 +36608,6 @@
 },
 "type": "Creature \u2014 Human Warrior"
 },
-"Marinaio Spettrale": {},
 "Marionette Apprentice": {
 "cmc": 2.0,
 "colors": "B",
@@ -37388,7 +37400,6 @@
 },
 "type": "Sorcery"
 },
-"Merata, Neuron Hacker": {},
 "Merchant Scroll": {
 "cmc": 2.0,
 "colors": "U",
@@ -37786,6 +37797,17 @@
 "type": "Creature \u2014 Human"
 },
 "Miles Morales": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Citizen Hero // Legendary Creature \u2014 Spider Human Hero"
+},
+"Miles Morales // Ultimate Spider-Man": {
 "cmc": 2.0,
 "colors": "G",
 "cost": "{1}{G}",
@@ -38797,7 +38819,6 @@
 },
 "type": "Enchantment"
 },
-"Momo, Animaletto Giocoso": {},
 "Momo, Friendly Flier": {
 "cmc": 1.0,
 "colors": "W",
@@ -40404,7 +40425,6 @@
 },
 "type": "Land"
 },
-"Nia, Skysail Storyteller": {},
 "Nick Fury, Agent of S.H.I.E.L.D.": {
 "cmc": 1.0,
 "colors": "W",
@@ -43320,7 +43340,6 @@
 },
 "type": "Instant"
 },
-"Perforamagie": {},
 "Perforating Artist": {
 "cmc": 3.0,
 "colors": "BR",
@@ -43520,6 +43539,17 @@
 "type": "Creature \u2014 Spirit"
 },
 "Peter Parker": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Scientist Hero // Legendary Creature \u2014 Spider Human Hero"
+},
+"Peter Parker // Amazing Spider-Man": {
 "cmc": 2.0,
 "colors": "W",
 "cost": "{1}{W}",
@@ -43849,7 +43879,6 @@
 },
 "type": "Legendary Creature \u2014 Human Druid"
 },
-"Pianura": {},
 "Pick Your Poison": {
 "cmc": 1.0,
 "colors": "G",
@@ -44213,7 +44242,6 @@
 },
 "type": "Enchantment"
 },
-"Planapietra Volteggiante": {},
 "Planar Engineering": {
 "cmc": 4.0,
 "colors": "G",
@@ -45413,7 +45441,6 @@
 },
 "type": "Sorcery"
 },
-"Protezione Fantasma": {},
 "Providence": {
 "cmc": 7.0,
 "colors": "W",
@@ -47306,7 +47333,6 @@
 },
 "type": "Enchantment \u2014 Aura"
 },
-"Reality Fulcrum": {},
 "Reality Ripple": {
 "cmc": 2.0,
 "colors": "U",
@@ -47967,7 +47993,6 @@
 },
 "type": "Land"
 },
-"Reliquia Criogenica": {},
 "Relm's Sketching": {
 "cmc": 4.0,
 "colors": "U",
@@ -49288,7 +49313,6 @@
 },
 "type": "Land"
 },
-"Rizna, the Spider-Crowned": {},
 "Road Rage": {
 "cmc": 1.0,
 "colors": "R",
@@ -51247,7 +51271,6 @@
 },
 "type": "Creature \u2014 Faerie Soldier"
 },
-"Scions of the Ur-Spider": {},
 "Scolding Administrator": {
 "cmc": 2.0,
 "colors": "WB",
@@ -51512,7 +51535,6 @@
 },
 "type": "Snow Land"
 },
-"Scucire": {},
 "Sculpting Steel": {
 "cmc": 3.0,
 "colors": "",
@@ -54450,7 +54472,6 @@
 },
 "type": "Creature \u2014 Goblin"
 },
-"Skittering Kitten": {},
 "Skola Grovedancer": {
 "cmc": 2.0,
 "colors": "G",
@@ -54506,7 +54527,6 @@
 },
 "type": "Instant"
 },
-"Skv'x the Augmenter": {},
 "Sky Hussar": {
 "cmc": 5.0,
 "colors": "WU",
@@ -55189,6 +55209,17 @@
 },
 "type": "Instant"
 },
+"Snag": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{3}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Snake Umbra": {
 "cmc": 3.0,
 "colors": "G",
@@ -55386,6 +55417,17 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Soaring Stoneglider": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Elephant Cleric"
 },
 "Social Snub": {
 "cmc": 3.0,
@@ -56267,7 +56309,6 @@
 },
 "type": "Sorcery"
 },
-"Spectral Restitching": {},
 "Spectral Sailor": {
 "cmc": 1.0,
 "colors": "U",
@@ -59502,7 +59543,6 @@
 },
 "type": "Legendary Creature \u2014 Human Warrior"
 },
-"Surris, Spidersilk Innovator": {},
 "Surveillance Phantasm": {
 "cmc": 2.0,
 "colors": "U",
@@ -62198,7 +62238,6 @@
 },
 "type": "Legendary Creature \u2014 Halfling Citizen"
 },
-"The Scouring Stormsoul": {},
 "The Sentry, Golden Guardian": {
 "cmc": 4.0,
 "colors": "W",
@@ -62342,7 +62381,6 @@
 },
 "type": "Legendary Artifact"
 },
-"The Terminus of Return": {},
 "The Theorist, Jace Beleren": {
 "cmc": 4.0,
 "colors": "U",
@@ -67667,7 +67705,6 @@
 },
 "type": "Sorcery"
 },
-"Viggo, Enforcer of Ig's Crossing": {},
 "Vigor": {
 "cmc": 6.0,
 "colors": "G",
@@ -71012,7 +71049,6 @@
 },
 "type": "Sorcery"
 },
-"Wrench, Speedway Saboteur": {},
 "Wrenn and Realmbreaker": {
 "cmc": 3.0,
 "colors": "G",
@@ -71266,7 +71302,6 @@
 },
 "type": "Legendary Creature \u2014 Human Cleric"
 },
-"Yera and Oski, Weaver and Guide": {},
 "Yggdrasil, Rebirth Engine": {
 "cmc": 3.0,
 "colors": "",
@@ -71729,7 +71764,6 @@
 },
 "type": "Artifact Creature \u2014 Robot"
 },
-"Zora, Spider Fancier": {},
 "Zoraline, Cosmos Caller": {
 "cmc": 3.0,
 "colors": "WB",

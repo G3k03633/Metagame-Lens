@@ -1,4 +1,4 @@
-"""Fetch Pokémon TCG Standard tournaments from the Limitless platform API into a per-tournament cache.
+"""Fetch Pokémon TCG (or One Piece, with --game OP) tournaments from the Limitless platform API into a cache.
 
 Usage: python3 -I pokemon_fetch.py --cache ../data/cache/ptcg --since 2026-09-01 [--min-players 64]
 Each tournament is saved once as <id>.json.gz with its details, standings (with decklists and
@@ -39,15 +39,19 @@ def main():
     ap.add_argument("--cache", required=True)
     ap.add_argument("--since", required=True)
     ap.add_argument("--min-players", type=int, default=64)
+    ap.add_argument("--game", default="PTCG", help="Limitless game id: PTCG, OP, ...")
+    ap.add_argument("--format", default="STANDARD", help="Limitless format id; 'standard-or-none' accepts One Piece's unlabelled Standard events")
     a = ap.parse_args()
     cache = Path(a.cache); cache.mkdir(parents=True, exist_ok=True)
 
     todo, page = [], 1
     while True:
-        batch = get(f"/tournaments?game=PTCG&format=STANDARD&limit=500&page={page}")
+        fq = "" if a.format == "standard-or-none" else f"&format={a.format}"
+        batch = get(f"/tournaments?game={a.game}{fq}&limit=500&page={page}")
         if not batch: break
         for t in batch:
-            if t["date"][:10] >= a.since and t["players"] >= a.min_players and not (cache / f"{t['id']}.json.gz").exists():
+            ok_format = t.get("format") in (None, "STANDARD") if a.format == "standard-or-none" else True
+            if ok_format and t["date"][:10] >= a.since and t["players"] >= a.min_players and not (cache / f"{t['id']}.json.gz").exists():
                 todo.append(t)
         if batch[-1]["date"][:10] < a.since: break
         page += 1
@@ -57,7 +61,7 @@ def main():
     print(f"{len(todo)} new tournaments to fetch", flush=True)
     for i, t in enumerate(sorted(todo, key=lambda t: t["date"])):
         standings = get(f"/tournaments/{t['id']}/standings")
-        if not any(s.get("decklist") for s in standings):
+        if not any(s.get("decklist") or s.get("deck") for s in standings):  # keep events with deck labels even without lists
             (cache / f"{t['id']}.json.gz").write_bytes(gzip.compress(json.dumps({"tournament": t, "skip": "no decklists"}).encode()))
             continue
         pairings = get(f"/tournaments/{t['id']}/pairings")

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Daily data refresh: rebuilds Magic (Modern, Pauper, Standard), Pokémon, Yu-Gi-Oh! and Riftbound data.
+# Daily data refresh: rebuilds Magic (Modern, Pauper, Standard), Pokémon, Yu-Gi-Oh!, Riftbound and One Piece data.
 # Usage: pipeline/update.sh [work dir]   (run from anywhere; default work dir /tmp/mlens)
 # Leaves fresh data/*.gz.b64.txt, updated card caches and any new data/cards sheets in the repo.
 set -euo pipefail
@@ -22,6 +22,11 @@ SINCE=$(date -u -d "$UNTIL -167 days" +%F)
 echo "Building $SINCE .. $UNTIL"
 
 cd "$REPO/pipeline"
+# The image steps need Pillow. If the machine's copy is broken, use a private virtualenv instead.
+IMGPY=python3
+if ! python3 -I -c "import PIL.Image, PIL.features" 2>/dev/null; then
+  python3 -m venv "$WORK/venv" && "$WORK/venv/bin/pip" install -q pillow && IMGPY="$WORK/venv/bin/python3"
+fi
 python3 -I mtg_rotation.py --rotation ../data/rotation.json --out ../data/rotation_mtg.json || echo "rotation lookup failed; keeping the previous list"
 for F in Modern Pauper Standard; do
   f=$(echo "$F" | tr 'A-Z' 'a-z')
@@ -31,7 +36,7 @@ for F in Modern Pauper Standard; do
   gzip -9 -k -f "../data/$f.json"
   base64 -w0 "../data/$f.json.gz" > "../data/$f.gz.b64.txt"
 done
-python3 -I -u card_images.py --append --raw ../data/modern.raw.json ../data/pauper.raw.json ../data/standard.raw.json \
+"$IMGPY" -I -u card_images.py --append --raw ../data/modern.raw.json ../data/pauper.raw.json ../data/standard.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
 
 # Pokémon: Limitless online events with 64+ players. Only new tournaments are fetched (cached in data/cache/ptcg).
@@ -56,10 +61,18 @@ python3 -I riftbound_build.py --cache ../data/cache/rb --since "$YG_SINCE" --unt
 python3 -I site_data.py --raw ../data/rb.raw.json --types ../data/rb_cards.json --out ../data/rb.json
 gzip -9 -k -f ../data/rb.json && base64 -w0 ../data/rb.json.gz > ../data/rb.gz.b64.txt
 
-python3 -I -u card_images.py --append --urls ../data/ptcg_cards.json --prefix "ptcg:" --raw ../data/ptcg.raw.json \
+"$IMGPY" -I -u card_images.py --append --urls ../data/ptcg_cards.json --prefix "ptcg:" --raw ../data/ptcg.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
-python3 -I -u card_images.py --append --urls ../data/ygo_cards.json --prefix "ygo:" --raw ../data/ygo.raw.json \
+"$IMGPY" -I -u card_images.py --append --urls ../data/ygo_cards.json --prefix "ygo:" --raw ../data/ygo.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
-python3 -I -u card_images.py --append --urls ../data/rb_cards.json --prefix "rb:" --raw ../data/rb.raw.json \
+"$IMGPY" -I -u card_images.py --append --urls ../data/rb_cards.json --prefix "rb:" --raw ../data/rb.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
-echo "Done: Magic data through $UNTIL, Pokémon through $PT_UNTIL, Yu-Gi-Oh! and Riftbound through $TODAY"
+# One Piece: Limitless online events with 24+ players (cached in data/cache/op).
+OP_SINCE=$(date -u -d "$TODAY -167 days" +%F)
+python3 -I -u pokemon_fetch.py --game OP --format standard-or-none --min-players 24 --cache ../data/cache/op --since "$OP_SINCE" | tail -2
+python3 -I onepiece_build.py --cache ../data/cache/op --since "$OP_SINCE" --until "$TODAY" --types ../data/op_cards.json --out ../data/op.raw.json | head -1
+python3 -I site_data.py --raw ../data/op.raw.json --types ../data/op_cards.json --out ../data/op.json
+gzip -9 -k -f ../data/op.json && base64 -w0 ../data/op.json.gz > ../data/op.gz.b64.txt
+"$IMGPY" -I -u card_images.py --append --urls ../data/op_cards.json --prefix "op:" --raw ../data/op.raw.json \
+  --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
+echo "Done: Magic data through $UNTIL, Pokémon through $PT_UNTIL, Yu-Gi-Oh!, Riftbound and One Piece through $TODAY"

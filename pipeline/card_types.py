@@ -4,7 +4,7 @@ Usage: python3 -I card_types.py --raw ../data/modern.raw.json --cache ../data/ca
 Uses the /cards/collection endpoint (75 names per request) and waits between requests,
 as Scryfall's API guidelines ask.
 """
-import argparse, json, time, urllib.request
+import argparse, json, time, urllib.parse, urllib.request
 from pathlib import Path
 
 HEADERS = {"User-Agent": "MetagameLens/0.1", "Accept": "application/json", "Content-Type": "application/json"}
@@ -38,6 +38,23 @@ def main():
         for n in chunk:
             cache[n] = found.get(n) or found.get(n.split(" // ")[0]) or {}
         time.sleep(0.12)
+    # Names Scryfall didn't know: try a fuzzy lookup and keep it as an alias only when Scryfall confirms the
+    # alternate name (a flavor or foreign printed name). build.py applies the aliases on its next run.
+    alias_path = Path(__file__).resolve().parent.parent / "data" / "card_aliases.json"
+    aliases = json.loads(alias_path.read_text(encoding="utf-8")) if alias_path.exists() else {"aliases": {}}
+    for n in [n for n in names if not cache.get(n, {}).get("type") and n not in aliases["aliases"]]:
+        try:
+            req = urllib.request.Request("https://api.scryfall.com/cards/named?fuzzy=" + urllib.parse.quote(n), headers=HEADERS)
+            c = json.load(urllib.request.urlopen(req, timeout=30))
+        except Exception:
+            continue
+        finally:
+            time.sleep(0.12)
+        alts = {c["name"], c.get("printed_name") or "", c.get("flavor_name") or ""} | {f.get("flavor_name") or "" for f in c.get("card_faces") or []}
+        if n.lower() in {x.lower() for x in alts if x} and n != c["name"]:
+            aliases["aliases"][n] = c["name"]
+            print(f"alias: {n} -> {c['name']}")
+    alias_path.write_text(json.dumps(aliases, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     Path(a.cache).write_text(json.dumps(cache, indent=0, sort_keys=True), encoding="utf-8")
     missing = [n for n, t in cache.items() if not t.get("type")]
     print(f"cached {len(cache)} cards, {len(missing)} not found: {missing[:8]}")

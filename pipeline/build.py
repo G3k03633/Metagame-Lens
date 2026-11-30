@@ -23,6 +23,11 @@ def event_type(source, name):
     return "paper"
 
 
+SET_PREFIX = re.compile(r"^\[[A-Z0-9]{2,6}\]\s+")   # "[ZEN] Misty Rainforest"
+NUM_SUFFIX = re.compile(r"\s+\(#\d+\)$")            # "Forest (#301)"
+FOIL_SUFFIX = re.compile(r"\s+\*F\*$")              # "... (LCI) 105 *F*"
+ALIASES_PATH = Path(__file__).resolve().parent.parent / "data" / "card_aliases.json"
+ALIASES = json.loads(ALIASES_PATH.read_text(encoding="utf-8"))["aliases"] if ALIASES_PATH.exists() else {}
 LEAD_COUNT = re.compile(r"^(\d{1,2})x?\s+(\D.*)$")
 SET_SUFFIX = re.compile(r"\s+\([A-Za-z0-9]{2,6}\)(\s+\S+)?$")
 
@@ -31,7 +36,9 @@ def clean_cards(cards):
     """Strip set/collector suffixes some paper lists carry ("Arid Mesa (MH2) 244") and merge duplicates."""
     merged = {}
     for c in cards or []:
-        name, count = SET_SUFFIX.sub("", c["CardName"].strip()), c["Count"]
+        raw_name = c["CardName"].strip()
+        name, count = ALIASES.get(raw_name) or SET_SUFFIX.sub("", NUM_SUFFIX.sub("", SET_PREFIX.sub("", FOIL_SUFFIX.sub("", raw_name)))), c["Count"]
+        name = ALIASES.get(name, name)
         lead = LEAD_COUNT.match(name)
         if lead:  # some lists put the count inside the name: "2 Blood Fountain"
             name, count = lead[2], int(lead[1]) * count
