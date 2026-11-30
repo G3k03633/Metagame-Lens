@@ -1,6 +1,6 @@
 # Metagame Lens
 
-A private Magic: The Gathering metagame explorer for Modern, Pauper and Standard.
+A private Magic: The Gathering metagame explorer for Modern, Pioneer, Pauper and Standard, plus Pokémon, Yu-Gi-Oh!, Riftbound and One Piece. Deck pages for the top 32 decks link guides and videos (hand-picked ones live in data/guides.json) and show the player with the most top finishes on each deck.
 
 - **Metagame:** field share, trends, win rates with 95% intervals, top-finish conversion and matchups.
 - **Cards:** most played main deck and sideboard cards, sideboard purposes, card win rates.

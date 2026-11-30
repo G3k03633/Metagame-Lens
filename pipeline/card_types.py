@@ -16,7 +16,7 @@ def main():
     ap.add_argument("--cache", required=True)
     a = ap.parse_args()
     cache = json.loads(Path(a.cache).read_text()) if Path(a.cache).exists() else {}
-    cache = {k: v for k, v in cache.items() if isinstance(v, dict) and "legal" in v}  # refetch entries saved before legality was kept
+    cache = {k: v for k, v in cache.items() if isinstance(v, dict) and "pioneer" in (v.get("legal") or {})}  # refetch older entries
     raw = json.loads(Path(a.raw).read_text(encoding="utf-8"))
     names = sorted({n for d in raw["decks"] for _, n in d["main"] + d["side"]} - set(cache))
     print(f"{len(names)} cards to look up")
@@ -32,7 +32,7 @@ def main():
                     "cost": c.get("mana_cost") if c.get("mana_cost") is not None else face.get("mana_cost", ""),
                     "cmc": c.get("cmc", 0),
                     "colors": "".join(x for x in "WUBRG" if x in (c.get("colors") if c.get("colors") is not None else face.get("colors", []))),
-                    "legal": {f: (c.get("legalities") or {}).get(f, "") for f in ("modern", "pauper", "standard")}}
+                    "legal": {f: (c.get("legalities") or {}).get(f, "") for f in ("modern", "pioneer", "pauper", "standard")}}
             found[c["name"]] = info
             found[c["name"].split(" // ")[0]] = info
         for n in chunk:

@@ -1,0 +1,29 @@
+{
+  "_note": "Deck guides and videos found by hand. 'format' links show on every deck of that format; 'decks' links on the matching archetype. Every top-32 deck also gets YouTube and web search links.",
+  "modern": {"format": [
+      {"title": "Metagame Mentor: the fifteen Modern decks to expect at RCQs (Wizards)", "url": "https://magic.gg/news/metagame-mentor-the-top-fifteen-modern-decks-to-expect-at-rcqs"},
+      {"title": "Metagame Mentor: Modern decks to expect at Pro Tour Marvel Super Heroes (Wizards)", "url": "https://magic.gg/news/metagame-mentor-the-modern-decks-to-expect-at-pro-tour-marvel-super-heroes"}],
+    "decks": {}},
+  "pioneer": {"format": [], "decks": {}},
+  "pauper": {"format": [
+      {"title": "Understanding Pauper's metagame in 2026 (CoolStuffInc)", "url": "https://www.coolstuffinc.com/a/understanding-paupers-metagame-in-2026/"}],
+    "decks": {}},
+  "standard": {"format": [], "decks": {
+      "Gruul Aggro": [{"title": "Gruul Aggro Standard deck guide (Draftsim)", "url": "https://draftsim.com/gruul-aggro-standard-deck-guide/"}],
+      "Orzhov Sacrifice": [{"title": "Orzhov Sacrifice Standard deck guide (Draftsim)", "url": "https://draftsim.com/orzhov-sacrifice-standard-deck-guide/"}]}},
+  "ptcg": {"format": [
+      {"title": "Worlds 2026 decks round-up (Wargamer)", "url": "https://www.wargamer.com/pokemon-trading-card-game/worlds-2026-decks"}],
+    "decks": {
+      "Mega Excadrill": [{"title": "Mega Excadrill deck guide (Gamertag Mythras)", "url": "https://gamertagmythras.com/blog/pokemon-tcg/pokemon-tcg-mega-excadrill-deck-guide"}]}},
+  "ygo": {"format": [], "decks": {
+      "Despia Branded": [{"title": "Despia decks on YGOPRODeck", "url": "https://ygoprodeck.com/category/type/despia"}]}},
+  "rb": {"format": [
+      {"title": "Champion guides (Riftbound Guide)", "url": "https://riftboundguide.com/category/Champion-guides"},
+      {"title": "Utrecht's top decks (Riot)", "url": "https://riftbound.leagueoflegends.com/en-us/news/organizedplay/utrechts-top-decks/"},
+      {"title": "Radiance tier list, week 2 (riftbound.gg)", "url": "https://riftbound.gg/riftbound-meta-tier-list-best-decks-for-radiance-week-2"}],
+    "decks": {
+      "LeBlanc": [{"title": "LeBlanc average deck (RiftDecks)", "url": "https://riftdecks.com/legends/leblanc-deceiver/average-deck"}]}},
+  "op": {"format": [], "decks": {
+      "Rocks.D.Xebec": [{"title": "Blue Rocks.D.Xebec deck feature (official, Bandai)", "url": "https://en.onepiece-cardgame.com/feature/deck/deck_111.php"},
+                        {"title": "Rocks.D.Xebec decklists (Limitless)", "url": "https://onepiece.limitlesstcg.com/cards/OP17-118/decklists"}]}}
+}

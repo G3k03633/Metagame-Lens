@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Daily data refresh: rebuilds Magic (Modern, Pauper, Standard), Pokémon, Yu-Gi-Oh!, Riftbound and One Piece data.
+# Daily data refresh: rebuilds Magic (Modern, Pioneer, Pauper, Standard), Pokémon, Yu-Gi-Oh!, Riftbound and One Piece data.
 # Usage: pipeline/update.sh [work dir]   (run from anywhere; default work dir /tmp/mlens)
 # Leaves fresh data/*.gz.b64.txt, updated card caches and any new data/cards sheets in the repo.
 set -euo pipefail
@@ -28,7 +28,7 @@ if ! python3 -I -c "import PIL.Image, PIL.features" 2>/dev/null; then
   python3 -m venv "$WORK/venv" && "$WORK/venv/bin/pip" install -q pillow && IMGPY="$WORK/venv/bin/python3"
 fi
 python3 -I mtg_rotation.py --rotation ../data/rotation.json --out ../data/rotation_mtg.json || echo "rotation lookup failed; keeping the previous list"
-for F in Modern Pauper Standard; do
+for F in Modern Pioneer Pauper Standard; do
   f=$(echo "$F" | tr 'A-Z' 'a-z')
   python3 -I build.py --decks "$WORK/cache" --rules "$WORK/rules" --format "$F" --since "$SINCE" --until "$UNTIL" --out "../data/$f.raw.json" | head -4
   python3 -I card_types.py --raw "../data/$f.raw.json" --cache ../data/card_types.json | head -1
@@ -36,7 +36,7 @@ for F in Modern Pauper Standard; do
   gzip -9 -k -f "../data/$f.json"
   base64 -w0 "../data/$f.json.gz" > "../data/$f.gz.b64.txt"
 done
-"$IMGPY" -I -u card_images.py --append --raw ../data/modern.raw.json ../data/pauper.raw.json ../data/standard.raw.json \
+"$IMGPY" -I -u card_images.py --append --raw ../data/modern.raw.json ../data/pioneer.raw.json ../data/pauper.raw.json ../data/standard.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
 
 # Pokémon: Limitless online events with 64+ players. Only new tournaments are fetched (cached in data/cache/ptcg).

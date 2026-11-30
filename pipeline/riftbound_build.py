@@ -37,6 +37,33 @@ def riftcodex(path):
     return items
 
 
+def riot_gallery(path):
+    """Riot's official card gallery (riftbound.leagueoflegends.com) in the same shape as Riftcodex items.
+    It has the newest sets first, so it is the main source; cached for 3 days."""
+    if Path(path).exists() and time.time() - Path(path).stat().st_mtime < 3 * 86400:
+        return json.loads(Path(path).read_text())
+    html = urllib.request.urlopen(urllib.request.Request("https://riftbound.leagueoflegends.com/en-us/card-gallery/", headers={"User-Agent": "MetagameLens/0.1"}), timeout=90).read().decode("utf-8")
+    data = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S).group(1))
+    found = []
+    def walk(x):
+        if isinstance(x, dict):
+            if "collectorNumber" in x and "name" in x and "set" in x: found.append(x); return
+            for v in x.values(): walk(v)
+        elif isinstance(x, list):
+            for v in x: walk(v)
+    walk(data)
+    items = []
+    for c in found:
+        types = [t.get("label") for t in ((c.get("cardType") or {}).get("type") or [])]
+        energy = (((c.get("energy") or {}).get("value") or {}).get("label"))
+        items.append({"name": c["name"], "riftbound_id": c.get("id", ""),
+                      "classification": {"type": types[-1] if types else "", "domain": [d.get("label") for d in ((c.get("domain") or {}).get("values") or [])]},
+                      "attributes": {"energy": int(energy) if (energy or "").isdigit() else None},
+                      "media": {"image_url": (c.get("cardImage") or {}).get("url", "")}})
+    Path(path).write_text(json.dumps(items, separators=(",", ":"), ensure_ascii=False))
+    return items
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
@@ -47,11 +74,17 @@ def main():
     ap.add_argument("--bans", default=str(Path(__file__).resolve().parent.parent / "data" / "bans" / "riftbound.json"))
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    items = riftcodex(a.cards)
-    by_code, by_name = {}, {}
-    for c in sorted(items, key=lambda c: "(" in c["name"]):  # base printings before alternate arts
+    try:
+        gallery = riot_gallery(str(Path(a.cards).with_name("riot_gallery.json")))
+    except Exception as e:
+        print("Riot card gallery unavailable, using Riftcodex only:", e); gallery = []
+    items = gallery + riftcodex(a.cards)  # gallery first: it wins ties below
+    by_code, by_name, by_sub = {}, {}, {}
+    for c in items:  # gallery first, then Riftcodex; within each, first printing wins
         by_code.setdefault(c["riftbound_id"].lower(), c)
         by_name.setdefault(norm(c["name"]), c)
+        if (c.get("classification") or {}).get("type") == "Legend":  # Riot names legends by subtitle only ("Heart of the Tempest")
+            by_sub.setdefault(norm(c["name"]), c)
     def find(code, name):
         return by_code.get((code or "").lower().replace("/", "-")) or by_name.get(norm(name))
 
@@ -76,7 +109,7 @@ def main():
             leg = r.get("legendName")
             if not leg: continue
             if leg not in legend_colors:
-                lc = by_name.get(norm(leg)) or {}
+                lc = by_name.get(norm(leg)) or (by_sub.get(norm(leg.split(", ", 1)[1])) if ", " in leg else None) or {}
                 legend_colors[leg] = "".join(x for x in ORDER if x in "".join(DOMAIN.get(y, "") for y in (lc.get("classification") or {}).get("domain") or []))
             main_, side_ = [], []
             for sec in d["decks"].get(str(r["playerId"])) or []:

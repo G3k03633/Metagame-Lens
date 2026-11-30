@@ -1,6 +1,7 @@
 # Rebuilt by the pipeline; too large or too raw to keep in git
 data/*.raw.json
 data/modern.json
+data/pioneer.json
 data/pauper.json
 data/standard.json
 data/ptcg.json
