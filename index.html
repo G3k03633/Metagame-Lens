@@ -460,6 +460,10 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .cm-stats b{font-family:var(--font-mono);font-weight:500}
 .cm-info .linkbtn{margin-top:6px}
 @media (max-width:560px){#cm-body{flex-direction:column;align-items:center;text-align:center}.modal-card{align-items:center;text-align:center}.cm-info{align-items:center}.cm-info .linkbtn{align-self:center}}
+.dlink{cursor:pointer;text-decoration:underline solid transparent;text-underline-offset:3px;transition:text-decoration-color .15s}
+.dlink:hover,.dlink:focus-visible{text-decoration-color:currentColor}
+.zoom{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink-3);cursor:pointer;vertical-align:-5px}
+.zoom:hover,.zoom:focus-visible{background:var(--line);color:var(--ink)}
 .poppable{cursor:pointer;text-decoration:underline dotted var(--line-2);text-underline-offset:3px}
 .poppable:hover{text-decoration-color:var(--ink-2)}
 [data-pop].ctile{cursor:zoom-in}
@@ -892,7 +896,7 @@ function renderTable(r){
   const dl=d=>Math.abs(d)<.3?`<span class="delta">0.0</span>`:`<span class="delta ${d>0?"up":"down"}">${(d>0?"+":"")+d.toFixed(1)}</span>`;
   $("#meta").innerHTML=`<thead><tr>${th("name","Archetype")}${th("share","Share")}${th("delta","Δ share","r c-delta")}<th class="c-trend">12 wks</th>${th("wr","Win rate","r")}${th("matches","Matches","r c-matches")}${th("conv","Top 8 conv.","r c-conv")}</tr></thead><tbody>`+
   rows.map(a=>`<tr data-id="${a.id}" tabindex="0" aria-selected="${a.id===state.sel}">
-    <td><div class="archcell">${pips(a.c)}<span class="aname">${a.name}</span></div></td>
+    <td><div class="archcell">${pips(a.c)}<span class="aname">${DL(a)}</span></div></td>
     <td><div class="sharecell"><span class="num">${pct(a.share)}</span><span class="sbar"><i style="width:${a.share/maxShare*100}%;background:${sc(a.i)}"></i></span></div></td>
     <td class="r num c-delta">${r.noPrev?'<span class="muted">–</span>':dl(a.delta)}</td>
     <td class="c-trend">${sparkSvg(a.spark,sc(a.i))}</td>
@@ -906,13 +910,13 @@ function renderTable(r){
 function renderDrill(r){
   const a=r.rows.find(x=>x.id===state.sel);
   const mups=r.noWR?[]:r.rows.filter(b=>b.id!==a.id&&r.mx[a.i][b.i].n).map(b=>{const m=r.mx[a.i][b.i];return{b,p:m.w/m.n,n:m.n}}).filter(m=>m.n>=MIN_N).sort((x,y)=>y.p-x.p);
-  const li=m=>`<li><span>${m.b.name}</span><span class="num">${pct(m.p*100,0)} <span class="muted">${m.n}</span></span></li>`;
+  const li=m=>`<li><span>${DL(m.b)}</span><span class="num">${pct(m.p*100,0)} <span class="muted">${m.n}</span></span></li>`;
   const none=`<li class="muted">Not enough matches yet</li>`;
   const best=mups.slice(0,3),worst=mups.slice(-3).reverse().filter(m=>!best.includes(m));
   const groups=[["Core · 90%+ of lists",c=>c[1]>=90],["Common · 50–89%",c=>c[1]>=50&&c[1]<90],["Flex · under 50%",c=>c[1]<50]];
   const dist=c=>{const avg=Math.max(1,c[2]),f=Math.floor(avg),fr=avg-f,d=[0,0,0,0];if(f>=4)d[3]=1;else{d[f-1]+=1-fr;d[f]+=fr}return`<span class="dist" title="Copies among lists that play it">${d.map(v=>`<i class="${v>.01?"on":""}" style="height:${Math.max(2,v*18)}px"></i>`).join("")}</span>`};
-  const cardRows=groups.map(([lab,fn])=>{const cs=a.cards.filter(c=>c[1]>=10).filter(fn).sort((x,y)=>y[1]-x[1]||y[2]-x[2]);return cs.length?`<tr class="grp"><td colspan="4">${lab}</td></tr>`+cs.map(c=>`<tr><td class="cname" title="${c[0]}">${c[0]}</td><td class="r num"><span class="pbar"><i style="width:${c[1]}%"></i></span>${Math.round(c[1])}%</td><td class="r num">${c[2].toFixed(1)}</td><td class="r">${dist(c)}</td></tr>`).join(""):""}).join("");
-  $("#drill").innerHTML=`<div class="dhead"><span class="eyebrow">Archetype · ${r.F.label}</span><h2>${pips(a.c)}${a.name}</h2>
+  const cardRows=groups.map(([lab,fn])=>{const cs=a.cards.filter(c=>c[1]>=10).filter(fn).sort((x,y)=>y[1]-x[1]||y[2]-x[2]);return cs.length?`<tr class="grp"><td colspan="4">${lab}</td></tr>`+cs.map(c=>`<tr><td class="cname" title="${esc(c[0])}">${CL(c[0])}</td><td class="r num"><span class="pbar"><i style="width:${c[1]}%"></i></span>${Math.round(c[1])}%</td><td class="r num">${c[2].toFixed(1)}</td><td class="r">${dist(c)}</td></tr>`).join(""):""}).join("");
+  $("#drill").innerHTML=`<div class="dhead"><span class="eyebrow">Archetype · ${r.F.label}</span><h2>${pips(a.c)}${DL(a)}</h2>
     <div class="dstats"><span><b>${pct(a.share)}</b> of field</span>${r.noWR?"":`<span><b>${pct(a.wr*100)}</b> win rate (${pct(a.ci[0]*100,0)}–${pct(a.ci[1]*100,0)})</span>`}<span><b>${nf(a.lists)}</b> lists</span>${topPlayerHtml(r,a)}</div><button class="linkbtn" data-deck="${a.id}" style="margin-top:4px">Open deck page</button></div>
     ${r.noWR?"":`<div class="dsec"><h3>Matchups</h3><div class="mups"><div><div class="lbl">Best into</div><ul>${best.length?best.map(li).join(""):none}</ul></div><div><div class="lbl">Struggles against</div><ul>${worst.length?worst.map(li).join(""):none}</ul></div></div></div>`}
     <div class="dsec"><h3>Mainboard cards</h3><div class="scroll"><table class="cards"><thead><tr><th>Card</th><th class="r">Lists</th><th class="r">Avg</th><th class="r"><span class="distlab"><span>1</span><span>2</span><span>3</span><span>4</span></span></th></tr></thead><tbody>${cardRows}</tbody></table></div></div>`;
@@ -958,9 +962,9 @@ function renderMatrix(r){
     h+="</tr>"});
   $("#mx").innerHTML=h+"</tbody>";
   const a=r.rows.find(x=>x.id===state.sel);
-  $("#mx-list").innerHTML=`<p class="mxhead">How <b>${a.name}</b> does against each deck. Pick another archetype in the field above.</p>`+
+  $("#mx-list").innerHTML=`<p class="mxhead">How <b>${DL(a)}</b> does against each deck. Pick another archetype in the field above.</p>`+
     r.rows.filter(b=>b.id!==a.id&&r.mx[a.i][b.i].n).map(b=>{const m=r.mx[a.i][b.i],p=m.w/m.n,d=clamp((p-.5)/.25,-1,1)*50;
-      return`<div class="mxrow${m.n<MIN_N?" low":""}"><span class="archcell">${pips(b.c)}<span class="aname">${b.name}</span></span><span class="bar"><i style="${d>=0?`left:50%;width:${d}%`:`right:50%;width:${-d}%`};background:${d>=0?"var(--pos)":"var(--neg)"}"></i></span><span class="v">${Math.round(p*100)}%<small>${m.n}</small></span></div>`}).join("")+
+      return`<div class="mxrow${m.n<MIN_N?" low":""}"><span class="archcell">${pips(b.c)}<span class="aname">${DL(b)}</span></span><span class="bar"><i style="${d>=0?`left:50%;width:${d}%`:`right:50%;width:${-d}%`};background:${d>=0?"var(--pos)":"var(--neg)"}"></i></span><span class="v">${Math.round(p*100)}%<small>${m.n}</small></span></div>`}).join("")+
     `<p class="samplenote" style="margin:8px 0 0">Small number = matches played. Striped bars have fewer than ${MIN_N} matches.</p>`;
 }
 
@@ -1113,7 +1117,7 @@ function rogueHtml(r){
     +(x.side.size?`<div><h3>${cfg.sideName} · ${total(x.side)}</h3><ul>${[...x.side].sort((a,b)=>b[1]-a[1]).map(([n,k])=>`<li><span class="num">${k}</span><span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${esc(n)}</span></li>`).join("")}</ul></div>`:"");
   const text=[...grouped(x.main).flatMap(([,cs])=>cs).map(([n,k])=>`${k} ${deckName(n)}`),...(x.side.size?["",...[...x.side].map(([n,k])=>`${k} ${deckName(n)}`)]:[])].join("\n");
   const how=x.league?`went 5-0 in an MTGO league`:`won ${esc(x.event)}`;
-  return`<section class="panel rogue"><div class="rogue-in"><div class="rogue-head"><span class="eyebrow">Rogue Deck of the Week</span><h2>${pips(x.colors)}${esc(x.name)}</h2>
+  return`<section class="panel rogue"><div class="rogue-in"><div class="rogue-head"><span class="eyebrow">Rogue Deck of the Week</span><h2>${pips(x.colors)}${DLn(x.name,esc(x.name))}</h2>
     <p class="why">${esc(x.player)} ${how} on ${fmtDate(x.date)} with a deck only ${x.share<.1?"under 0.1":pct(x.share)} of the field is playing.</p>
     <div class="chips"><div class="chip"><span>Result</span><b>${esc(x.res||"Won")}</b></div><div class="chip"><span>Event size</span><b>${nf(x.size)}</b></div><div class="chip"><span>Field share</span><b>${x.share<.1?"<0.1%":pct(x.share)}</b></div></div>
     ${x.standout.length?`<div class="dsec" style="padding:0"><h3>Spicy picks</h3><div class="keycards">${x.standout.map(n=>`<span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${esc(n)}</span>`).join("")}</div></div>`:""}
@@ -1161,18 +1165,18 @@ function renderCardTable(r){
   const max=Math.max(...CS.map(c=>c.pct));
   const th=(k,l,cls="")=>`<th class="${cls}"><button data-csort="${k}" data-active="${key===k}" aria-label="Sort by ${l}">${l}${key===k?(dir<0?" ↓":" ↑"):""}</button></th>`;
   $("#cards-table").innerHTML=`<thead><tr><th class="rank">#</th><th>Card</th>${th("pct","Decks")}${th("avg","Avg","r c-avg")}${th("delta","Δ","r c-delta")}${th("wr","Win rate","r")}<th class="c-trend">12 wks</th>${sb?'<th class="c-tag">Purpose</th>':""}</tr></thead><tbody>`+
-    (list.length?list.map(c=>`<tr data-card="${esc(c.name)}" tabindex="0" aria-selected="${c.name===state.card}"><td class="rank num">${CS.indexOf(c)+1}</td><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${banTag(c.name)}${rotTag(c.name)}</td><td><div class="decks"><span class="num">${pct(c.pct)}</span>${segbar(c,max)}</div></td><td class="r num c-avg">${c.avg.toFixed(1)}</td><td class="r num c-delta">${r.noPrev?'<span class="muted">–</span>':dlt(c.delta)}</td><td class="r"><div class="wrcell"><span class="num">${c.n>=100?pct(c.wr*100):'<span class="muted">–</span>'}</span><span class="c-ci">${c.n>=100?ciSvg(c.wr,c.ci):""}</span></div></td><td class="c-trend">${sparkSvg(c.spark,"var(--ink-2)")}</td>${sb?`<td class="c-tag"><span class="tag">${c.tag}</span></td>`:""}</tr>`).join("")
+    (list.length?list.map(c=>`<tr data-card="${esc(c.name)}" tabindex="0" aria-selected="${c.name===state.card}"><td class="rank num">${CS.indexOf(c)+1}</td><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${ZOOM(c.name)}${banTag(c.name)}${rotTag(c.name)}</td><td><div class="decks"><span class="num">${pct(c.pct)}</span>${segbar(c,max)}</div></td><td class="r num c-avg">${c.avg.toFixed(1)}</td><td class="r num c-delta">${r.noPrev?'<span class="muted">–</span>':dlt(c.delta)}</td><td class="r"><div class="wrcell"><span class="num">${c.n>=100?pct(c.wr*100):'<span class="muted">–</span>'}</span><span class="c-ci">${c.n>=100?ciSvg(c.wr,c.ci):""}</span></div></td><td class="c-trend">${sparkSvg(c.spark,"var(--ink-2)")}</td>${sb?`<td class="c-tag"><span class="tag">${c.tag}</span></td>`:""}</tr>`).join("")
     :`<tr><td colspan="8" class="muted">No cards match “${esc(state.q)}”. Try part of the name.</td></tr>`)+"</tbody>";
 }
 function renderCardDetail(r){
   const c=CS.find(x=>x.name===state.card);if(!c){$("#card-detail").innerHTML="";return}
-  $("#card-detail").innerHTML=`<div class="cdimg">${tile(c.name,1)}</div><div class="dhead"><span class="eyebrow">${state.board==="sb"?"Sideboard":"Mainboard"} card · ${r.F.label}</span><h2 style="font-size:24px">${esc(c.name)}</h2>${c.tag?`<span><span class="tag">${c.tag}</span></span>`:""}
+  $("#card-detail").innerHTML=`<div class="cdimg">${tile(c.name,1)}</div><div class="dhead"><span class="eyebrow">${state.board==="sb"?"Sideboard":"Mainboard"} card · ${r.F.label}</span><h2 style="font-size:24px">${CL(c.name)}</h2>${c.tag?`<span><span class="tag">${c.tag}</span></span>`:""}
     <div class="dstats"><span><b>${pct(c.pct)}</b> of decks</span><span><b>${c.avg.toFixed(1)}</b> avg copies</span>${c.n?`<span><b>${pct(c.wr*100)}</b> win rate (${nf(c.n)} matches)</span>`:""}<span><b>${(c.delta>0?"+":"")+c.delta.toFixed(1)}</b> pts vs previous ${r.N} wks</span></div></div>
     <div class="dsec"><h3>Play rate, last 12 weeks</h3>${lineSvg(c.spark)}</div>
     <div class="dsec"><h3>By archetype: win rate with vs without it</h3><ul class="cd-arch">${c.per.map(x=>{
       const diff=(x.wrW-x.wrWo)*100,small=x.nW<MIN_N||x.nWo<MIN_N;
       const right=x.pNow>=98?`<span class="muted">In every list · ${pct(x.wrW*100)}</span>`:small?`<span class="muted">${pct(x.wrW*100)} with · too few lists without</span>`:`${pct(x.wrW*100)} <span class="muted">vs</span> ${pct(x.wrWo*100)} ${dlt(diff)}`;
-      return`<li><span class="archcell"><span>${pips(x.a.c)}</span><span style="min-width:0"><span class="aname" style="display:block">${x.a.name}</span><span class="muted" style="font-size:12px">${Math.round(x.pNow)}% of lists · ${x.avg.toFixed(1)} avg</span></span></span><span class="num" style="text-align:right">${right}</span></li>`}).join("")}${c.otherC>.05?`<li><span class="archcell"><span class="pips"><span class="pip" style="background:var(--s0)"></span></span><span class="aname muted">Other decks</span></span><span class="num muted">${pct(c.otherC)} of field</span></li>`:""}</ul>
+      return`<li><span class="archcell"><span>${pips(x.a.c)}</span><span style="min-width:0"><span class="aname" style="display:block">${DL(x.a)}</span><span class="muted" style="font-size:12px">${Math.round(x.pNow)}% of lists · ${x.avg.toFixed(1)} avg</span></span></span><span class="num" style="text-align:right">${right}</span></li>`}).join("")}${c.otherC>.05?`<li><span class="archcell"><span class="pips"><span class="pip" style="background:var(--s0)"></span></span><span class="aname muted">Other decks</span></span><span class="num muted">${pct(c.otherC)} of field</span></li>`:""}</ul>
       <p class="samplenote" style="margin:0">Across all decks it wins ${pct(c.wr*100)}, but that mostly reflects which decks play it. The with/without split inside one archetype is the fairer test.</p></div>`;
 }
 
@@ -1198,11 +1202,11 @@ function newCardsHtml(r){
   const top=list[0],m=cardMeta(top.name),small=x=>x.nW<MIN_N||x.nWo<MIN_N;
   const wr=x=>x.wrW==null?'<span class="muted">–</span>':small(x)?`<span class="muted" title="Fewer than ${MIN_N} matches on one side">${pct(x.wrW*100)} with · small sample</span>`:`${pct(x.wrW*100)} <span class="muted">vs</span> ${pct(x.wrWo*100)} ${dlt((x.wrW-x.wrWo)*100)}`;
   return`<section class="panel newcards"><div class="phead"><h2>New cards breaking out</h2><span class="hint">Cards first seen in the last 6 weeks, by archetype, over the last 3 weeks</span></div>
-    <div class="nctop">${tile(top.name,1)}<div class="nctext"><span class="eyebrow">Top new card</span><h3>${esc(top.name)}</h3>
-      <p>In <b>${Math.round(top.pct)}%</b> of ${esc(top.a.name)} lists (${top.lists} lists in the last 3 weeks)${top.sb?" as a sideboard card":""}, about ${top.avg.toFixed(1)} copies each. First seen ${fmtDate(top.first)}.</p>
+    <div class="nctop">${tile(top.name,1)}<div class="nctext"><span class="eyebrow">Top new card</span><h3>${CL(top.name)}</h3>
+      <p>In <b>${Math.round(top.pct)}%</b> of ${DL(top.a)} lists (${top.lists} lists in the last 3 weeks)${top.sb?" as a sideboard card":""}, about ${top.avg.toFixed(1)} copies each. First seen ${fmtDate(top.first)}.</p>
       <p class="muted">${esc(m.type||"")}</p><button class="ghost small" data-deck="${top.a.id}">Open ${esc(top.a.name)}</button></div></div>
     <div class="scroll"><table class="meta nctab"><thead><tr><th>Archetype</th><th>New card</th><th class="r">Lists</th><th class="r c-avg">Copies</th><th class="r">Win rate with vs without</th><th class="r c-first">First seen</th></tr></thead><tbody>
-    ${list.map(x=>`<tr><td><div class="archcell">${pips(x.a.c)}<span class="aname">${esc(x.a.name)}</span></div></td><td><span class="aname poppable" tabindex="0" role="button" data-prev="${esc(x.name)}" data-pop="${esc(x.name)}">${esc(x.name)}</span>${x.sb?' <span class="tag">Sideboard</span>':""} <span class="lcost">${costHtml(cardMeta(x.name).cost)}</span></td><td class="r num">${Math.round(x.pct)}%</td><td class="r num c-avg">${x.avg.toFixed(1)}</td><td class="r num">${wr(x)}</td><td class="r num c-first">${fmtDate(x.first)}</td></tr>`).join("")}
+    ${list.map(x=>`<tr><td><div class="archcell">${pips(x.a.c)}<span class="aname">${DL(x.a)}</span></div></td><td><span class="aname poppable" tabindex="0" role="button" data-prev="${esc(x.name)}" data-pop="${esc(x.name)}">${esc(x.name)}</span>${x.sb?' <span class="tag">Sideboard</span>':""} <span class="lcost">${costHtml(cardMeta(x.name).cost)}</span></td><td class="r num">${Math.round(x.pct)}%</td><td class="r num c-avg">${x.avg.toFixed(1)}</td><td class="r num">${wr(x)}</td><td class="r num c-first">${fmtDate(x.first)}</td></tr>`).join("")}
     </tbody></table></div>
     <div class="tfoot">${loose?"Nothing new has reached 15% of an archetype's lists yet, so this shows early adoption from 5%. ":""}New means the card first appeared in the results within the last 6 weeks. Lists = share of the archetype's lists in the last 3 weeks that run it. Win rates cover the last 4 weeks, so very new cards often show a small sample.</div></section>`;
 }
@@ -1211,7 +1215,7 @@ function newCardsHtml(r){
 let lastFocus=null;
 function openCard(n){const m=cardMeta(n),st=imgStyle(n);let ctx="";
   if(state.view==="decks"&&DECK){const a=DECK.a,mc=a.cards.find(c=>c[0]===n),sc2=(a.sb||SB[a.id]||[]).find(c=>c[0]===n);
-    ctx=`<div class="cm-stats">${mc?`<span><b>${Math.round(mc[1])}%</b> of ${esc(a.name)} lists main deck, ${mc[2].toFixed(1)} copies</span>`:""}${sc2?`<span><b>${Math.round(sc2[1])}%</b> sideboard, ${sc2[2].toFixed(1)} copies</span>`:""}${!mc&&!sc2?`<span class="muted">Not usually played in ${esc(a.name)}</span>`:""}</div>
+    ctx=`<div class="cm-stats">${mc?`<span><b>${Math.round(mc[1])}%</b> of ${DL(a)} lists main deck, ${mc[2].toFixed(1)} copies</span>`:""}${sc2?`<span><b>${Math.round(sc2[1])}%</b> sideboard, ${sc2[2].toFixed(1)} copies</span>`:""}${!mc&&!sc2?`<span class="muted">Not usually played in ${esc(a.name)}</span>`:""}</div>
       ${mc||sc2?`<button class="linkbtn" data-cardfilter="${esc(n)}">Show ${esc(a.name)} lists with this card</button>`:""}`}
   else if(CS&&CS.length){const c=CS.find(x=>x.name===n);if(c)ctx=`<div class="cm-stats"><span><b>${pct(c.pct)}</b> of ${R.F.label} decks</span><span><b>${c.avg.toFixed(1)}</b> average copies</span></div>`}
   $("#cm-body").innerHTML=`${st?`<div class="cm-img" style="${st}" role="img" aria-label="${esc(n)}"></div>`:`<div class="cm-img fallback">${tile(n,1)}</div>`}
@@ -1247,23 +1251,23 @@ function renderDotw(){
   $("#v-dotw").innerHTML=`<div class="dotw">
     <section class="panel hero">
       <span class="eyebrow">Deck of the Week · ${r.F.label} · ${wk(23)}</span>
-      <h2>${pips(a.c)}${a.name}</h2>
+      <h2>${pips(a.c)}${DL(a)}</h2>
       <p class="why">${a.name} took ${pct(top.last)} of the ${r.F.label} field last week, up ${top.delta.toFixed(1)} points on its four-week average. That jump is about ${top.z.toFixed(1)} times its normal week-to-week swing, the biggest of any archetype.</p>
       <div class="chips"><div class="chip"><span>Last week</span><b>${pct(top.last)}</b></div><div class="chip"><span>4-wk avg</span><b>${pct(top.base)}</b></div>${r.noWR?"":`<div class="chip"><span>Win rate</span><b>${pct(a.wr*100)}</b></div>`}<div class="chip"><span>Top 8 conv.</span><b>${a.conv.toFixed(2)}×</b></div></div>
       ${colSvg(r.series[a.i].slice(12),sc(a.i),top.base)}
-      <div class="dsec" style="padding:0"><h3>Key cards</h3><div class="keycards">${a.cards.filter(c=>c[1]>=90).map(c=>`<span>${Math.max(1,Math.round(c[2]))} ${esc(c[0])}</span>`).join("")}</div></div>
+      <div class="dsec" style="padding:0"><h3>Key cards</h3><div class="keycards">${a.cards.filter(c=>c[1]>=90).map(c=>CL(c[0],`${Math.max(1,Math.round(c[2]))} ${esc(c[0])}`)).join("")}</div></div>
       <button class="linkbtn" data-deck="${a.id}">Open the ${a.name} deck page</button>
     </section>
     <div class="side">
-      ${over?`<section class="panel mini"><span class="eyebrow">Overperformer</span><h3>${pips(over.c)}${over.name}</h3><p>Makes up ${pct(over.share)} of the field but ${pct(Math.min(99,over.share*over.conv))} of top finishes over the last four weeks, a ${over.conv.toFixed(2)}× conversion rate.</p></section>`:""}
-      ${br?`<section class="panel mini"><span class="eyebrow">Breakout brew</span><h3>${pips(br.c)}${esc(br.name)}</h3><p>${esc(br.record)}. ${r.real?(br.recent?"A rarely seen deck with a strong finish in the last two weeks.":"No new brews stood out lately, so this is the most recent strong finish from a rarely seen deck."):"The classifier couldn't match it to any known archetype."}</p><div class="keycards">${br.cards.map(c=>`<span>${esc(c)}</span>`).join("")}</div></section>`:""}
-      ${card?`<section class="panel mini"><span class="eyebrow">Card of the week</span><h3>${esc(card.name)}</h3><p>In ${pct(card.lastWk)} of decks last week, up from ${pct(card.base4)} over the previous four weeks. ${card.sb?G().sideName:"Main deck"} card${card.tag&&card.tag!=="Other"?` (${card.tag.toLowerCase()})`:""}, mostly in ${card.per.slice(0,2).map(x=>x.a.name).join(" and ")||"other decks"}.</p></section>`:""}
+      ${over?`<section class="panel mini"><span class="eyebrow">Overperformer</span><h3>${pips(over.c)}${DL(over)}</h3><p>Makes up ${pct(over.share)} of the field but ${pct(Math.min(99,over.share*over.conv))} of top finishes over the last four weeks, a ${over.conv.toFixed(2)}× conversion rate.</p></section>`:""}
+      ${br?`<section class="panel mini"><span class="eyebrow">Breakout brew</span><h3>${pips(br.c)}${DLn(br.name,esc(br.name))}</h3><p>${esc(br.record)}. ${r.real?(br.recent?"A rarely seen deck with a strong finish in the last two weeks.":"No new brews stood out lately, so this is the most recent strong finish from a rarely seen deck."):"The classifier couldn't match it to any known archetype."}</p><div class="keycards">${br.cards.map(c=>CL(c)).join("")}</div></section>`:""}
+      ${card?`<section class="panel mini"><span class="eyebrow">Card of the week</span><h3>${CL(card.name)}</h3><p>In ${pct(card.lastWk)} of decks last week, up from ${pct(card.base4)} over the previous four weeks. ${card.sb?G().sideName:"Main deck"} card${card.tag&&card.tag!=="Other"?` (${card.tag.toLowerCase()})`:""}, mostly in ${card.per.slice(0,2).map(x=>DL(x.a)).join(" and ")||"other decks"}.</p></section>`:""}
     </div>
   </div>
   ${r.real?rogueHtml(r):""}
   ${r.real?newCardsHtml(r):""}
   <section class="panel"><div class="phead"><h2>Past picks</h2><span class="hint">Biggest riser each week</span></div>
-    <ul class="archive">${archive.map(({k,p})=>`<li><span class="wk">${wk(k)}</span><span class="archcell">${pips(p.a.c)}<span class="aname">${p.a.name}</span></span><span class="num">${pct(p.last)} ${dlt(p.delta)}</span></li>`).join("")}</ul></section>
+    <ul class="archive">${archive.map(({k,p})=>`<li><span class="wk">${wk(k)}</span><span class="archcell">${pips(p.a.c)}<span class="aname">${DL(p.a)}</span></span><span class="num">${pct(p.last)} ${dlt(p.delta)}</span></li>`).join("")}</ul></section>
   <p class="samplenote">${r.real?"Picks are computed from real results each week.":"Picks are computed from the sample data each week. The breakout brew is a hand-written example."}</p>`;
 }
 
@@ -1368,7 +1372,7 @@ function renderDecks(r){
   const sorted=[...shownCards].sort((x,y)=>key==="name"?dir*x.name.localeCompare(y.name):(rank(x)-rank(y))||dir*(x[key]-y[key]));
   const ok=cards.filter(c=>!c.every&&!c.small).sort((x,y)=>y.diff-x.diff);
   const best=ok.filter(c=>c.diff>0).slice(0,3),worst=ok.filter(c=>c.diff<0).slice(-3).reverse();
-  const chip=c=>`<span class="pchip"><b>${esc(c.name)}</b> ${dlt(c.diff)}</span>`;
+  const chip=c=>`<span class="pchip"><b>${CL(c.name)}</b> ${dlt(c.diff)}</span>`;
   const th=(k,l,cls="")=>`<th class="${cls}"><button data-dsort="${k}" data-active="${key===k}" aria-label="Sort by ${l}">${l}${key===k?(dir<0?" ↓":" ↑"):""}</button></th>`;
   const cfg=G(),boardTag=b=>b==="sb"?` <span class="tag">${cfg.sideName}</span>`:b==="land"?` <span class="tag">${cfg.resName}</span>`:"";
   const avgDist=Math.round(lists.reduce((s,L)=>s+L.dist,0)/(lists.length||1));
@@ -1384,7 +1388,7 @@ function renderDecks(r){
     <div class="ctools">${cfg.side?`<button class="toggle" id="dk-sb" aria-pressed="${state.dkSb}"><span class="sw"></span>${cfg.sideName} only</button>`:""}${cfg.res?`<button class="toggle" id="dk-nl" aria-pressed="${state.dkNoLands}"><span class="sw"></span>Hide ${cfg.resLabel}</button>`:""}${neSeg()}<span class="muted" style="font-size:12px">${sorted.length} of ${cards.length} cards</span></div>
     ${r.noWR?`<p class="samplenote" style="padding:0 16px 10px;margin:0">Only top-cut decklists are published for this game, without match records, so there are no card win rates.</p>`:`<div class="perf"><div><span class="lbl">Highest win rate when played</span><div class="pchips">${best.length?best.map(chip).join(""):'<span class="muted">Nothing stands out yet</span>'}</div></div><div><span class="lbl">Lowest win rate when played</span><div class="pchips">${worst.length?worst.map(chip).join(""):'<span class="muted">Nothing stands out yet</span>'}</div></div></div>`}
     <div class="scroll"><table class="meta ptab"><thead><tr>${th("name","Card")}${th("pNow","Lists","r")}${th("avg","Avg","r c-avg")}${r.noWR?"":th("wrW","With","r")+th("wrWo","Without","r c-wo")+th("diff","Difference","r")}</tr></thead><tbody>
-    ${sorted.map(c=>`<tr class="${c.small&&!c.every?"dim":""} cardrow" data-filtercard="${esc(c.name)}" tabindex="0" aria-selected="${state.listCard===c.name}"><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${boardTag(c.board)}${banTag(c.name)}${rotTag(c.name)}</td><td class="r num">${Math.round(c.pNow)}%</td><td class="r num c-avg">${c.avg.toFixed(1)}</td>${r.noWR?"":`<td class="r num">${pct(c.wrW*100)}</td>
+    ${sorted.map(c=>`<tr class="${c.small&&!c.every?"dim":""} cardrow" data-filtercard="${esc(c.name)}" tabindex="0" aria-selected="${state.listCard===c.name}"><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${ZOOM(c.name)}${boardTag(c.board)}${banTag(c.name)}${rotTag(c.name)}</td><td class="r num">${Math.round(c.pNow)}%</td><td class="r num c-avg">${c.avg.toFixed(1)}</td>${r.noWR?"":`<td class="r num">${pct(c.wrW*100)}</td>
       ${c.every?`<td class="r muted c-wo">–</td><td class="r muted">In every list</td>`:`<td class="r num c-wo">${pct(c.wrWo*100)}</td><td class="r"><span class="wrcell">${c.small?'<span class="muted" title="Fewer than 40 matches on one side">small sample</span>':dlt(c.diff)}${diffSvg(c.small?0:c.diff)}</span></td>`}`}</tr>`).join("")}
     </tbody></table></div>
     <div class="tfoot">Cards in every list can't be compared, and cards with under ${MIN_N} matches on either side are greyed out. A gap of a couple of points within a single archetype is a hint, not proof.</div></section>
@@ -1406,6 +1410,14 @@ function groupOf(n){const t=(cardMeta(n).type||"").split(" // ")[0],g=gameOf(sta
 function costHtml(cost){return(cost||"").split(" // ")[0].match(/\{[^}]+\}/g)?.map(s=>{const v=s.slice(1,-1);return"WUBRGC".includes(v)&&v.length===1?`<i class="ms" style="background:var(--pip${v})"></i>`:`<i class="ms gen">${esc(v.replace("/",""))}</i>`}).join("")||""}
 function frameOf(n){const m=cardMeta(n),t=(m.type||"").split(" // ")[0];if(/\bLand\b/.test(t))return"var(--frame-land)";const c=m.colors||"";return c.length===1?`var(--pip${c})`:c.length>1?"var(--frame-gold)":"var(--frame-c)"}
 let CARDIMG=null;
+/* One way to link names everywhere: card names preview on hover and open the card on click; deck names open the deck page. */
+function CL(n,txt){return`<span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${txt??esc(n)}</span>`}
+function ZOOM(n){return`<button class="zoom" data-pop="${esc(n)}" data-prev="${esc(n)}" aria-label="View ${esc(n)}" title="View card"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`}
+function DL(a,txt){return a&&a.id?`<span class="dlink" tabindex="0" role="link" data-deck="${a.id}">${txt??esc(a.name)}</span>`:(txt??esc(a?a.name:""))}
+function DLn(name,txt){const i=REAL&&isReal(state.format)?REAL.archs.findIndex(x=>x[0]===name):-1;return i>=0?DL({id:"a"+i,name},txt):(txt??esc(name))}
+function openDeck(id){if(!$("#cardmodal").hidden)closeCard();
+  if(R&&R.real&&!R.rows.some(a=>a.id===id)){const all=computeReal({archLimit:9999}).rows,k=all.findIndex(a=>a.id===id);if(k<0)return;state.archLimit=Math.ceil((k+1)/14)*14;R=null}
+  state.view="decks";state.sel=id;state.deckList="avg";state.listShow=10;state.listCard="";state.listPlayer="";HAND=null;writeHash();render();scrollTo({top:0})}
 let GUIDES=null;
 async function loadGuides(){try{const res=await fetch("data/guides.json");if(res.ok)GUIDES=await res.json()}catch(e){console.warn("Guides unavailable",e)}}
 function topPlayer(r,a){if(!r.real||!r.winDecks)return null;const c=new Map();r.winDecks.forEach(k=>{if(k.a===a.i&&k.top){const e=c.get(k.p)||[0,0];e[0]++;e[1]+=k.w-k.l;c.set(k.p,e)}});
@@ -1487,7 +1499,7 @@ function renderDeckPanel(){
     }else{
       body=`<div class="dl">${grouped(L.main).map(([G,cs])=>`<div><h3>${G} · ${cs.reduce((s,c)=>s+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgM)}</span>${banTag(n,L.date,k)}${rotTag(n)}<span class="lcost">${costHtml(cardMeta(n).cost)}</span></li>`).join("")}</ul></div>`).join("")}
         ${G().side?`<div><h3>${G().sideName} · ${total(L.sb)}</h3><ul>${[...L.sb.entries()].sort((x,y)=>y[1]-x[1]).map(([n,k])=>`<li><span class="num">${k}</span><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgS)}</span>${banTag(n,L.date,k)}${rotTag(n)}</li>`).join("")}</ul></div>`:""}</div>`;
-      if(!L.avg){const cut=L.diffs.filter(x=>x.d<0&&!(x.b==="main"?L.main:L.sb).has(x.n));if(cut.length)body+=`<p class="samplenote" style="margin:0 16px 8px">Cut from the average: ${cut.map(x=>`${x.d} ${esc(x.n)}`).join(", ")}</p>`}
+      if(!L.avg){const cut=L.diffs.filter(x=>x.d<0&&!(x.b==="main"?L.main:L.sb).has(x.n));if(cut.length)body+=`<p class="samplenote" style="margin:0 16px 8px">Cut from the average: ${cut.map(x=>`${x.d} ${CL(x.n)}`).join(", ")}</p>`}
     }
     if(L.avg)body+=`<div class="tfoot">Every card in at least half the lists at its usual copy count, then topped up to the usual deck size with the next most played cards. It's built from what people played, so it can include cards banned since.</div>`;
   }else if(tab==="hand"){
@@ -1518,8 +1530,8 @@ function renderDeckPanel(){
     body=`<div class="exports">${fm.map(([k,t,d])=>`<div class="exp"><div class="exphead"><span><b>${t}</b><span class="muted"> · ${d}</span></span><button class="ghost" data-copy="exp-${k}">Copy</button></div><textarea id="exp-${k}" readonly rows="6" aria-label="${t} export">${esc(exportText(L,k))}</textarea></div>`).join("")}
       <p class="samplenote" id="copy-msg" role="status">Downloads are blocked inside this page, so copy the text and paste it where you need it.</p></div>`;
   }
-  const lb=listBans(L.main,L.sb,L.date),warn=lb.length?`<p class="banwarn" role="note">${lb.every(x=>x.b.later)?"Legal when played, but ":""}${lb.length===1?"1 card":lb.length+" cards"} in this list ${lb.every(x=>x.b.later)?"have since been":"break the current"} ${lb.every(x=>x.b.later)?"banned":"ban list"}: ${lb.map(x=>`<b>${esc(x.n)}</b> (${esc(x.b.hard?x.b.text.charAt(0).toLowerCase()+x.b.text.slice(1):"over the "+x.b.limit+"-copy limit")})`).join(", ")}.</p>`:"";
-  const lr=listRot(L.main,L.sb),ri=REAL&&REAL.rotation,rwarn=lr.names.length&&ri?`<p class="rotwarn" role="note"><b>${lr.copies} of ${total(L.main)+total(L.sb)} cards</b> ${ri.confirmed?"rotate out on "+fmtDate(new Date(ri.date+"T00:00:00Z"))+", "+ri.date.slice(0,4):"are expected to rotate around "+new Date(ri.date+"T00:00:00Z").toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"})+" (not yet confirmed)"}: ${lr.names.slice(0,8).map(esc).join(", ")}${lr.names.length>8?` and ${lr.names.length-8} more`:""}.</p>`:"";
+  const lb=listBans(L.main,L.sb,L.date),warn=lb.length?`<p class="banwarn" role="note">${lb.every(x=>x.b.later)?"Legal when played, but ":""}${lb.length===1?"1 card":lb.length+" cards"} in this list ${lb.every(x=>x.b.later)?"have since been":"break the current"} ${lb.every(x=>x.b.later)?"banned":"ban list"}: ${lb.map(x=>`<b>${CL(x.n)}</b> (${esc(x.b.hard?x.b.text.charAt(0).toLowerCase()+x.b.text.slice(1):"over the "+x.b.limit+"-copy limit")})`).join(", ")}.</p>`:"";
+  const lr=listRot(L.main,L.sb),ri=REAL&&REAL.rotation,rwarn=lr.names.length&&ri?`<p class="rotwarn" role="note"><b>${lr.copies} of ${total(L.main)+total(L.sb)} cards</b> ${ri.confirmed?"rotate out on "+fmtDate(new Date(ri.date+"T00:00:00Z"))+", "+ri.date.slice(0,4):"are expected to rotate around "+new Date(ri.date+"T00:00:00Z").toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"})+" (not yet confirmed)"}: ${lr.names.slice(0,8).map(n=>CL(n)).join(", ")}${lr.names.length>8?` and ${lr.names.length-8} more`:""}.</p>`:"";
   $("#dlpanel").innerHTML=`<div class="phead dlhead"><div><h2>${esc(L.title)}</h2><span class="hint">${sub}</span></div>
     ${L.avg?"":`<button class="ghost small" data-list="avg">Back to average</button>`}</div>
     <div class="dltools"><div class="seg" role="tablist" aria-label="Deck panel">${seg("dtab","list","Decklist",tab)}${seg("dtab","hand","Sample hand",tab)}${seg("dtab","export","Export",tab)}</div>
@@ -1554,7 +1566,7 @@ function renderBrowser(){
 function renderBrowserList(){
   const D=DECK,all=filteredLists(),show=all.slice(0,state.listShow),card=state.listCard;
   const item=L=>`<li><button class="lpick" data-list="${L.key}" aria-pressed="${state.deckList===L.key}"><span class="lrow"><span class="lmeta"><b>${esc(L.event)}</b><span class="muted">${L.player?esc(L.player)+" · ":""}${fmtDate(L.date)}</span></span><span class="lspice">${(()=>{const lr=listRot(L.main,L.sb);return lr.copies?`<span class="rottag" title="${esc(lr.names.join(", "))}">${lr.copies} rotating</span>`:""})()}${(()=>{const lb=listBans(L.main,L.sb,L.date);return lb.length?`<span class="bantag${lb.every(x=>x.b.later)?" later":""}" title="${esc(lb.map(x=>x.n+": "+x.b.text).join("; "))}">${lb.length} banned</span>`:""})()}${card?`<span class="dchip">${(L.main.get(card)||0)+(L.sb.has(card)?` + ${L.sb.get(card)} SB`:"")} ${esc(card)}</span>`:""}${meterHtml(L.tier)}<span class="muted num">${L.dist} off</span></span></span>
-    <span class="dchips">${L.diffs.length?L.diffs.slice(0,3).map(x=>`<span class="dchip${x.off?" off":""}">${x.d>0?"+":"−"}${Math.abs(x.d)} ${esc(x.n)}${x.b==="sb"?" (SB)":""}</span>`).join(""):'<span class="muted">Card for card the average list</span>'}</span></button></li>`;
+    <span class="dchips">${L.diffs.length?L.diffs.slice(0,3).map(x=>`<span class="dchip${x.off?" off":""}" data-prev="${esc(x.n)}">${x.d>0?"+":"−"}${Math.abs(x.d)} ${esc(x.n)}${x.b==="sb"?" (SB)":""}</span>`).join(""):'<span class="muted">Card for card the average list</span>'}</span></button></li>`;
   const filt=card||state.listPlayer.trim();
   $("#blist").innerHTML=`${filt?`<div class="activef">${card?`<span class="fchip">Runs ${esc(card)} <button data-clearf="card" aria-label="Clear card filter">×</button></span>`:""}${state.listPlayer.trim()?`<span class="fchip">Player “${esc(state.listPlayer.trim())}” <button data-clearf="player" aria-label="Clear player filter">×</button></span>`:""}<span class="muted">${nf(all.length)} of ${nf(D.lists.length)} lists${card&&D.lists.length?` (${Math.round(all.length/D.lists.length*100)}%)`:""}</span></div>`:""}
     <ul class="lists">${filt?"":`<li><button class="lpick avgpick" data-list="avg" aria-pressed="${state.deckList==="avg"}"><span class="lrow"><span class="lmeta"><b>Average list</b><span class="muted">Built from ${nf(D.a.listN??D.a.lists)} lists</span></span></span></button></li>`}${show.length?show.map(item).join(""):`<li class="muted" style="padding:12px 0">No decklists match. Clear a filter to see more.</li>`}</ul>
@@ -1591,6 +1603,8 @@ function select(id,fromTable){state.sel=id;renderTable(R);renderDrill(R);renderT
 document.addEventListener("click",e=>{
   const pop=e.target.closest("[data-pop]");
   if(pop&&!(HAND&&HAND.toBottom&&e.target.closest(".hcard"))){openCard(pop.dataset.pop);return}
+  const dk=e.target.closest(".dlink[data-deck]");
+  if(dk){openDeck(dk.dataset.deck);return}
   const fr=e.target.closest("tr[data-filtercard]");
   if(fr){filterByCard(fr.dataset.filtercard);return}
   const t=e.target.closest("button,tr[data-id],th[data-id],tr[data-card]");if(!t)return;
@@ -1599,7 +1613,7 @@ document.addEventListener("click",e=>{
     if(!GCFG[g].events.some(e=>e[0]===state.events))state.events="all";writeHash();render()}}
   else if(t.dataset.v){state.view=t.dataset.v;writeHash();render()}
   else if(t.dataset.goto){state.view="meta";state.sel=t.dataset.goto;writeHash();render();scrollTo({top:0})}
-  else if(t.dataset.deck){state.view="decks";state.sel=t.dataset.deck;state.deckList="avg";HAND=null;writeHash();render();scrollTo({top:0})}
+  else if(t.dataset.deck){openDeck(t.dataset.deck)}
   else if(t.dataset.pick){state.sel=t.dataset.pick;state.deckList="avg";state.listShow=10;state.listCard="";state.listPlayer="";HAND=null;renderDecks(R)}
   else if(t.dataset.dtab){state.deckTab=t.dataset.dtab;renderDeckPanel()}
   else if(t.dataset.dview){state.deckView=t.dataset.dview;renderDeckPanel()}
@@ -1633,7 +1647,7 @@ document.addEventListener("click",e=>{
   else if(t.dataset.src){const k=t.dataset.src,on=Object.values(state.proSrc).filter(Boolean).length;if(state.proSrc[k]&&on===1)return;state.proSrc[k]=!state.proSrc[k];render()}
   else if(t.dataset.id){select(t.dataset.id,t.tagName==="TR")}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#cardmodal").hidden){closeCard();return}if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".poppable")){e.preventDefault();openCard(e.target.dataset.pop);return}const t=e.target.closest&&e.target.closest("tr[data-id],tr[data-card],tr[data-filtercard]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.click()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#cardmodal").hidden){closeCard();return}if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".poppable")){e.preventDefault();openCard(e.target.dataset.pop);return}if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".dlink")){e.preventDefault();openDeck(e.target.dataset.deck);return}const t=e.target.closest&&e.target.closest("tr[data-id],tr[data-card],tr[data-filtercard]");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();t.click()}});
 document.addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const t=e.target.closest&&e.target.closest("[data-prev]");if(!t)return;const st=imgStyle(t.dataset.prev);if(!st)return;
   showTip(e,`<div class="previmg" style="${st}"></div>`);tip.classList.add("imgtip");const move=ev=>showTip(ev,tip.innerHTML);const out=()=>{hideTip();tip.classList.remove("imgtip");t.removeEventListener("pointermove",move);t.removeEventListener("pointerleave",out)};t.addEventListener("pointermove",move);t.addEventListener("pointerleave",out)});
 $("#cardmodal").addEventListener("click",e=>{if(e.target.id==="cardmodal")closeCard()});
