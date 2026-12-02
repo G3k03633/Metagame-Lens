@@ -75,4 +75,6 @@ python3 -I site_data.py --raw ../data/op.raw.json --types ../data/op_cards.json 
 gzip -9 -k -f ../data/op.json && base64 -w0 ../data/op.json.gz > ../data/op.gz.b64.txt
 "$IMGPY" -I -u card_images.py --append --urls ../data/op_cards.json --prefix "op:" --raw ../data/op.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
+# Prices for every game (Scryfall, YGOPRODeck, tcgcsv.com). A failed source keeps its previous prices.
+python3 -I -u prices.py --data ../data --out ../data/prices.json 2>&1 | grep -v retrying | tail -7
 echo "Done: Magic data through $UNTIL, Pokémon through $PT_UNTIL, Yu-Gi-Oh!, Riftbound and One Piece through $TODAY"
