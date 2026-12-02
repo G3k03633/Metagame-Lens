@@ -1,6 +1,7 @@
 """Card prices for every game, written to data/prices.json for the site.
 
 Keys match the card image index: "Name" for Magic, "ptcg:Name SET", "ygo:Name", "rb:Name", "op:Name (SET-NUM)".
+Prices are stored in USD with the Bank of Canada USD/CAD rate under "fx"; the site shows Canadian dollars.
 Each value is [usd, tix]: usd is the cheapest TCGplayer market price across printings that play the same, tix is the
 cheapest MTGO price (Magic only, else null).
 
@@ -185,6 +186,16 @@ def onepiece(cards_path):
     return out
 
 
+def usd_cad(old):
+    """Bank of Canada daily USD/CAD rate; keeps the previous rate if the fetch fails."""
+    try:
+        o = getj("https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=1")["observations"][-1]
+        return {"CAD": float(o["FXUSDCAD"]["v"]), "date": o["d"], "source": "Bank of Canada"}
+    except Exception as e:
+        print("exchange rate fetch failed:", e, file=sys.stderr)
+        return old or {"CAD": 1.40, "date": "", "source": "fallback"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="../data")
@@ -216,7 +227,9 @@ def main():
         cards = {k: v for k, v in cards.items() if not is_g(k)}
         cards.update({k: [round(v[0], 2) if v[0] else None, round(v[1], 2) if v[1] else None] for k, v in got.items()})
         print(f"{g}: {len(got)} cards priced")
-    json.dump({"currency": "USD", "updated": time.strftime("%Y-%m-%d", time.gmtime()), "cards": cards},
+    fx = usd_cad(old.get("fx"))
+    print(f"USD/CAD {fx['CAD']} ({fx['date']})")
+    json.dump({"currency": "USD", "fx": fx, "updated": time.strftime("%Y-%m-%d", time.gmtime()), "cards": cards},
               open(a.out, "w"), separators=(",", ":"), ensure_ascii=False)
     print(f"{len(cards)} prices -> {a.out}")
 

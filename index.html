@@ -467,6 +467,23 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .cm-stats b{font-family:var(--font-mono);font-weight:500}
 .cm-info .linkbtn{margin-top:6px}
 @media (max-width:560px){#cm-body{flex-direction:column;align-items:center;text-align:center}.modal-card{align-items:center;text-align:center}.cm-info{align-items:center}.cm-info .linkbtn{align-self:center}}
+#tour[hidden]{display:none}
+#tour .tb{position:fixed;z-index:90;background:rgb(10 12 16 / .55)}
+#tour .tring{position:fixed;z-index:91;border-radius:10px;box-shadow:0 0 0 3px var(--accent),0 0 0 7px rgb(255 255 255 / .25);pointer-events:none;transition:all .2s}
+.tpop{position:fixed;z-index:92;background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 18px 50px rgb(0 0 0 / .4);display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45}
+.tpop h3{margin:0;font-family:var(--font-display);text-transform:uppercase;font-size:20px;letter-spacing:.01em}
+.tpop p{margin:0}
+.tp-top{display:flex;justify-content:space-between;align-items:center}
+.tp-step{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tp-x{border:0;background:none;color:var(--ink-2);font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
+.tp-try{background:var(--accent-wash);border-radius:8px;padding:6px 10px;font-weight:600}
+.tp-try::before{content:"👉 "}
+.tp-btns{display:flex;align-items:center;gap:8px;margin-top:4px}
+.tp-btns .linkbtn{margin-left:auto}
+.tp-dots{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.tp-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
+.tp-dots i.done{background:var(--ink-3)}.tp-dots i.on{background:var(--accent);width:16px;border-radius:3px}
+.tourbtn{margin-top:10px;align-self:flex-start}
 .helpbtn{order:2;align-self:center;margin-bottom:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .helpbtn span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
 .helpbtn:hover{border-color:var(--ink-3)}
@@ -579,7 +596,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
       <button class="chk" data-src="league" aria-pressed="true">5-0 league</button><button class="chk" data-src="challenge" aria-pressed="true">Challenge Top 8</button><button class="chk" data-src="paper" aria-pressed="true">Paper Top 8</button></div></div>
   </div>
   <div class="backdrop" id="backdrop"></div>
-  <div class="welcome" id="welcome" hidden><div><b>New here?</b> Pick a game and format at the top, then look around: the <b>Metagame</b> tab shows which decks people play and how often they win. Click any deck name to see its decklists and price, and any card name to see the card.</div><div class="welcome-btns"><button class="linkbtn" data-help="1">Show me how it works</button><button class="ghost" id="welcome-x">Got it</button></div></div>
+  <div class="welcome" id="welcome" hidden><div><b>New here?</b> Pick a game and format at the top, then look around: the <b>Metagame</b> tab shows which decks people play and how often they win. Click any deck name to see its decklists and price, and any card name to see the card.</div><div class="welcome-btns"><button class="linkbtn" data-tour="1">Take the 1-minute tour</button><button class="ghost" data-help="1">Read the guide</button><button class="ghost" id="welcome-x">Got it</button></div></div>
   <p class="viewhint" id="viewhint"></p>
   <div class="summary" id="summary"></div>
 
@@ -654,9 +671,14 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
   <button data-v="decks"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2.5" width="9" height="12" rx="1.5"/><path d="M4 6v9.5A1.5 1.5 0 0 0 5.5 17H12"/></svg>Decks</button>
   <button data-v="dotw"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.8l2.1 4.4 4.8.6-3.5 3.3.9 4.8L10 13.6l-4.3 2.3.9-4.8-3.5-3.3 4.8-.6z"/></svg>This week</button>
 </nav>
+<div id="tour" hidden><div class="tb" id="tb0"></div><div class="tb" id="tb1"></div><div class="tb" id="tb2"></div><div class="tb" id="tb3"></div><div class="tring" id="tring"></div>
+  <div class="tpop" id="tpop" role="dialog" aria-modal="false" aria-labelledby="tp-title"><div class="tp-top"><span class="tp-step" id="tp-step"></span><button class="tp-x" data-tourend="1" aria-label="End tour">×</button></div>
+    <h3 id="tp-title"></h3><p id="tp-text"></p><p class="tp-try" id="tp-try" hidden></p>
+    <div class="tp-btns"><button class="ghost" data-tourback="1" id="tp-back">Back</button><span class="tp-dots" id="tp-dots"></span><button class="linkbtn" data-tournext="1" id="tp-next">Next</button></div></div></div>
 <div class="modal" id="guide" hidden><div class="modal-card guide-card" role="dialog" aria-modal="true" aria-labelledby="g-title"><button class="cm-x" data-closeguide="1" aria-label="Close">×</button>
   <h2 id="g-title">How to use Metagame Lens</h2>
   <p class="muted">Real tournament results, updated every day, so you can see which decks are good right now.</p>
+  <button class="linkbtn tourbtn" data-tour="1">Take the interactive tour</button>
   <ol class="gsteps">
     <li><b>Pick a game and format</b> with the buttons at the top (for example Magic, then Modern).</li>
     <li><b>Metagame</b> lists the most played decks. Click a row to see a quick summary on the side, or click the deck's name to open its full page.</li>
@@ -673,7 +695,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
     <dt>Win rate</dt><dd>How often the deck wins its matches. 50% is average; 55% is very strong. The dot shows the estimate and the faint bar the range it's likely in: blue means it's clearly above average, red clearly below, grey not sure yet.</dd>
     <dt>Matches</dt><dd>How many matches the win rate is based on. More matches means a more reliable number.</dd>
     <dt>Top 8 rate</dt><dd>How much more often the deck makes the top 8 than you'd expect from how much it's played. Above 1.0× means it does better than its numbers suggest.</dd>
-    <dt>Deck price</dt><dd>About what it costs to buy the cards for a typical list, using the cheapest version of each card. For Magic, the MTGO price is also shown in tix.</dd>
+    <dt>Deck price</dt><dd>About what it costs to buy the cards for a typical list, in Canadian dollars, using the cheapest version of each card. Prices come from TCGplayer in US dollars and are converted at the Bank of Canada's daily rate. For Magic, the MTGO price is also shown in tix.</dd>
     <dt>Average list</dt><dd>A decklist made from the cards most players of that deck run, at the usual number of copies.</dd>
     <dt>Spice</dt><dd>How different one list is from the average list. Spicy lists play unusual cards.</dd>
     <dt>Top finishes only / Proven players only</dt><dd>Count only decks that did well, or only players who have done well recently, to filter out casual entries.</dd>
@@ -682,7 +704,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 </div></div>
 <div class="modal" id="cardmodal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cm-title"><button class="cm-x" id="cm-close" aria-label="Close">×</button><div id="cm-body"></div></div></div>
 <footer class="sitefoot"><div class="footin">
-  <p><b>Data and thanks.</b> Magic results come from <a href="https://github.com/Jiliac/MTGODecklistCache">MTGODecklistCache</a>, maintained by Jiliac, with archetypes from <a href="https://github.com/Jiliac/MTGOFormatData">MTGOFormatData</a> and card data and images from <a href="https://scryfall.com">Scryfall</a>. Pokémon results come from the <a href="https://play.limitlesstcg.com">Limitless</a> tournament platform, with card data and images from the <a href="https://pokemontcg.io">Pokémon TCG API</a>. Yu-Gi-Oh! decklists, card data and images come from <a href="https://ygoprodeck.com">YGOPRODeck</a>. Riftbound results come from <a href="https://boundrift.com">BoundRift</a>, with card data from <a href="https://riftcodex.com">Riftcodex</a>. One Piece results and card images come from <a href="https://play.limitlesstcg.com">Limitless</a>. Prices are TCGplayer prices, from <a href="https://scryfall.com">Scryfall</a> for Magic (plus MTGO prices), <a href="https://ygoprodeck.com">YGOPRODeck</a> for Yu-Gi-Oh! and <a href="https://tcgcsv.com">tcgcsv.com</a> for the other games; they're estimates and change daily. Thank you to everyone who keeps these projects running.</p>
+  <p><b>Data and thanks.</b> Magic results come from <a href="https://github.com/Jiliac/MTGODecklistCache">MTGODecklistCache</a>, maintained by Jiliac, with archetypes from <a href="https://github.com/Jiliac/MTGOFormatData">MTGOFormatData</a> and card data and images from <a href="https://scryfall.com">Scryfall</a>. Pokémon results come from the <a href="https://play.limitlesstcg.com">Limitless</a> tournament platform, with card data and images from the <a href="https://pokemontcg.io">Pokémon TCG API</a>. Yu-Gi-Oh! decklists, card data and images come from <a href="https://ygoprodeck.com">YGOPRODeck</a>. Riftbound results come from <a href="https://boundrift.com">BoundRift</a>, with card data from <a href="https://riftcodex.com">Riftcodex</a>. One Piece results and card images come from <a href="https://play.limitlesstcg.com">Limitless</a>. Prices are TCGplayer prices, from <a href="https://scryfall.com">Scryfall</a> for Magic (plus MTGO prices), <a href="https://ygoprodeck.com">YGOPRODeck</a> for Yu-Gi-Oh! and <a href="https://tcgcsv.com">tcgcsv.com</a> for the other games; they're estimates, converted to Canadian dollars at the <a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/">Bank of Canada</a> daily rate, and change daily. Thank you to everyone who keeps these projects running.</p>
   <p>Metagame Lens is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p>
   <p>Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. Yu-Gi-Oh! is a trademark of Konami Digital Entertainment, Studio Dice and Shueisha. Riftbound and League of Legends are trademarks of Riot Games, Inc. ONE PIECE is © Eiichiro Oda/Shueisha, Toei Animation, and the card game is by Bandai. This site isn't affiliated with or endorsed by The Pokémon Company, Nintendo, Konami, Riot Games or Bandai. It's a free, non-commercial fan project, and nothing is sold here.</p>
 </div></footer>
@@ -772,7 +794,7 @@ const TAGS={
  "Counters & discard":["Mystical Dispute","Duress","Negate","Disdainful Stroke"],
  "Anti-aggro":["Anger of the Gods","Engineered Explosives","Kozilek's Return","Fiery Cannonade","Electrickery","Weather the Storm","Suffocating Fumes","Pyroclasm","Malicious Eclipse","Moment's Peace","Fire Magic","Elspeth's Smite","Circle of Protection: Red","Cuombajj Witches"],
  "Mana & combo hate":["High Noon","Damping Sphere","Sorcerous Spyglass","Obsidian Charmaw","Blood Moon"],
- "Color hosers":["Pyroblast","Hydroblast","Blue Elemental Blast","Red Elemental Blast","Celestial Purge","Sanctifier en-Vec","Kor Firewalker","Veil of Summer","Hallowed Moonlight"]
+ "Colour hosers":["Pyroblast","Hydroblast","Blue Elemental Blast","Red Elemental Blast","Celestial Purge","Sanctifier en-Vec","Kor Firewalker","Veil of Summer","Hallowed Moonlight"]
 };
 [["Graveyard hate",["Leyline of the Void","Tormod's Crypt","Cling to Dust","Unlicensed Hearse","Bojuka Bog","Rest in Peace","Ashiok, Dream Render","Dauthi Voidwalker"]],
  ["Artifact hate",["Force of Vigor","Meltdown","Shattering Spree","Abrade","Collector Ouphe","Stony Silence","Ancient Grudge","Kolaghan's Command","Foundation Breaker","Torpor Orb","Erode"]],
@@ -943,7 +965,7 @@ function moreBtn(r){return r.moreArch>0?`<button class="ghost small" data-morear
 function renderTable(r){
   $("#field-more").innerHTML=r.real?moreBtn(r):"";
   $("#mxsec").hidden=!!r.noWR;
-  $("#field-note").textContent=r.noWR?"Only top-cut decklists are published for Yu-Gi-Oh!, without match records, so share is the share of top cuts and there are no win rates or matchups. Top 8 conversion compares Top 8 share with top-cut share.":r.real&&r.fk==="op"?"Win rate is each leader's match record across Limitless events with 24+ players, mirrors included. Every player's record is published, but most events don't publish full decklists, so card stats and average lists use the lists that are public.":r.real&&r.fk==="rb"?"Win rate is each legend's match record across BoundRift events with 32+ players, mirrors included, from every player whose legend is known. Matchups exclude mirrors. Only some players publish decklists, so card stats and average lists use those lists alone.":r.real&&r.fk==="ptcg"?"Win rate is each archetype's match record across Limitless events with 64+ players, mirrors included. Every player's record is published, so these are true win rates. The bar shows a 95% interval.":r.real?"Win rate compares each archetype's match record in Challenges and paper events with the average published deck, centered on 50%. MTGO only publishes the top 32 of each Challenge, so raw records run high; leagues only publish 5-0s and are left out. Mirrors are included. The bar shows a 95% interval; points are blue or red only when it clears 50%.":"Win rate excludes mirrors and always counts every match in the selected events, so the top-finishes filter doesn't inflate it. The bar shows a 95% interval; points are blue or red only when the interval clears 50%.";
+  $("#field-note").textContent=r.noWR?"Only top-cut decklists are published for Yu-Gi-Oh!, without match records, so share is the share of top cuts and there are no win rates or matchups. Top 8 conversion compares Top 8 share with top-cut share.":r.real&&r.fk==="op"?"Win rate is each leader's match record across Limitless events with 24+ players, mirrors included. Every player's record is published, but most events don't publish full decklists, so card stats and average lists use the lists that are public.":r.real&&r.fk==="rb"?"Win rate is each legend's match record across BoundRift events with 32+ players, mirrors included, from every player whose legend is known. Matchups exclude mirrors. Only some players publish decklists, so card stats and average lists use those lists alone.":r.real&&r.fk==="ptcg"?"Win rate is each archetype's match record across Limitless events with 64+ players, mirrors included. Every player's record is published, so these are true win rates. The bar shows a 95% interval.":r.real?"Win rate compares each archetype's match record in Challenges and paper events with the average published deck, centred on 50%. MTGO only publishes the top 32 of each Challenge, so raw records run high; leagues only publish 5-0s and are left out. Mirrors are included. The bar shows a 95% interval; points are blue or red only when it clears 50%.":"Win rate excludes mirrors and always counts every match in the selected events, so the top-finishes filter doesn't inflate it. The bar shows a 95% interval; points are blue or red only when the interval clears 50%.";
   const {key,dir}=state.sort;
   const rows=[...r.rows].sort((a,b)=>key==="name"?dir*a.name.localeCompare(b.name):dir*(a[key]-b[key]));
   const maxShare=Math.max(...r.rows.map(x=>x.share));
@@ -1275,7 +1297,7 @@ function openCard(n){const m=cardMeta(n),st=imgStyle(n);let ctx="";
       ${mc||sc2?`<button class="linkbtn" data-cardfilter="${esc(n)}">Show ${esc(a.name)} lists with this card</button>`:""}`}
   else if(CS&&CS.length){const c=CS.find(x=>x.name===n);if(c)ctx=`<div class="cm-stats"><span><b>${pct(c.pct)}</b> of ${R.F.label} decks</span><span><b>${c.avg.toFixed(1)}</b> average copies</span></div>`}
   $("#cm-body").innerHTML=`${st?`<div class="cm-img" style="${st}" role="img" aria-label="${esc(n)}"></div>`:`<div class="cm-img fallback">${tile(n,1)}</div>`}
-    <div class="cm-info"><h3 id="cm-title">${esc(n)}</h3>${m.cost?`<span class="cm-cost">${costHtml(m.cost)}</span>`:""}<p class="muted">${esc(m.type||"")}</p>${(()=>{const b=banInfo(n);return b?`<p class="banwarn" style="margin:0">${esc(b.title)}.</p>`:""})()}${(()=>{const r=rotInfo(n);return r?`<p class="rotwarn" style="margin:0">${esc(r.title)}.</p>`:""})()}${(()=>{const p=priceOf(n);return p&&(p[0]||p[1])?`<p class="cm-price">${p[0]?`<b>${money(p[0])}</b> paper`:""}${p[1]?`${p[0]?" · ":""}<b>${tixFmt(p[1])}</b> on MTGO`:""}<br><span class="muted">${esc(priceSource().split(";")[0])}, updated ${esc(PRICES.updated)}</span></p>`:""})()}${ctx}</div>`;
+    <div class="cm-info"><h3 id="cm-title">${esc(n)}</h3>${m.cost?`<span class="cm-cost">${costHtml(m.cost)}</span>`:""}<p class="muted">${esc(m.type||"")}</p>${(()=>{const b=banInfo(n);return b?`<p class="banwarn" style="margin:0">${esc(b.title)}.</p>`:""})()}${(()=>{const r=rotInfo(n);return r?`<p class="rotwarn" style="margin:0">${esc(r.title)}.</p>`:""})()}${(()=>{const p=priceOf(n);return p&&(p[0]||p[1])?`<p class="cm-price">${p[0]?`<b>${money(p[0])}</b> CAD`:""}${p[1]?`${p[0]?" · ":""}<b>${tixFmt(p[1])}</b> on MTGO`:""}<br><span class="muted">${esc(priceSource().split(";")[0])}. Updated ${esc(PRICES.updated)}.</span></p>`:""})()}${ctx}</div>`;
   lastFocus=document.activeElement;$("#cardmodal").hidden=false;hideTip();setTimeout(()=>$("#cm-close").focus(),20)}
 function closeCard(){$("#cardmodal").hidden=true;if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(_){}}
 function filterByCard(n){state.listCard=n;state.listShow=10;state.deckList="avg";renderDecks(R);$("#browser").scrollIntoView({behavior:smooth(),block:"start"})}
@@ -1469,16 +1491,19 @@ let CARDIMG=null,PRICES=null;
 async function loadPrices(){try{const res=await fetch("data/prices.json");if(res.ok)PRICES=await res.json()}catch(e){console.warn("Prices unavailable",e)}}
 function priceOf(n){if(!PRICES)return null;const pre=G().img,c=PRICES.cards;return c[pre+n]||c[pre+n.split(" // ")[0]]||null}
 function usd(n){const p=priceOf(n);return p&&p[0]||0}
-function money(v,approx){if(!v)return"–";const t=v<10?"$"+v.toFixed(2):"$"+Math.round(v).toLocaleString("en-US");return approx?"≈ "+t:t}
-function tixFmt(v){return v<10?v.toFixed(2)+" tix":Math.round(v).toLocaleString("en-US")+" tix"}
+const FX=()=>(PRICES&&PRICES.fx&&PRICES.fx.CAD)||1.4;
+/* Prices are stored in USD and shown in Canadian dollars at the Bank of Canada daily rate. */
+function money(v,approx){if(!v)return"–";const c=v*FX(),t=c<10?"$"+c.toFixed(2):"$"+Math.round(c).toLocaleString("en-CA");return approx?"≈ "+t:t}
+function tixFmt(v){return v<10?v.toFixed(2)+" tix":Math.round(v).toLocaleString("en-CA")+" tix"}
 /* Cost of a list: sum of copies × cheapest price. Cards with no price count as 0 and are reported. */
 function listPrice(main,sb){let u=0,t=0,miss=0,tMiss=0;for(const m of [main,sb])m&&m.forEach((k,n)=>{const p=priceOf(n);if(p&&p[0])u+=k*p[0];else miss++;if(p&&p[1])t+=k*p[1];else tMiss++});return{usd:u,tix:t,miss,tMiss}}
 /* Typical cost of an archetype: every card weighted by how often it's played and how many copies. */
 function archPrice(a){if(!PRICES)return 0;let u=0;for(const cs of [a.cards||[],a.sb||[]])cs.forEach(c=>{u+=(c[1]/100)*c[2]*usd(c[0])});return u}
 function linePrice(n,k){const v=usd(n);return PRICES?`<span class="lprice" title="${v?k+" × "+money(v):"No price found"}">${v?money(v*k):"–"}</span>`:""}
-function priceSource(){const g=gameOf(state.format);return g==="mtg"?"cheapest paper printing on TCGplayer, via Scryfall; MTGO prices in tix":g==="ygo"?"cheapest TCGplayer price, via YGOPRODeck":"TCGplayer market price of the cheapest version, via tcgcsv.com"}
+function fxNote(){const f=PRICES&&PRICES.fx;return f?"converted to Canadian dollars at the Bank of Canada rate (US$1 = C$"+f.CAD.toFixed(4)+(f.date?", "+f.date:"")+")":"converted to Canadian dollars"}
+function priceSource(){const g=gameOf(state.format);return(g==="mtg"?"cheapest paper printing on TCGplayer, via Scryfall":g==="ygo"?"cheapest TCGplayer price, via YGOPRODeck":"TCGplayer market price of the cheapest version, via tcgcsv.com")+", "+fxNote()+(g==="mtg"?"; MTGO prices in tix":"")}
 function priceLine(main,sb){if(!PRICES)return"";const lp=listPrice(main,sb);if(!lp.usd)return"";const mtg=gameOf(state.format)==="mtg";
-  return`<span class="pricetag" title="Prices from ${esc(priceSource())}. Updated ${esc(PRICES.updated)}.${lp.miss?" "+lp.miss+" card"+(lp.miss===1?" has":"s have")+" no price and count as $0.":""}"><b>${money(lp.usd,true)}</b> paper${mtg&&lp.tix?` · <b>${tixFmt(lp.tix)}</b> MTGO`:""}</span>`}
+  return`<span class="pricetag" title="Prices from ${esc(priceSource())}. Updated ${esc(PRICES.updated)}.${lp.miss?" "+lp.miss+" card"+(lp.miss===1?" has":"s have")+" no price and count as $0.":""}"><b>${money(lp.usd,true)}</b> CAD${mtg&&lp.tix?` · <b>${tixFmt(lp.tix)}</b> MTGO`:""}</span>`}
 /* One way to link names everywhere: card names preview on hover and open the card on click; deck names open the deck page. */
 function CL(n,txt){return`<span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${txt??esc(n)}</span>`}
 function ZOOM(n){return`<button class="zoom" data-pop="${esc(n)}" data-prev="${esc(n)}" aria-label="View ${esc(n)}" title="View card"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`}
@@ -1647,8 +1672,68 @@ function showTip(e,html){tip.innerHTML=html;tip.hidden=false;const w=tip.offsetW
 function hideTip(){tip.hidden=true}
 
 let R;
-const COL_TIPS={"Deck":"The deck's name. Click it to open the deck page.","Play rate":"Percent of all decks entered that were this deck","Change":"How much this moved compared with the time period before","Trend":"Play rate over the last 12 weeks","Win rate":"How often it wins its matches; 50% is average","Matches":"Number of matches the win rate is based on","Top 8 rate":"How much more often it makes the top 8 than its play rate predicts; above 1.0× is better than expected","Deck price":"About what a typical list costs, using the cheapest version of each card","Price":"Cheapest price for one copy","Decks":"Percent of decks that play this card","Avg copies":"Average number of copies in decks that play it"};
+const COL_TIPS={"Deck":"The deck's name. Click it to open the deck page.","Play rate":"Percent of all decks entered that were this deck","Change":"How much this moved compared with the time period before","Trend":"Play rate over the last 12 weeks","Win rate":"How often it wins its matches; 50% is average","Matches":"Number of matches the win rate is based on","Top 8 rate":"How much more often it makes the top 8 than its play rate predicts; above 1.0× is better than expected","Deck price":"About what a typical list costs in Canadian dollars, using the cheapest version of each card","Price":"Cheapest price for one copy, in Canadian dollars","Decks":"Percent of decks that play this card","Avg copies":"Average number of copies in decks that play it"};
 const VIEW_HINTS={meta:"Which decks people are playing, and how well they do. Click a deck name to open its page.",cards:"The most played cards in this format. Click a card to see which decks use it.",decks:"Everything about one deck: decklists, price, sample hands and guides. Pick a deck with the buttons below.",dotw:"This week's highlights: the deck on the rise, a rogue winner and new cards."};
+/* ---------- guided tour: dims the page around one real element at a time ---------- */
+const TOUR=[
+  {sel:["#game"],view:"meta",t:"Pick a game",x:"Switch between Magic, Pokémon, Yu-Gi-Oh!, Riftbound and One Piece here. Everything on the site follows your choice.",try:"Try it: click another game, then press Next."},
+  {sel:["#fmt"],t:"Pick a format",x:"Magic has four formats (Modern, Pioneer, Pauper and Standard). The other games have one."},
+  {sel:["#views","#bottomnav"],t:"Four pages",x:"<b>Metagame</b>: which decks are popular and winning. <b>Cards</b>: the most played cards. <b>Decks</b>: one deck in detail. <b>Deck of the Week</b>: this week's highlights."},
+  {sel:["#filterbar","#filters-open"],t:"Filters",x:"Choose how far back to look and which tournaments count. Every page updates to match."},
+  {sel:["#meta thead"],view:"meta",t:"Reading the table",x:"<b>Play rate</b>: how often you'll face the deck. <b>Win rate</b>: how often it wins (50% is average). <b>Deck price</b>: about what it costs, in Canadian dollars. Hover a column name any time for a reminder."},
+  {sel:["#meta tbody tr:first-child .dlink"],view:"meta",t:"Open a deck",x:"Deck names are links. Clicking anywhere else on the row shows a quick summary on the side instead.",try:"Try it: click the deck's name.",click:true},
+  {sel:["#v-decks .dtitle"],view:"decks",t:"The deck page",x:"How popular the deck is, its win rate, what the average list costs and who has the most top finishes with it."},
+  {sel:["#dlpanel"],view:"decks",t:"The decklist",x:"The average list, built from what most players run. Switch between pictures and a text list, or use Export to copy it into your game client."},
+  {sel:['#dlpanel [data-dtab="hand"]'],view:"decks",t:"Practise a hand",x:"Deal yourself a random opening hand to see how the deck plays.",try:"Try it: click Sample hand.",click:true},
+  {sel:["#dlpanel .handbar","#dlpanel"],view:"decks",t:"Your opening hand",x:"Use these buttons to draw more cards, take a mulligan or deal a new hand. Click any card in the hand to see it up close, with its price."},
+  {sel:["#browser .lfilters","#browser"],view:"decks",t:"Real decklists",x:"Below these boxes are hundreds of lists from real tournaments. Search by player or by card, then tap a list to see it. The red bars show how spicy (unusual) each list is compared with the average."},
+  {sel:["#help-open"],t:"You're all set",x:"Open <b>How to use</b> any time for the full guide to every number, or to take this tour again."}
+];
+let TOUR_I=-1,TOUR_EL=null;
+const tourVisible=el=>el&&el.getClientRects().length&&getComputedStyle(el).visibility!=="hidden";
+function tourFind(st){for(const q of st.sel){const el=[...document.querySelectorAll(q)].find(tourVisible);if(el)return el}return null}
+function startTour(){closeGuide();if(!$("#cardmodal").hidden)closeCard();document.body.classList.remove("filters-open");$("#welcome").hidden=true;try{localStorage.setItem("ml-welcomed","1")}catch(_){}
+  $("#tour").hidden=false;tourGo(0,1)}
+function endTour(){TOUR_I=-1;TOUR_EL=null;$("#tour").hidden=true}
+function tourGo(i,dir){
+  if(i<0)i=0;if(i>=TOUR.length){endTour();return}
+  const st=TOUR[i];
+  if(st.view&&state.view!==st.view){state.view=st.view;writeHash();render()}
+  setTimeout(()=>{
+    const el=tourFind(st);
+    if(!el){tourGo(i+dir,dir);return}
+    TOUR_I=i;TOUR_EL=el;
+    el.scrollIntoView({block:el.getBoundingClientRect().height>innerHeight*.55?"start":"center",behavior:"auto"});
+    $("#tp-step").textContent=`Step ${i+1} of ${TOUR.length}`;
+    $("#tp-title").textContent=st.t;$("#tp-text").innerHTML=st.x;
+    $("#tp-try").hidden=!st.try;$("#tp-try").textContent=st.try||"";
+    $("#tp-back").disabled=i===0;
+    $("#tp-next").textContent=i===TOUR.length-1?"Finish":st.click?"Skip":"Next";
+    $("#tp-dots").innerHTML=TOUR.map((_,k)=>`<i class="${k===i?"on":k<i?"done":""}"></i>`).join("");
+    tourPlace();$("#tp-next").focus({preventScroll:true});
+  },60);
+}
+function tourPlace(){
+  if(TOUR_I<0||!TOUR_EL)return;
+  if(!TOUR_EL.isConnected){const el=tourFind(TOUR[TOUR_I]);if(!el)return;TOUR_EL=el}
+  const r=TOUR_EL.getBoundingClientRect(),pad=6,W=innerWidth,H=innerHeight;
+  const L=Math.max(0,r.left-pad),T=Math.max(0,r.top-pad),Rr=Math.min(W,r.right+pad),B=Math.min(H,r.bottom+pad);
+  const set=(id,x,y,w,h)=>Object.assign($(id).style,{left:x+"px",top:y+"px",width:Math.max(0,w)+"px",height:Math.max(0,h)+"px"});
+  set("#tb0",0,0,W,T);set("#tb1",0,B,W,H-B);set("#tb2",0,T,L,B-T);set("#tb3",Rr,T,W-Rr,B-T);set("#tring",L,T,Rr-L,B-T);
+  const pop=$("#tpop"),pw=Math.min(360,W-24),ph=pop.offsetHeight||200;
+  pop.style.width=pw+"px";
+  let top=B+10;if(top+ph>H-12)top=T-10-ph;if(top<12)top=Math.max(12,H-ph-12);
+  pop.style.top=top+"px";pop.style.left=Math.min(Math.max(12,L),W-pw-12)+"px";
+}
+addEventListener("resize",()=>tourPlace());addEventListener("scroll",()=>tourPlace(),{passive:true});
+document.addEventListener("click",e=>{
+  if(TOUR_I<0)return;
+  if(e.target.closest("[data-tournext]")){tourGo(TOUR_I+1,1);return}
+  if(e.target.closest("[data-tourback]")){tourGo(TOUR_I-1,-1);return}
+  if(e.target.closest("[data-tourend]")){endTour();return}
+  if(TOUR_EL&&TOUR_EL.contains(e.target)){const st=TOUR[TOUR_I];setTimeout(()=>{if(st.click)tourGo(TOUR_I+1,1);else tourPlace()},80)}
+});
+document.addEventListener("keydown",e=>{if(TOUR_I<0)return;if(e.key==="Escape"){endTour();e.stopImmediatePropagation()}else if(e.key==="ArrowRight")tourGo(TOUR_I+1,1);else if(e.key==="ArrowLeft")tourGo(TOUR_I-1,-1)},true);
 function openGuide(){$("#guide").hidden=false;$("#guide .cm-x").focus()}
 function closeGuide(){$("#guide").hidden=true}
 function render(){
@@ -1657,7 +1742,7 @@ function render(){
   $("#filterbar").hidden=$("#summary").hidden=state.view==="dotw";
   document.querySelectorAll("#views button,#bottomnav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===state.view));
   if(state.view==="dotw")document.body.classList.remove("filters-open");
-  $("#viewhint").innerHTML=`${VIEW_HINTS[state.view]||""} <button class="linkbtn inline" data-help="1">How to use</button>`;
+  $("#viewhint").innerHTML=`${VIEW_HINTS[state.view]||""} <button class="linkbtn inline" data-tour="1">Take the tour</button>`;
   const noData=!isReal(state.format)&&!FORMATS[state.format].arch.length;
   $("#nodata").hidden=!noData;
   if(noData){VIEWS.forEach(v=>$("#v-"+v).hidden=true);$("#summary").innerHTML="";const st=REAL_ST[state.format],lab=FORMATS[state.format].label;
@@ -1677,6 +1762,7 @@ function select(id,fromTable){state.sel=id;renderTable(R);renderDrill(R);renderT
 document.addEventListener("click",e=>{
   const pop=e.target.closest("[data-pop]");
   if(pop&&!(HAND&&HAND.toBottom&&e.target.closest(".hcard"))){openCard(pop.dataset.pop);return}
+  if(e.target.closest("[data-tour]")){startTour();return}
   if(e.target.closest("#help-open,[data-help]")){openGuide();return}
   if(e.target.closest("[data-closeguide]")||e.target.id==="guide"){closeGuide();return}
   if(e.target.id==="welcome-x"){$("#welcome").hidden=true;try{localStorage.setItem("ml-welcomed","1")}catch(_){}return}
