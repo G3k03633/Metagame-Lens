@@ -2,7 +2,10 @@
 
 Usage: python3 -I site_data.py --raw ../data/modern.raw.json --rules <MTGOFormatData repo> --out ../data/modern.json
 """
-import argparse, json, re
+import argparse, json, re, sys
+from pathlib import Path as _P
+sys.path.insert(0, str(_P(__file__).resolve().parent))  # -I leaves the script folder off the path
+import arch_merge
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -43,6 +46,14 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     raw = json.loads(Path(a.raw).read_text(encoding="utf-8"))
+    # Fold duplicate archetype names together (see arch_merge.py) and remember which names each one absorbed.
+    merged = arch_merge.merge(raw, Path(__file__).resolve().parent.parent / "data" / "archetype_merges.json")
+    aka = defaultdict(Counter)
+    for d in raw["decks"]:
+        if d.get("archetype_was") and d["archetype_was"] != d["archetype"]:
+            aka[d["archetype"]][d["archetype_was"]] += 1
+    if merged:
+        print(f"merged {len(merged)} archetype names: " + ", ".join(f"{x} -> {t}" for x, t in list(merged.items())[:6]) + (" ..." if len(merged) > 6 else ""))
     land_names = ({c["Name"] for c in load_json(Path(a.rules) / "Formats" / "card_colors.json")["Lands"]} | BASICS) if a.rules else set()
     if a.types and Path(a.types).exists():
         types = json.loads(Path(a.types).read_text(encoding="utf-8"))
@@ -94,7 +105,7 @@ def main():
         matches.append([m["event"], arch_ix[m["a"]], arch_ix[m["b"]], 1 if g1 > g2 else 2 if g2 > g1 else 0])
     out = {"format": raw["format"], "end": raw["until"], "built": date.today().isoformat(),
            "source": "MTGO and Melee results via MTGODecklistCache (Jiliac fork); archetypes from MTGOFormatData",
-           "archs": [[n, arch_colors[n].most_common(1)[0][0]] for n in archs],
+           "archs": [[n, arch_colors[n].most_common(1)[0][0]] + ([[x for x, _ in aka[n].most_common()]] if aka[n] else []) for n in archs],
            "cards": cards,
            "meta": [[(types.get(c) or {}).get("type", ""), (types.get(c) or {}).get("cost", ""), (types.get(c) or {}).get("cmc", 0), (types.get(c) or {}).get("colors", ""),
                      (types.get(c) or {}).get("set", "") + (" " + str((types.get(c) or {}).get("number", "")) if (types.get(c) or {}).get("number") else "") or str((types.get(c) or {}).get("id", "")),

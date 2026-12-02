@@ -395,6 +395,8 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .ghost.small{padding:4px 10px;font-size:12px}
 .dl li .lcost{margin-left:auto;display:inline-flex;gap:1px;flex:none}
 .dl li>span:nth-child(2){min-width:0}
+.dl .lname{min-width:0;overflow-wrap:anywhere}
+.dl .lname .bantag,.dl .lname .rottag{margin:1px 0 1px 6px;line-height:1.5}
 .ms{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px var(--line-2) inset;font-style:normal;font-size:8px;font-weight:700;color:var(--ink);font-family:var(--font-body);flex:none}
 .ms.gen{background:var(--mid)}
 .visual{display:flex;flex-wrap:wrap;gap:14px;padding:0 16px 16px;align-items:flex-start}
@@ -484,6 +486,9 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .tp-dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
 .tp-dots i.done{background:var(--ink-3)}.tp-dots i.on{background:var(--accent);width:16px;border-radius:3px}
 .tourbtn{margin-top:10px;align-self:flex-start}
+.gplan{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);max-width:90ch}
+.gplan h3{margin:0 0 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.gplan p{margin:0;font-size:14px;line-height:1.5}.gplan .gnote{margin-top:6px;font-size:12px}
 .helpbtn{order:2;align-self:center;margin-bottom:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .helpbtn span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px}
 .helpbtn:hover{border-color:var(--ink-3)}
@@ -1191,7 +1196,7 @@ function realRogue(r){
 }
 function rogueHtml(r){
   const x=realRogue(r);if(!x)return`<section class="panel rogue"><div class="phead"><h2>Rogue Deck of the Week</h2></div><p class="samplenote" style="padding:0 16px 16px;margin:0">No rarely played deck has won an event in the last few weeks.</p></section>`;
-  const cfg=G(),cols=grouped(x.main).map(([g2,cs])=>`<div><h3>${g2} · ${cs.reduce((t,c)=>t+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${esc(n)}</span>${banTag(n,x.date,k)}${rotTag(n)}</li>`).join("")}</ul></div>`).join("")
+  const cfg=G(),cols=grouped(x.main).map(([g2,cs])=>`<div><h3>${g2} · ${cs.reduce((t,c)=>t+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span class="lname"><span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${esc(n)}</span>${banTag(n,x.date,k)}${rotTag(n)}</span></li>`).join("")}</ul></div>`).join("")
     +(x.side.size?`<div><h3>${cfg.sideName} · ${total(x.side)}</h3><ul>${[...x.side].sort((a,b)=>b[1]-a[1]).map(([n,k])=>`<li><span class="num">${k}</span><span class="poppable" tabindex="0" role="button" data-pop="${esc(n)}" data-prev="${esc(n)}">${esc(n)}</span></li>`).join("")}</ul></div>`:"");
   const text=[...grouped(x.main).flatMap(([,cs])=>cs).map(([n,k])=>`${k} ${deckName(n)}`),...(x.side.size?["",...[...x.side].map(([n,k])=>`${k} ${deckName(n)}`)]:[])].join("\n");
   const how=x.league?`went 5-0 in an MTGO league`:`won ${esc(x.event)}`;
@@ -1456,7 +1461,7 @@ function renderDecks(r){
   const avgDist=Math.round(lists.reduce((s,L)=>s+L.dist,0)/(lists.length||1));
   $("#v-decks").innerHTML=`
   <section class="panel dpick"><div class="picker" role="group" aria-label="Archetype">${r.rows.map(x=>`<button data-pick="${x.id}" aria-pressed="${x.id===a.id}">${pips(x.c)}${x.short}</button>`).join("")}${r.real&&r.moreArch>0?`<button class="morepick" data-morearch="1">+ ${Math.min(14,r.moreArch)} more</button>`:""}</div>
-    <div class="dtitle"><h2>${pips(a.c)}${a.name}</h2><div class="dstats"><span><b>${pct(a.share)}</b> of field</span>${r.noWR?"":`<span><b>${pct(a.wr*100)}</b> win rate</span>`}<span><b>${nf(a.listN??a.lists)}</b> ${G().partialLists?"published ":""}lists</span><span>Typical list is <b>${SPICE_TIERS[clamp(SPICE_TIERS.findIndex(t=>avgDist<=t[1]),0,3)][0].toLowerCase()}</b> (${avgDist} cards off the average)</span>${PRICES?`<span>Average list ${priceLine(avgM,avgS)}</span>`:""}${topPlayerHtml(r,a)}${(()=>{const lr=listRot(avgM,avgS);return lr.copies?`<span class="rotstat">Rotation: <b>${lr.copies}</b> of ${total(avgM)+total(avgS)} average-list cards leave</span>`:""})()}</div></div></section>
+    <div class="dtitle"><h2>${pips(a.c)}${a.name}</h2><div class="dstats"><span><b>${pct(a.share)}</b> of field</span>${r.noWR?"":`<span><b>${pct(a.wr*100)}</b> win rate</span>`}<span><b>${nf(a.listN??a.lists)}</b> ${G().partialLists?"published ":""}lists</span><span>Typical list is <b>${SPICE_TIERS[clamp(SPICE_TIERS.findIndex(t=>avgDist<=t[1]),0,3)][0].toLowerCase()}</b> (${avgDist} cards off the average)</span>${PRICES?`<span>Average list ${priceLine(avgM,avgS)}</span>`:""}${topPlayerHtml(r,a)}${(()=>{const lr=listRot(avgM,avgS);return lr.copies?`<span class="rotstat">Rotation: <b>${lr.copies}</b> of ${total(avgM)+total(avgS)} average-list cards leave</span>`:""})()}</div></div>${planHtml(r,a,avgM)}</section>
   <div class="grid deckgrid">
     <section class="panel" id="dlpanel"></section>
     <section class="panel" id="browser"></section>
@@ -1487,7 +1492,27 @@ function groupOf(n){const t=(cardMeta(n).type||"").split(" // ")[0],g=gameOf(sta
   for(const [k,g] of [["Creature","Creatures"],["Planeswalker","Planeswalkers"],["Battle","Battles"],["Instant","Instants"],["Sorcery","Sorceries"],["Artifact","Artifacts"],["Enchantment","Enchantments"]])if(t.includes(k))return g;return"Other"}
 function costHtml(cost){return(cost||"").split(" // ")[0].match(/\{[^}]+\}/g)?.map(s=>{const v=s.slice(1,-1);return"WUBRGC".includes(v)&&v.length===1?`<i class="ms" style="background:var(--pip${v})"></i>`:`<i class="ms gen">${esc(v.replace("/",""))}</i>`}).join("")||""}
 function frameOf(n){const m=cardMeta(n),t=(m.type||"").split(" // ")[0];if(/\bLand\b/.test(t))return"var(--frame-land)";const c=m.colors||"";return c.length===1?`var(--pip${c})`:c.length>1?"var(--frame-gold)":"var(--frame-c)"}
-let CARDIMG=null,PRICES=null;
+let CARDIMG=null,PRICES=null,GPLANS=null;
+async function loadPlans(){try{const res=await fetch("data/gameplans.json");if(res.ok)GPLANS=await res.json()}catch(e){console.warn("Game plans unavailable",e)}}
+const COLOUR_WORDS={W:"white",U:"blue",B:"black",R:"red",G:"green"};
+function colourPhrase(c){const cs=[...(c||"")].filter(x=>COLOUR_WORDS[x]);if(!cs.length)return"";if(cs.length===1)return"mono-"+COLOUR_WORDS[cs[0]];if(cs.length===2)return COLOUR_WORDS[cs[0]]+"-"+COLOUR_WORDS[cs[1]];return cs.length===5?"five-colour":cs.length+"-colour"}
+function joinAnd(xs){return xs.length<2?xs.join(""):xs.slice(0,-1).join(", ")+" and "+xs[xs.length-1]}
+/* A factual summary built from the deck's own lists, for decks without a hand-written game plan. */
+function autoPlan(a,avgM){
+  const g=gameOf(state.format),groups=grouped(avgM).filter(([,cs])=>cs.length),cnt=groups.map(([G,cs])=>[G,cs.reduce((t,c)=>t+c[1],0)]);
+  const parts=cnt.map(([G,k])=>`${k} ${G.toLowerCase()}`);
+  let out="";
+  if(g==="mtg"){const spells=[...avgM].filter(([n])=>groupOf(n)!=="Lands");const cards=spells.reduce((t,[,k])=>t+k,0),mv=cards?spells.reduce((t,[n,k])=>t+k*(cardMeta(n).cmc||0),0)/cards:0;
+    const speed=mv<1.9?"a low curve, so it aims to win quickly":mv<2.6?"a middle-of-the-road curve":"a high curve, so it plans for longer games";
+    const col=colourPhrase(a.c);out=`${col?col.charAt(0).toUpperCase()+col.slice(1)+" deck. ":""}The average list plays ${joinAnd(parts)}, with an average mana value of ${mv.toFixed(1)}: ${speed}.`}
+  else out=`The average list plays ${joinAnd(parts)}.`;
+  const res=G().res,core=a.cards.filter(c=>c[1]>=85&&groupOf(c[0])!==res&&!(g==="ptcg"&&/Energy$/.test(c[0]))).sort((x,y)=>y[2]-x[2]||y[1]-x[1]).slice(0,6).map(c=>CL(c[0],esc(deckName?deckName(c[0]):c[0])));
+  if(core.length)out+=` Cards in almost every list: ${joinAnd(core)}.`;
+  return out}
+function planHtml(r,a,avgM){
+  const hand=GPLANS&&GPLANS[r.fk]&&Object.entries(GPLANS[r.fk]).find(([k])=>k.toLowerCase()===a.name.toLowerCase());
+  const aka=r.real&&REAL.archs[a.i]&&REAL.archs[a.i][2]||[];
+  return`<div class="gplan"><h3>Game plan</h3><p>${hand?esc(hand[1]):autoPlan(a,avgM)}</p>${hand?"":`<p class="muted gnote">Summary built from this deck's decklists.</p>`}${aka.length?`<p class="muted gnote" title="Other sites and classifiers use these names for the same deck. Their lists are counted here.">Also counted here: ${esc(aka.slice(0,6).join(", "))}${aka.length>6?` and ${aka.length-6} more`:""}</p>`:""}</div>`}
 async function loadPrices(){try{const res=await fetch("data/prices.json");if(res.ok)PRICES=await res.json()}catch(e){console.warn("Prices unavailable",e)}}
 function priceOf(n){if(!PRICES)return null;const pre=G().img,c=PRICES.cards;return c[pre+n]||c[pre+n.split(" // ")[0]]||null}
 function usd(n){const p=priceOf(n);return p&&p[0]||0}
@@ -1591,8 +1616,8 @@ function renderDeckPanel(){
       const col=(G,cs,sb)=>`<div class="vcol"><h3>${G} · ${cs.reduce((s,c)=>s+c[1],0)}</h3><div class="stack">${cs.map(([n,k])=>tile(n,k,(!L.avg&&L.off&&L.off.has(n))?" off":"")).join("")}</div></div>`;
       body=`<div class="visual">${grouped(L.main).map(([G,cs])=>col(G,cs)).join("")}${G().side?`<div class="vcol sbcol"><h3>${G().sideName} · ${total(L.sb)}</h3><div class="stack">${[...L.sb.entries()].sort((x,y)=>y[1]-x[1]).map(([n,k])=>tile(n,k,(!L.avg&&L.off&&L.off.has(n))?" off":"")).join("")}</div></div>`:""}</div>`;
     }else{
-      body=`<div class="dl">${grouped(L.main).map(([G,cs])=>`<div><h3>${G} · ${cs.reduce((s,c)=>s+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgM)}</span>${banTag(n,L.date,k)}${rotTag(n)}<span class="lcost">${costHtml(cardMeta(n).cost)}</span>${linePrice(n,k)}</li>`).join("")}</ul></div>`).join("")}
-        ${G().side?`<div><h3>${G().sideName} · ${total(L.sb)}</h3><ul>${[...L.sb.entries()].sort((x,y)=>y[1]-x[1]).map(([n,k])=>`<li><span class="num">${k}</span><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgS)}</span>${banTag(n,L.date,k)}${rotTag(n)}${linePrice(n,k)}</li>`).join("")}</ul></div>`:""}</div>`;
+      body=`<div class="dl">${grouped(L.main).map(([G,cs])=>`<div><h3>${G} · ${cs.reduce((s,c)=>s+c[1],0)}</h3><ul>${cs.map(([n,k])=>`<li><span class="num">${k}</span><span class="lname"><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgM)}</span>${banTag(n,L.date,k)}${rotTag(n)}</span><span class="lcost">${costHtml(cardMeta(n).cost)}</span>${linePrice(n,k)}</li>`).join("")}</ul></div>`).join("")}
+        ${G().side?`<div><h3>${G().sideName} · ${total(L.sb)}</h3><ul>${[...L.sb.entries()].sort((x,y)=>y[1]-x[1]).map(([n,k])=>`<li><span class="num">${k}</span><span class="lname"><span data-prev="${esc(n)}" data-pop="${esc(n)}" class="poppable" tabindex="0" role="button">${esc(n)}${diff(n,k,D.avgS)}</span>${banTag(n,L.date,k)}${rotTag(n)}</span>${linePrice(n,k)}</li>`).join("")}</ul></div>`:""}</div>`;
       if(!L.avg){const cut=L.diffs.filter(x=>x.d<0&&!(x.b==="main"?L.main:L.sb).has(x.n));if(cut.length)body+=`<p class="samplenote" style="margin:0 16px 8px">Cut from the average: ${cut.map(x=>`${x.d} ${CL(x.n)}`).join(", ")}</p>`}
     }
     if(L.avg)body+=`<div class="tfoot">Every card in at least half the lists at its usual copy count, then topped up to the usual deck size with the next most played cards. It's built from what people played, so it can include cards banned since.</div>`;
@@ -1682,7 +1707,7 @@ const TOUR=[
   {sel:["#filterbar","#filters-open"],t:"Filters",x:"Choose how far back to look and which tournaments count. Every page updates to match."},
   {sel:["#meta thead"],view:"meta",t:"Reading the table",x:"<b>Play rate</b>: how often you'll face the deck. <b>Win rate</b>: how often it wins (50% is average). <b>Deck price</b>: about what it costs, in Canadian dollars. Hover a column name any time for a reminder."},
   {sel:["#meta tbody tr:first-child .dlink"],view:"meta",t:"Open a deck",x:"Deck names are links. Clicking anywhere else on the row shows a quick summary on the side instead.",try:"Try it: click the deck's name.",click:true},
-  {sel:["#v-decks .dtitle"],view:"decks",t:"The deck page",x:"How popular the deck is, its win rate, what the average list costs and who has the most top finishes with it."},
+  {sel:["#v-decks .dtitle"],view:"decks",t:"The deck page",x:"How popular the deck is, its win rate, what the average list costs, who has the most top finishes with it, and a short description of how the deck wins."},
   {sel:["#dlpanel"],view:"decks",t:"The decklist",x:"The average list, built from what most players run. Switch between pictures and a text list, or use Export to copy it into your game client."},
   {sel:['#dlpanel [data-dtab="hand"]'],view:"decks",t:"Practise a hand",x:"Deal yourself a random opening hand to see how the deck plays.",try:"Try it: click Sample hand.",click:true},
   {sel:["#dlpanel .handbar","#dlpanel"],view:"decks",t:"Your opening hand",x:"Use these buttons to draw more cards, take a mulligan or deal a new hand. Click any card in the hand to see it up close, with its price."},
@@ -1831,6 +1856,7 @@ $("#mx").addEventListener("pointerleave",hideTip);
 addEventListener("hashchange",()=>{const f=state.format,v=state.view;readHash();if(f!==state.format||v!==state.view){if(f!==state.format){state.sel=null;state.card=null;state.deckList="avg";HAND=null}render()}});
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(state.view==="meta")renderTrend(R)},120)});
 render();
+loadPlans().then(()=>{if(state.view==="decks"&&R!==undefined)render()});
 loadPrices().then(()=>{if(PRICES&&R!==undefined)render()});
 loadGuides().then(()=>{if(state.view==="decks"&&R!==undefined)render()});
 loadCardImages().then(()=>{if(["decks","dotw"].includes(state.view)&&R!==undefined)render()});

@@ -1,0 +1,83 @@
+{
+  "_note": "Hand-written game plans per format (site format key) and archetype name. Decks without one get a summary built from their decklists on the page.",
+  "modern": {
+    "Broodscale": "A green combo deck. Basking Broodscale and Blade of the Bloodchief together make an endless loop of Eldrazi Spawn tokens and +1/+1 counters, for as big an attack as you like. Ancient Stirrings and Malevolent Rumble dig for the pieces, and Sowing Mycospawn and Emrakul give it a bigger backup plan.",
+    "Prowess": "Fast blue-red aggro. Cheap threats like Monastery Swiftspear, Dragon's Rage Channeler, Slickshot Show-Off and Cori-Steel Cutter grow every time you cast a spell, and a pile of one-mana cantrips and burn keeps them attacking. Lightning Bolt finishes the job.",
+    "Boros Energy": "Red-white aggro with staying power. Guide of Souls, Ocelot Pride and Ajani build a board while collecting energy, Galvanic Discharge and Lightning Bolt clear blockers, and Goblin Bombardment turns your creatures into reach. Ragavan and Blood Moon punish slow or greedy opponents.",
+    "Goryo Reanimator": "A turn-two or turn-three combo deck. It discards or mills Atraxa or Griselbrand with Faithful Mending or Psychic Frog, then brings it back cheaply with Goryo's Vengeance or Ephemerate for a huge swing in cards. Solitude, Force of Negation and Thoughtseize protect the plan.",
+    "Affinity": "Blue-red artifact aggro. Artifact lands, Mox Opal and free artifacts like Mishra's Bauble fill the board fast, which makes Kappa Cannoneer, Pinnacle Emissary and other affinity threats cost almost nothing. It wins by overwhelming the opponent before they set up.",
+    "Generic Tron": "A ramp deck built on the three Urza lands, which together make seven mana by turn three. Expedition Map finds the missing piece, then Karn, Ugin and big Eldrazi like Devourer of Destiny take over. Chalice of the Void and Trinisphere slow down fast decks.",
+    "Esper Blink": "Value midrange. Creatures that do something when they enter, like Phelia, Solitude, Witch Enchanter and Overlord of the Balemurk, get reused with Ephemerate and Flickerwisp. Thoughtseize and Fatal Push handle the opponent while the card advantage piles up.",
+    "Azorius Control": "Classic control. Counterspells, Solitude, Prismatic Ending and sweepers like Wrath of the Skies and Supreme Verdict answer everything, then Teferi and Narset take over. Isochron Scepter with Orim's Chant is a lock that stops the opponent casting spells.",
+    "Devoted Combo": "A creature combo deck. Devoted Druid with Vizier of Remedies makes endless green mana, which turns into a lethal attack with Craterhoof Behemoth or another payoff. Green Sun's Zenith and Nature's Rhythm find the pieces, and mana creatures speed it up.",
+    "Dimir Frog": "Blue-black tempo and control. Psychic Frog and Orcish Bowmasters are cheap, hard-to-answer threats, backed by Counterspell, Force of Negation, Fatal Push and Thoughtseize. It trades one-for-one, then wins with whatever survives.",
+    "Ruby Storm": "A spell combo deck. Ruby Medallion and rituals like Desperate Ritual make lots of mana, Past in Flames recasts them from the graveyard, and the turn ends with a big storm count and a lethal Grapeshot or Empty the Warrens found with Wish.",
+    "Domain Zoo": "Aggressive multicolour creatures. A mana base with lots of basic land types makes Scion of Draco, Territorial Kavu, Tribal Flames and Leyline Binding cheap and strong. Ragavan and Lightning Bolt keep the pressure on.",
+    "Amulet Titan": "A fast ramp deck. Amulet of Vigor untaps lands that return to hand, giving huge mana in the first few turns, and Primeval Titan or Cultivator Colossus then fetch powerful utility lands. Summoner's Pact and Green Sun's Zenith find the threats.",
+    "Rakdos Affinity": "Black-red graveyard aggro. Street Wraith, Mishra's Bauble and Troll of Khazad-dûm fill the graveyard cheaply, which grows Nethergoyf and fuels Detective's Phoenix. Thoughtseize, Fatal Push and Lightning Bolt clear the way.",
+    "Living End": "A cascade combo deck. It cycles big creatures like Street Wraith, Generous Ent and Colossal Skyturtle into the graveyard, then cascades into Living End with Shardless Agent or Violent Outburst, swapping its graveyard for the board.",
+    "Boros Ponza": "Red-white mana denial. Land destruction like Price of Freedom and Erode keeps the opponent short on mana while Path to Exile, Solitude and sweepers clean up. It wins slowly once the opponent can no longer cast spells.",
+    "Fight Rigging Eldrazi": "Green ramp that cheats huge threats. Mana creatures and Fight Rigging put Emrakul, Ulamog and other Eldrazi into play far ahead of schedule. Kozilek's Command and Malevolent Rumble keep the engine running.",
+    "Neobrand": "An all-in combo deck. Allosaurus Rider comes down for free, then Neoform or Eldritch Evolution sacrifices it to put Griselbrand or Atraxa straight onto the battlefield, often on turn one or two.",
+    "Grixis Reanimator": "Graveyard combo. Faithless Looting and Thought Scour put Archon of Cruelty or Abhorrent Oculus in the graveyard, and Persist or Unearth bring them back early. Discard and Fatal Push protect the plan.",
+    "Hollow One": "Discard aggro. Burning Inquiry and Faithless Looting make Hollow One free and throw Vengevine, Detective's Phoenix and Blazing Rootwalla into the graveyard, where they come back for fast damage."
+  },
+  "pioneer": {
+    "Golgari Midrange": "Grindy black-green midrange. Thoughtseize, Fatal Push and Abrupt Decay strip the opponent's best cards while Sheoldred, the Apocalypse and Unholy Annex win the long game.",
+    "Izzet Prowess": "Fast spell-based aggro. Monastery Swiftspear, Soul-Scar Mage and other prowess creatures grow with every cheap spell, and pump spells like Monstrous Rage turn one attack into most of the opponent's life.",
+    "Mono Red Aggro": "Classic red aggro. Cheap hasty creatures like Monastery Swiftspear and Kumano Faces Kakkazan attack early, and burn like Burst Lightning and Lightning Strike finishes the game or clears blockers.",
+    "Abzan Greasefang": "A combo-midrange deck. It mills or discards the vehicle Parhelion II, then Greasefang, Okiba Boss returns and crews it on turn three for a huge attack. The rest of the deck is solid midrange so it can win without the combo.",
+    "Azorius Control": "Counterspells like No More Lies and Dovin's Veto, removal and sweepers like Supreme Verdict answer everything, then Teferi and The Wandering Emperor take over.",
+    "Orzhov Greasefang": "A faster take on Greasefang. Cheap white and black creatures attack while it sets up Greasefang, Okiba Boss returning Parhelion II for a surprise swing.",
+    "Dimir Ninjas": "Evasive tempo. Cheap fliers and unblockable creatures connect early, ninjutsu creatures like Moon-Circuit Hacker swap in for card draw, and Kaito plus black removal keep control.",
+    "Selesnya Stompy": "Green-white creatures. Elvish Mystic and Llanowar Elves ramp into efficient threats, Collected Company refills the board, and Thalia and Skyclave Apparition slow opponents down.",
+    "Phoenix": "Blue-red spells. Cheap cantrips like Consider and Opt let you cast three spells in a turn, which returns Arclight Phoenix from the graveyard to attack. Treasure Cruise refuels."
+  },
+  "pauper": {
+    "Red Madness": "Red aggro built on discarding cards for value. Faithless Looting and cheap spells pitch Fiery Temper and other madness cards for free damage, Guttersnipe adds damage on every spell, and Fireblast ends games.",
+    "Mono Blue Terror": "Blue tempo. Cantrips and card draw fill the graveyard so Tolarian Terror costs one mana, and Counterspell protects it. Delver of Secrets adds an early clock.",
+    "Grixis Affinity": "Artifact value. Artifact lands make Myr Enforcer and Thoughtcast cheap, Galvanic Blast and Krark-Clan Shaman control the board, and sacrifice cards turn spare artifacts into cards and damage.",
+    "Dimir Faeries": "Tempo with flash creatures. Spellstutter Sprite counters spells, Ninja of the Deep Hours draws cards, and Counterspell and Snuff Out keep the opponent off balance.",
+    "Elves": "Creature combo. Cheap mana elves build a big board, Priest of Titania makes lots of mana, and Lead the Stampede and Timberwatch Elf turn that into a lethal attack.",
+    "Red Rally": "Go-wide red aggro. Burning-Tree Emissary and cheap creatures fill the board, then Goblin Bushwhacker or Rally at the Hornburg gives them haste and power for a sudden kill. Lightning Bolt and Chain Lightning add reach.",
+    "Tron": "Big mana. Expedition Map and Crop Rotation assemble the Urza lands, Ghostly Flicker style loops gain value, and huge colourless threats like Maelstrom Colossus and Pinnacle Kill-Ship close the game.",
+    "Spy Combo": "A one-turn combo. Balustrade Spy mills the whole library (the deck plays almost no lands), then Dread Return brings back Lotleth Giant for lethal damage.",
+    "Jund Midrange": "Grindy artifact midrange. Ichor Wellspring, Refurbished Familiar and Writhing Chrysalis give value when they enter or are sacrificed, and black removal handles threats.",
+    "White Aggro": "Go-wide white creatures. Thraben Inspector, Battle Screech and other cheap creatures attack in numbers, and Prismatic Strands protects the team in combat.",
+    "Jeskai Ephemerate": "Value control. Archaeomancer and Mnemonic Wall style creatures return Ephemerate and other spells, Mulldrifter draws cards, and counterspells and removal keep the opponent in check.",
+    "Esper Affinity": "Artifact value with white and black. Artifact lands power out Myr Enforcer and Thoughtcast, Glint Hawk and Refurbished Familiar reuse artifacts, and Dispatch and Baleful Strix handle threats.",
+    "Aura Bogles": "Hexproof creatures like Slippery Bogle and Gladecover Scout wear auras such as Ethereal Armor, Ancestral Mask and Rancor, making one huge attacker the opponent can't target.",
+    "Mono Blue Faeries": "Tempo with flash Faeries. Faerie Seer and Spellstutter Sprite protect ninjas like Ninja of the Deep Hours, which keep the cards flowing.",
+    "Dimir Terror": "Blue-black tempo. Cheap spells make Tolarian Terror cost one, Counterspell and Snuff Out protect it, and card draw keeps it supplied.",
+    "Grixis Control": "Counterspells, removal and card draw like Lórien Revealed answer everything, then Murmuring Mystic and other threats win the long game.",
+    "Gruul Ponza": "Ramp and land destruction. Utopia Sprawl and Arbor Elf ramp quickly into land destruction like Mwonvuli Acid-Moss, then big threats finish an opponent stuck on mana."
+  },
+  "standard": {
+    "Mono Green Landfall": "Green ramp and landfall. Llanowar Elves and extra land drops trigger landfall creatures that grow or make value every time a land enters, building a board faster than the opponent can answer.",
+    "Dimir Midrange": "Blue-black midrange. Kaito, Bane of Nightmares and efficient creatures pressure the opponent while Bitter Triumph and other cheap removal clear the way.",
+    "Izzet Prowess": "Fast spell aggro. Cheap creatures grow with every spell, and cantrips plus Burst Lightning keep them attacking.",
+    "Azorius Control": "Counterspells like No More Lies, removal like Get Lost and sweepers like Day of Judgment answer everything until card advantage takes over.",
+    "Lifegain": "White-black creatures that reward gaining life. Small lifelink and lifegain creatures trigger payoffs that grow the team or draw cards each turn.",
+    "4c Control": "Four-colour control. Removal, sweepers like Day of Judgment and card draw handle the early game, then big spells and card advantage win.",
+    "Jeskai Lessons": "Spell-heavy control. Cheap lessons and spells give card advantage and keep the board clear, with Jeskai Revelation as a big finisher.",
+    "Boros Dragons": "Red-white dragon midrange. Burst Lightning and removal clear the way for a curve of dragons that finish games in the air."
+  },
+  "ptcg": {
+    "Dragapult": "Dragapult ex spreads damage counters across the opponent's Bench with Phantom Dive, setting up several Knock Outs at once. Buddy-Buddy Poffin and Rare Candy-style search get Dreepy into Dragapult fast.",
+    "Dragapult Dusknoir": "Dragapult ex spreads damage with Phantom Dive, and Dusknoir places extra damage counters at the right moment to take surprise Knock Outs and prizes.",
+    "Dragapult Blaziken": "Dragapult ex spreads damage across the Bench while Blaziken ex adds a second powerful attacker and energy support.",
+    "N's Zoroark": "Darkness deck built around N's Zoroark ex, which copies attacks from N's other Pokémon for flexible damage. N's PP Up and other N's cards keep it powered.",
+    "Alakazam Dudunsparce": "Alakazam's attack does more damage the more cards are in your hand, and Dudunsparce draws extra cards each turn to keep that number high.",
+    "Mega Excadrill": "A Metal deck. Mega Excadrill ex hits hard, Genesect ex and Metagross support it, and energy recovery keeps it attacking every turn.",
+    "Ogerpon Meganium Hydrapple": "Grass energy acceleration. Teal Mask Ogerpon ex and Meganium power up attackers quickly, and Hydrapple ex delivers big hits.",
+    "Festival Lead": "Grookey line Pokémon like Thwackey and Dipplin attack twice per turn on Festival Grounds, taking prizes faster than the opponent.",
+    "Crustle": "A wall deck. Crustle can't be damaged by many big attackers, so the opponent struggles to Knock it Out while you take prizes slowly.",
+    "Alakazam Dusknoir": "Alakazam's hand-size damage plus Dusknoir's extra damage counters let it take two Knock Outs in a turn.",
+    "Basic Box": "A toolbox of Basic Pokémon ex attackers that come into play ready to attack, picking the right one for each matchup."
+  },
+  "ygo": {
+    "Sky Striker": "A spell-heavy control deck. It keeps one Sky Striker Ace on the field, fights the opponent with a stream of quick spells, and makes Link monsters to finish.",
+    "Invoked": "Aleister the Invoker and Invocation summon powerful Invoked Fusion monsters, often using the opponent's own monsters as material.",
+    "Despia Branded": "Fusion-based combo built on Fallen of Albaz and Aluber the Jester of Despia. Branded Fusion and similar cards make dragon Fusion monsters that disrupt the opponent."
+  }
+}

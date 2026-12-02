@@ -1,0 +1,1 @@
+{"_note": "Per format (lower-case name): merge forces From -> To, keep stops a name being merged away. See pipeline/arch_merge.py."}
