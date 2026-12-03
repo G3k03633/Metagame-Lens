@@ -4307,6 +4307,18 @@
 },
 "type": "Creature \u2014 Dragon Ranger"
 },
+"Aviary Mechanic": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dwarf Artificer"
+},
 "Avishkar Raceway": {
 "cmc": 0.0,
 "colors": "",
@@ -7223,6 +7235,18 @@
 },
 "type": "Instant"
 },
+"Blunt the Assault": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{3}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Blur Sliver": {
 "cmc": 3.0,
 "colors": "R",
@@ -8278,6 +8302,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Dwarf Shaman"
+},
+"Breaching Dragonstorm": {
+"cmc": 5.0,
+"colors": "R",
+"cost": "{4}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment"
 },
 "Break Out": {
 "cmc": 2.0,
@@ -9735,6 +9771,18 @@
 "cmc": 3.0,
 "colors": "W",
 "cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Officer"
+},
+"Captain Kathryn Janeway": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{3}{G}",
 "legal": {
 "modern": "legal",
 "pauper": "not_legal",
@@ -15251,6 +15299,18 @@
 },
 "type": "Legendary Creature \u2014 Human Hero"
 },
+"Daretti, Rocketeer Engineer": {
+"cmc": 5.0,
+"colors": "R",
+"cost": "{4}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Goblin Artificer"
+},
 "Daring Waverider": {
 "cmc": 6.0,
 "colors": "U",
@@ -16787,6 +16847,18 @@
 },
 "type": "Instant"
 },
+"Depths of Desire": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Deputy of Detention": {
 "cmc": 3.0,
 "colors": "WU",
@@ -17663,6 +17735,18 @@
 },
 "type": "Instant \u2014 Arcane"
 },
+"Disruption Protocol": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Disruptive Stormbrood": {
 "cmc": 5.0,
 "colors": "G",
@@ -18106,6 +18190,18 @@
 "standard": "legal"
 },
 "type": "Enchantment \u2014 Room // Enchantment \u2014 Room"
+},
+"Dominion Saboteur": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{4}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Shapeshifter"
 },
 "Don & Leo, Problem Solvers": {
 "cmc": 5.0,
@@ -21575,6 +21671,18 @@
 },
 "type": "Creature \u2014 Merfolk Soldier"
 },
+"Encounter the Unknown": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{1}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Encumbered Reejerey": {
 "cmc": 2.0,
 "colors": "W",
@@ -22763,6 +22871,7 @@
 },
 "type": "Creature \u2014 Human Wizard"
 },
+"Exclusive Nightclub": {},
 "Executioner's Capsule": {
 "cmc": 1.0,
 "colors": "B",
@@ -30444,6 +30553,18 @@
 },
 "type": "Creature \u2014 Zombie"
 },
+"Gray and Adira, Forever Joined": {
+"cmc": 4.0,
+"colors": "UR",
+"cost": "{2}{U/R}{U/R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Trill Human Officer"
+},
 "Grazing Gladehart": {
 "cmc": 3.0,
 "colors": "G",
@@ -32628,6 +32749,18 @@
 },
 "type": "Creature \u2014 Goblin Warlock"
 },
+"Heirloom Epic": {
+"cmc": 1.0,
+"colors": "",
+"cost": "{1}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact \u2014 Book"
+},
 "Helga, Skittish Seer": {
 "cmc": 3.0,
 "colors": "WUG",
@@ -32903,6 +33036,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Hero of Bladehold": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{2}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Knight"
 },
 "Hero's Downfall": {
 "cmc": 3.0,
@@ -66852,6 +66997,18 @@
 },
 "type": "Enchantment"
 },
+"Starfleet Security": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Officer"
+},
 "Stark Industries": {
 "cmc": 0.0,
 "colors": "",
@@ -69696,6 +69853,18 @@
 },
 "type": "Legendary Creature \u2014 Symbiote Spider Hero"
 },
+"Synchronized Charge": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Syncopate": {
 "cmc": 1.0,
 "colors": "U",
@@ -70343,6 +70512,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Tannuk, Steadfast Second": {
+"cmc": 4.0,
+"colors": "R",
+"cost": "{2}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Kavu Pilot"
 },
 "Tapping at the Window": {
 "cmc": 2.0,
@@ -71124,6 +71305,18 @@
 },
 "type": "Instant"
 },
+"Tendrils of Despair": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Tenth District Hero": {
 "cmc": 2.0,
 "colors": "W",
@@ -71409,6 +71602,18 @@
 "pauper": "legal",
 "pioneer": "not_legal",
 "standard": "not_legal"
+},
+"type": "Instant"
+},
+"Test of Priorities": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
 },
 "type": "Instant"
 },
@@ -71808,6 +72013,18 @@
 },
 "type": "Land \u2014 Sphere"
 },
+"The Duras Sisters": {
+"cmc": 2.0,
+"colors": "BR",
+"cost": "{B/R}{B/R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Klingon Warrior"
+},
 "The Eagles Are Coming!": {
 "cmc": 2.0,
 "colors": "W",
@@ -72035,6 +72252,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Weasel Mercenary"
+},
+"The Inner Light": {
+"cmc": 5.0,
+"colors": "WG",
+"cost": "{3}{G}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment \u2014 Saga"
 },
 "The Irencrag": {
 "cmc": 2.0,
@@ -75756,6 +75985,18 @@
 },
 "type": "Sorcery"
 },
+"Tune Up": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{3}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Tune the Narrative": {
 "cmc": 1.0,
 "colors": "U",
@@ -76187,6 +76428,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Elf Warrior"
+},
+"U.S.S. Discovery, at Black Alert": {
+"cmc": 5.0,
+"colors": "G",
+"cost": "{3}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Artifact \u2014 Spacecraft"
 },
 "U.S.S. Enterprise-A, Free Spirit": {
 "cmc": 5.0,
