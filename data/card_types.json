@@ -22871,7 +22871,6 @@
 },
 "type": "Creature \u2014 Human Wizard"
 },
-"Exclusive Nightclub": {},
 "Executioner's Capsule": {
 "cmc": 1.0,
 "colors": "B",
@@ -24072,7 +24071,6 @@
 },
 "type": "Creature \u2014 Zombie Wizard"
 },
-"Fateweaver": {},
 "Faultgrinder": {
 "cmc": 7.0,
 "colors": "R",
@@ -25188,6 +25186,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"First Contact": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "First Day of Class": {
 "cmc": 2.0,
@@ -40765,6 +40775,18 @@
 },
 "type": "Legendary Creature \u2014 Angel"
 },
+"Linvala, the Preserver": {
+"cmc": 6.0,
+"colors": "W",
+"cost": "{4}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Angel"
+},
 "Lion Sash": {
 "cmc": 2.0,
 "colors": "W",
@@ -54036,6 +54058,18 @@
 "standard": "legal"
 },
 "type": "Land \u2014 Town"
+},
+"Rabbit Battery": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Equipment Rabbit"
 },
 "Rabbit Response": {
 "cmc": 4.0,
