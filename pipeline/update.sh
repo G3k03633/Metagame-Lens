@@ -12,7 +12,7 @@ if [ -d cache/.git ]; then git -C cache pull -q; else
   git clone -q --depth 1 --filter=blob:none --sparse https://github.com/Jiliac/MTGODecklistCache cache
 fi
 git -C cache sparse-checkout set --no-cone \
-  "Tournaments/*/20*/*/*/*modern*" "Tournaments/*/20*/*/*/*pauper*" "Tournaments/*/20*/*/*/*standard*" \
+  "Tournaments/*/20*/*/*/*modern*" "Tournaments/*/20*/*/*/*pioneer*" "Tournaments/*/20*/*/*/*pauper*" "Tournaments/*/20*/*/*/*standard*" \
   "Tournaments/GetPaird/20*/*/*/*" "Tournaments/topdeck.gg/20*/*/*/*"
 if [ -d rules/.git ]; then git -C rules pull -q; else git clone -q --depth 1 https://github.com/Jiliac/MTGOFormatData rules; fi
 
