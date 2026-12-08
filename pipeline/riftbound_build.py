@@ -4,9 +4,10 @@ Usage: python3 -I riftbound_build.py --cache ../data/cache/rb --since 2026-06-08
            --cards ../data/rb_cards.json --out ../data/rb.raw.json
 Every player with a known legend becomes a deck (the legend is the archetype); only some players publish a
 decklist, so most decks carry a record but no cards. Matchups come from BoundRift's per-event legend tallies.
-Card types, domains, costs and images come from Riftcodex (https://riftcodex.com), cached in --cards.
+Card types, domains, costs, rules text and images come from Riot's card gallery (playriftbound.com), with Riftcodex
+(https://riftcodex.com) as a fallback, cached next to --cards.
 """
-import argparse, gzip, json, re, time, urllib.request
+import argparse, gzip, html as htmllib, json, re, time, urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -17,6 +18,14 @@ ZONE = {"Champion": "Champion", "Battlefields": "Battlefield", "Main Deck": None
 
 def norm(name):
     return re.sub(r"\s*\((Signature|Alternate Art|Overnumbered|Showcase|Promo|Foil)[^)]*\)\s*$", "", name).replace(" - ", ", ").strip().lower()
+
+
+def rules_text(rich):
+    """Card HTML -> plain text with line breaks; icon tokens such as :rb_might: are kept for the site to draw."""
+    t = re.sub(r"<br\s*/?>|</p>|</li>", "\n", rich or "")
+    t = re.sub(r"<li>", "\u2022 ", t)
+    t = htmllib.unescape(re.sub(r"<[^>]+>", "", t))
+    return "\n".join(x.strip() for x in t.split("\n") if x.strip())
 
 
 def ordinal(n):
@@ -41,8 +50,10 @@ def riot_gallery(path):
     """Riot's official card gallery (riftbound.leagueoflegends.com) in the same shape as Riftcodex items.
     It has the newest sets first, so it is the main source; cached for 3 days."""
     if Path(path).exists() and time.time() - Path(path).stat().st_mtime < 3 * 86400:
-        return json.loads(Path(path).read_text())
-    html = urllib.request.urlopen(urllib.request.Request("https://riftbound.leagueoflegends.com/en-us/card-gallery/", headers={"User-Agent": "MetagameLens/0.1"}), timeout=90).read().decode("utf-8")
+        cached = json.loads(Path(path).read_text())
+        if cached and "text" in cached[0]:  # older caches have no rules text
+            return cached
+    html = urllib.request.urlopen(urllib.request.Request("https://playriftbound.com/en-us/card-gallery/", headers={"User-Agent": "MetagameLens/0.1"}), timeout=90).read().decode("utf-8")
     data = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S).group(1))
     found = []
     def walk(x):
@@ -56,9 +67,12 @@ def riot_gallery(path):
     for c in found:
         types = [t.get("label") for t in ((c.get("cardType") or {}).get("type") or [])]
         energy = (((c.get("energy") or {}).get("value") or {}).get("label"))
+        val = lambda k: (((c.get(k) or {}).get("value") or {}).get("label"))
+        rich = "".join(((c.get(k) or {}).get("richText") or {}).get("body", "") for k in ("text", "effect"))
         items.append({"name": c["name"], "riftbound_id": c.get("id", ""),
                       "classification": {"type": types[-1] if types else "", "domain": [d.get("label") for d in ((c.get("domain") or {}).get("values") or [])]},
-                      "attributes": {"energy": int(energy) if (energy or "").isdigit() else None},
+                      "attributes": {"energy": int(energy) if (energy or "").isdigit() else None, "might": val("might"), "power": val("power")},
+                      "text": {"rich": rich}, "tags": (c.get("tags") or {}).get("tags") or [],
                       "media": {"image_url": (c.get("cardImage") or {}).get("url", "")}})
     Path(path).write_text(json.dumps(items, separators=(",", ":"), ensure_ascii=False))
     return items
@@ -87,8 +101,15 @@ def main():
             by_sub.setdefault(norm(c["name"]), c)
     def find(code, name):
         return by_code.get((code or "").lower().replace("/", "-")) or by_name.get(norm(name))
+    text_code, text_name = {}, {}
+    for c in items:
+        if ((c.get("text") or {}).get("rich") or "").strip():
+            text_code.setdefault(c["riftbound_id"].lower(), c)
+            text_name.setdefault(norm(c["name"]), c)
+    def find_text(code, name):
+        return text_code.get((code or "").lower().replace("/", "-")) or text_name.get(norm(name))
 
-    types, legend_colors = {}, {}
+    types, legend_colors, code_name = {}, {}, {}
     def meta(key, c, zone):
         if key in types: return
         cl = (c or {}).get("classification") or {}
@@ -97,6 +118,13 @@ def main():
         en = ((c or {}).get("attributes") or {}).get("energy")
         types[key] = {"type": f"{group} — {kind or zone or 'Card'}", "cost": f"{{{en}}}" if en is not None else "", "cmc": en or 0,
                       "colors": "".join(DOMAIN.get(x, "") for x in cl.get("domain") or []), "img": ((c or {}).get("media") or {}).get("image_url", "")}
+        tc = find_text(*code_name.get(key, ("", "")))
+        if tc:
+            types[key]["text"] = rules_text(tc["text"]["rich"])
+            might = ((c or {}).get("attributes") or {}).get("might") or (tc.get("attributes") or {}).get("might")
+            if might not in (None, ""): types[key]["might"] = str(might)
+            tags = (c or {}).get("tags") or tc.get("tags") or []
+            if tags: types[key]["tags"] = [t for t in tags if isinstance(t, str)][:4]
 
     events, decks, matches = [], [], []
     for f in sorted(Path(a.cache).glob("*.json.gz")):
@@ -117,6 +145,7 @@ def main():
                 for c in sec["cards"]:
                     if zone == "Legend": continue
                     key = c["name"] + (" (Champion)" if zone == "Champion" else "")
+                    code_name.setdefault(key, (c.get("code"), c["name"]))
                     meta(key, find(c.get("code"), c["name"]), ZONE.get(zone))
                     (side_ if zone == "Sideboard" else main_).append([c["n"], key])
             rank = r.get("rank")

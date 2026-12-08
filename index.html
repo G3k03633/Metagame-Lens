@@ -464,11 +464,20 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .cm-info h3{margin:0;padding-right:32px;font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1.05;text-transform:uppercase}
 .cm-info p{margin:0}
 .cm-cost{display:inline-flex;gap:2px}
+.cm-text{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}
+.cm-text p{margin:0}.cm-text p+p{margin-top:6px}
+.cm-text .ms{width:16px;height:16px;font-size:9px;vertical-align:-3px;margin:0 1px}
+.cm-text .ms.rune{border-radius:3px;transform:rotate(45deg) scale(.8)}
+.cm-text .ms.any{background:conic-gradient(var(--pipR),var(--pipL),var(--pipG),var(--pipU),var(--pipP),var(--pipF),var(--pipR))}
+.rt-kw{font-weight:700;font-size:12px;letter-spacing:.03em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line-2);border-radius:4px;padding:0 5px;white-space:nowrap}
+.rt-rem{color:var(--ink-3);font-style:italic;font-size:13px}
+.rt-might,.rt-sym{font-weight:700}
+.cm-might{font-size:14px}.cm-might b{font-family:var(--font-mono);font-weight:500}
 .cm-cost .ms{width:16px;height:16px;font-size:9px}
 .cm-stats{display:flex;flex-direction:column;gap:4px;font-size:13px}
 .cm-stats b{font-family:var(--font-mono);font-weight:500}
 .cm-info .linkbtn{margin-top:6px}
-@media (max-width:560px){#cm-body{flex-direction:column;align-items:center;text-align:center}.modal-card{align-items:center;text-align:center}.cm-info{align-items:center}.cm-info .linkbtn{align-self:center}}
+@media (max-width:560px){#cm-body{flex-direction:column;align-items:center;text-align:center}.modal-card{align-items:center;text-align:center}.cm-info{align-items:center}.cm-info .linkbtn{align-self:center}.cm-text{text-align:left;align-self:stretch}}
 #tour[hidden]{display:none}
 #tour .tb{position:fixed;z-index:90;background:rgb(10 12 16 / .55)}
 #tour .tring{position:fixed;z-index:91;border-radius:10px;box-shadow:0 0 0 3px var(--accent),0 0 0 7px rgb(255 255 255 / .25);pointer-events:none;transition:all .2s}
@@ -666,7 +675,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 
   <section class="notes">
     <h2>About this prototype</h2>
-    <p>Magic uses MTGO Challenges and 5-0 league lists plus paper events, collected by the community MTGODecklistCache project (Jiliac's fork), with archetypes from MTGOFormatData and card details from Scryfall. Pokémon uses Limitless online events with 64 or more players, with Limitless' own deck labels and card details from the Pokémon TCG API. Yu-Gi-Oh! uses the curated top-cut decklists on YGOPRODeck. Riftbound uses BoundRift's public data from UVS and Riot events with 32 or more players, with card details from Riftcodex. One Piece uses Limitless online events with 24 or more players. Data refreshes daily.</p>
+    <p>Magic uses MTGO Challenges and 5-0 league lists plus paper events, collected by the community MTGODecklistCache project (Jiliac's fork), with archetypes from MTGOFormatData and card details from Scryfall. Pokémon uses Limitless online events with 64 or more players, with Limitless' own deck labels and card details from the Pokémon TCG API. Yu-Gi-Oh! uses the curated top-cut decklists on YGOPRODeck. Riftbound uses BoundRift's public data from UVS, Riot and Chinese events with 32 or more players, with card details and text from Riot's card gallery and Riftcodex. Since mid-October Riot's store events publish no decklists, so Riftbound card numbers now come mostly from Regionals and Chinese events (which publish lists but no match results). One Piece uses Limitless online events with 24 or more players. Data refreshes daily.</p>
     <p>Matchups only come from rounds where both players' decklists are public, mostly paper events and Challenge top 8s. The proven-players filter doesn't apply to matchups.</p>
   </section>
 </div>
@@ -709,7 +718,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 </div></div>
 <div class="modal" id="cardmodal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cm-title"><button class="cm-x" id="cm-close" aria-label="Close">×</button><div id="cm-body"></div></div></div>
 <footer class="sitefoot"><div class="footin">
-  <p><b>Data and thanks.</b> Magic results come from <a href="https://github.com/Jiliac/MTGODecklistCache">MTGODecklistCache</a>, maintained by Jiliac, with archetypes from <a href="https://github.com/Jiliac/MTGOFormatData">MTGOFormatData</a> and card data and images from <a href="https://scryfall.com">Scryfall</a>. Pokémon results come from the <a href="https://play.limitlesstcg.com">Limitless</a> tournament platform, with card data and images from the <a href="https://pokemontcg.io">Pokémon TCG API</a>. Yu-Gi-Oh! decklists, card data and images come from <a href="https://ygoprodeck.com">YGOPRODeck</a>. Riftbound results come from <a href="https://boundrift.com">BoundRift</a>, with card data from <a href="https://riftcodex.com">Riftcodex</a>. One Piece results and card images come from <a href="https://play.limitlesstcg.com">Limitless</a>. Prices are TCGplayer prices, from <a href="https://scryfall.com">Scryfall</a> for Magic (plus MTGO prices), <a href="https://ygoprodeck.com">YGOPRODeck</a> for Yu-Gi-Oh! and <a href="https://tcgcsv.com">tcgcsv.com</a> for the other games; they're estimates, converted to Canadian dollars at the <a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/">Bank of Canada</a> daily rate, and change daily. Thank you to everyone who keeps these projects running.</p>
+  <p><b>Data and thanks.</b> Magic results come from <a href="https://github.com/Jiliac/MTGODecklistCache">MTGODecklistCache</a>, maintained by Jiliac, with archetypes from <a href="https://github.com/Jiliac/MTGOFormatData">MTGOFormatData</a> and card data and images from <a href="https://scryfall.com">Scryfall</a>. Pokémon results come from the <a href="https://play.limitlesstcg.com">Limitless</a> tournament platform, with card data and images from the <a href="https://pokemontcg.io">Pokémon TCG API</a>. Yu-Gi-Oh! decklists, card data and images come from <a href="https://ygoprodeck.com">YGOPRODeck</a>. Riftbound results come from <a href="https://boundrift.com">BoundRift</a>, with card data from <a href="https://playriftbound.com/en-us/card-gallery/">Riot's card gallery</a> and <a href="https://riftcodex.com">Riftcodex</a>. One Piece results and card images come from <a href="https://play.limitlesstcg.com">Limitless</a>. Prices are TCGplayer prices, from <a href="https://scryfall.com">Scryfall</a> for Magic (plus MTGO prices), <a href="https://ygoprodeck.com">YGOPRODeck</a> for Yu-Gi-Oh! and <a href="https://tcgcsv.com">tcgcsv.com</a> for the other games; they're estimates, converted to Canadian dollars at the <a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/">Bank of Canada</a> daily rate, and change daily. Thank you to everyone who keeps these projects running.</p>
   <p>Metagame Lens is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p>
   <p>Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. Yu-Gi-Oh! is a trademark of Konami Digital Entertainment, Studio Dice and Shueisha. Riftbound and League of Legends are trademarks of Riot Games, Inc. ONE PIECE is © Eiichiro Oda/Shueisha, Toei Animation, and the card game is by Bandai. This site isn't affiliated with or endorsed by The Pokémon Company, Nintendo, Konami, Riot Games or Bandai. It's a free, non-commercial fan project, and nothing is sold here.</p>
 </div></footer>
@@ -1075,7 +1084,7 @@ function prepReal(d){
   const endDay=Math.round(Date.parse(d.end+"T00:00:00Z")/DAY);
   d.lands.forEach(i=>LANDSET.add(d.cards[i]));
   d.endDay=endDay;
-  d.metaByName=new Map(d.cards.map((c,i)=>[c,{type:d.meta?.[i]?.[0]||"",cost:d.meta?.[i]?.[1]||"",cmc:d.meta?.[i]?.[2]||0,colors:d.meta?.[i]?.[3]||"",code:d.meta?.[i]?.[4]||"",ban:d.meta?.[i]?.[5]||"",banDate:d.meta?.[i]?.[6]||"",rot:d.meta?.[i]?.[7]||""}]));
+  d.metaByName=new Map(d.cards.map((c,i)=>[c,{type:d.meta?.[i]?.[0]||"",cost:d.meta?.[i]?.[1]||"",cmc:d.meta?.[i]?.[2]||0,colors:d.meta?.[i]?.[3]||"",code:d.meta?.[i]?.[4]||"",ban:d.meta?.[i]?.[5]||"",banDate:d.meta?.[i]?.[6]||"",rot:d.meta?.[i]?.[7]||"",text:d.meta?.[i]?.[8]||"",might:d.meta?.[i]?.[9]||"",tags:d.meta?.[i]?.[10]||""}]));
   d.ev=d.events.map(([date,t,name])=>({date,day:Math.round(Date.parse(date+"T00:00:00Z")/DAY),type:TYPE_NAMES[t],name}));
   const pairs=f=>{const o=[];for(let i=0;i<f.length;i+=2)o.push([f[i],f[i+1]]);return o};
   d.dk=d.decks.map(([e,a,p,res,w,l,top,m,main,side],idx)=>{const ev=d.ev[e];return{idx,e,a,p,res:d.results[res],w,l,top:!!top,m,main:pairs(main),side:pairs(side),L:main.length>0,type:ev.type,day:ev.day,wk:23-Math.floor((endDay-ev.day)/7)}}).filter(k=>k.wk>=0&&k.type!=="mtgo-other");
@@ -1302,7 +1311,7 @@ function openCard(n){const m=cardMeta(n),st=imgStyle(n);let ctx="";
       ${mc||sc2?`<button class="linkbtn" data-cardfilter="${esc(n)}">Show ${esc(a.name)} lists with this card</button>`:""}`}
   else if(CS&&CS.length){const c=CS.find(x=>x.name===n);if(c)ctx=`<div class="cm-stats"><span><b>${pct(c.pct)}</b> of ${R.F.label} decks</span><span><b>${c.avg.toFixed(1)}</b> average copies</span></div>`}
   $("#cm-body").innerHTML=`${st?`<div class="cm-img" style="${st}" role="img" aria-label="${esc(n)}"></div>`:`<div class="cm-img fallback">${tile(n,1)}</div>`}
-    <div class="cm-info"><h3 id="cm-title">${esc(n)}</h3>${m.cost?`<span class="cm-cost">${costHtml(m.cost)}</span>`:""}<p class="muted">${esc(m.type||"")}</p>${(()=>{const b=banInfo(n);return b?`<p class="banwarn" style="margin:0">${esc(b.title)}.</p>`:""})()}${(()=>{const r=rotInfo(n);return r?`<p class="rotwarn" style="margin:0">${esc(r.title)}.</p>`:""})()}${(()=>{const p=priceOf(n);return p&&(p[0]||p[1])?`<p class="cm-price">${p[0]?`<b>${money(p[0])}</b> CAD`:""}${p[1]?`${p[0]?" · ":""}<b>${tixFmt(p[1])}</b> on MTGO`:""}<br><span class="muted">${esc(priceSource().split(";")[0])}. Updated ${esc(PRICES.updated)}.</span></p>`:""})()}${ctx}</div>`;
+    <div class="cm-info"><h3 id="cm-title">${esc(n)}</h3>${m.cost?`<span class="cm-cost">${costHtml(m.cost)}</span>`:""}<p class="muted">${esc(m.type||"")}${m.tags?` · ${esc(m.tags)}`:""}</p>${m.might?`<p class="cm-might"><span class="rt-might">\u2694</span> <b>${esc(m.might)}</b> Might</p>`:""}${m.text?`<div class="cm-text">${rulesHtml(m.text)}</div>`:""}${(()=>{const b=banInfo(n);return b?`<p class="banwarn" style="margin:0">${esc(b.title)}.</p>`:""})()}${(()=>{const r=rotInfo(n);return r?`<p class="rotwarn" style="margin:0">${esc(r.title)}.</p>`:""})()}${(()=>{const p=priceOf(n);return p&&(p[0]||p[1])?`<p class="cm-price">${p[0]?`<b>${money(p[0])}</b> CAD`:""}${p[1]?`${p[0]?" · ":""}<b>${tixFmt(p[1])}</b> on MTGO`:""}<br><span class="muted">${esc(priceSource().split(";")[0])}. Updated ${esc(PRICES.updated)}.</span></p>`:""})()}${ctx}</div>`;
   lastFocus=document.activeElement;$("#cardmodal").hidden=false;hideTip();setTimeout(()=>$("#cm-close").focus(),20)}
 function closeCard(){$("#cardmodal").hidden=true;if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(_){}}
 function filterByCard(n){state.listCard=n;state.listShow=10;state.deckList="avg";renderDecks(R);$("#browser").scrollIntoView({behavior:smooth(),block:"start"})}
@@ -1490,6 +1499,17 @@ function groupOf(n){const t=(cardMeta(n).type||"").split(" // ")[0],g=gameOf(sta
   if(g==="ygo"){if(t.startsWith("Extra Deck"))return"Extra Deck";if(/Monster/.test(t))return"Monsters";if(/Spell/.test(t))return"Spells";if(/Trap/.test(t))return"Traps";return"Other"}
   if(/\bLand\b/.test(t))return"Lands";
   for(const [k,g] of [["Creature","Creatures"],["Planeswalker","Planeswalkers"],["Battle","Battles"],["Instant","Instants"],["Sorcery","Sorceries"],["Artifact","Artifacts"],["Enchantment","Enchantments"]])if(t.includes(k))return g;return"Other"}
+const RB_RUNE={fury:["R","Fury"],calm:["G","Calm"],mind:["U","Mind"],body:["F","Body"],order:["L","Order"],chaos:["P","Chaos"]};
+/* Card rules text with the game's icons drawn inline: :rb_energy_2: is 2 energy, :rb_rune_fury: a Fury rune, [Keyword] a keyword. */
+function rulesHtml(t){
+  return esc(t).replace(/:rb_energy_(\d+):/g,(_,n)=>`<i class="ms gen" title="${n} energy">${n}</i>`)
+    .replace(/:rb_rune_(\w+):/g,(_,r)=>r==="rainbow"?`<i class="ms rune any" title="Rune of any domain"></i>`:RB_RUNE[r]?`<i class="ms rune" style="background:var(--pip${RB_RUNE[r][0]})" title="${RB_RUNE[r][1]} rune"></i>`:esc(r))
+    .replace(/:rb_might:/g,`<span class="rt-might" title="Might">\u2694</span>`)
+    .replace(/:rb_exhaust:/g,`<span class="rt-sym" title="Exhaust">\u21B7</span>`)
+    .replace(/:rb_(\w+):/g,(_,x)=>`<span class="rt-sym">${esc(x)}</span>`)
+    .replace(/\[([^\]]{1,30})\]/g,`<b class="rt-kw">$1</b>`)
+    .replace(/\(([^)]{12,})\)/g,`<span class="rt-rem">($1)</span>`)
+    .split("\n").map(l=>`<p>${l}</p>`).join("")}
 function costHtml(cost){return(cost||"").split(" // ")[0].match(/\{[^}]+\}/g)?.map(s=>{const v=s.slice(1,-1);return"WUBRGC".includes(v)&&v.length===1?`<i class="ms" style="background:var(--pip${v})"></i>`:`<i class="ms gen">${esc(v.replace("/",""))}</i>`}).join("")||""}
 function frameOf(n){const m=cardMeta(n),t=(m.type||"").split(" // ")[0];if(/\bLand\b/.test(t))return"var(--frame-land)";const c=m.colors||"";return c.length===1?`var(--pip${c})`:c.length>1?"var(--frame-gold)":"var(--frame-c)"}
 let CARDIMG=null,PRICES=null,GPLANS=null;
