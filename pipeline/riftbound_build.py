@@ -110,6 +110,16 @@ def main():
         return text_code.get((code or "").lower().replace("/", "-")) or text_name.get(norm(name))
 
     types, legend_colors, code_name = {}, {}, {}
+    # Chinese printings of runes carry Chinese names ("混沌符文", code "RAD·R05b·P·SC"); use the English rune name.
+    rune_by_num = {}
+    for c in items:
+        m = re.search(r"-(r\d\d)", c["riftbound_id"].lower())
+        if m and (c.get("classification") or {}).get("type") == "Rune":
+            rune_by_num.setdefault(m.group(1), re.sub(r"\s*\(.*\)$", "", c["name"]))
+    def english(c):
+        if not re.search(r"[\u3000-\u9fff]", c["name"]): return c["name"]
+        m = re.search(r"\b(R\d\d)", c.get("code") or "")
+        return rune_by_num.get(m.group(1).lower(), c["name"]) if m else c["name"]
     def meta(key, c, zone):
         if key in types: return
         cl = (c or {}).get("classification") or {}
@@ -144,6 +154,7 @@ def main():
                 zone = sec["zone"]
                 for c in sec["cards"]:
                     if zone == "Legend": continue
+                    c = dict(c, name=english(c))
                     key = c["name"] + (" (Champion)" if zone == "Champion" else "")
                     code_name.setdefault(key, (c.get("code"), c["name"]))
                     meta(key, find(c.get("code"), c["name"]), ZONE.get(zone))
