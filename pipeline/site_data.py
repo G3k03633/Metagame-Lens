@@ -60,7 +60,7 @@ def main():
         land_names |= {n for n, t in types.items() if "Land" in (t.get("type") or "").split(" // ")[0]}
     else:
         types = {}
-    has_text = any(isinstance(t, dict) and t.get("text") for t in types.values())
+    has_text = any(isinstance(t, dict) and (t.get("text") or "points" in t) for t in types.values())
 
     arch_count = Counter(d["archetype"] for d in raw["decks"])
     archs = [n for n, _ in arch_count.most_common()]
@@ -111,7 +111,7 @@ def main():
            "meta": [[(types.get(c) or {}).get("type", ""), (types.get(c) or {}).get("cost", ""), (types.get(c) or {}).get("cmc", 0), (types.get(c) or {}).get("colors", ""),
                      (types.get(c) or {}).get("set", "") + (" " + str((types.get(c) or {}).get("number", "")) if (types.get(c) or {}).get("number") else "") or str((types.get(c) or {}).get("id", "")),
                      ban_of(types.get(c) or {}, raw["format"]), (types.get(c) or {}).get("banDate", ""), rotates(c)]
-                    + ([(types.get(c) or {}).get("text", ""), (types.get(c) or {}).get("might", ""), " / ".join((types.get(c) or {}).get("tags") or [])]
+                    + ([(types.get(c) or {}).get("text", ""), (types.get(c) or {}).get("might", ""), " / ".join((types.get(c) or {}).get("tags") or []), (types.get(c) or {}).get("points", "")]
                        if has_text else []) for c in cards],
            "rotation": rot_info,
            "lands": [i for i, c in enumerate(cards) if c in land_names],

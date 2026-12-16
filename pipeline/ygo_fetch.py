@@ -1,6 +1,7 @@
 """Fetch Yu-Gi-Oh! TCG tournament decklists ("Tournament Meta Decks") from YGOPRODeck into a cache.
 
 Usage: python3 -I ygo_fetch.py --cache ../data/cache/ygo --since 2026-06-08
+       python3 -I ygo_fetch.py --cache ../data/cache/ygg --since 2026-06-08 --genesys   (Genesys format, with card points)
 Keeps decks.json.gz (one entry per deck, keyed by deck number) and cards.json (passcode -> card info).
 YGOPRODeck asks clients to stay under 20 requests a second and to store what they fetch; this script
 makes about 4 requests a second and only re-reads pages until it reaches decks it already has.
@@ -31,32 +32,41 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
     ap.add_argument("--since", required=True)
+    ap.add_argument("--genesys", action="store_true", help="Genesys tournament decks, and each card's Genesys points")
+    ap.add_argument("--backfill", action="store_true", help="read every page inside the window, not just until known decks")
     a = ap.parse_args()
+    deck_format = "Tournament Meta Decks (Genesys)" if a.genesys else "Tournament Meta Decks"
     cache = Path(a.cache); cache.mkdir(parents=True, exist_ok=True)
     dpath, cpath = cache / "decks.json.gz", cache / "cards.json"
     decks = json.loads(gzip.decompress(dpath.read_bytes())) if dpath.exists() else {}
     cards = json.loads(cpath.read_text()) if cpath.exists() else {}
 
-    offset, known_pages, added = 0, 0, 0
+    offset, known_pages, old_pages, added = 0, 0, 0, 0
     while True:
-        page = get(f"https://ygoprodeck.com/api/decks/getDecks.php?format={urllib.parse.quote('Tournament Meta Decks')}&limit=20&offset={offset}")
-        if not page: break
-        new, oldest = 0, None
+        try:
+            page = get(f"https://ygoprodeck.com/api/decks/getDecks.php?format={urllib.parse.quote(deck_format)}&limit=20&offset={offset}")
+        except urllib.error.HTTPError:  # past the last page
+            break
+        if not page or not isinstance(page, list): break
+        new, in_window = 0, 0
         for x in page:
             name, day = tdate(x.get("deck_description"))
             day = day or None
-            oldest = min(oldest or "9999", day or "9999")
+            if day and day >= a.since: in_window += 1
             k = str(x["deckNum"])
             if k in decks: continue
             if not day or day < a.since: continue
             decks[k] = {"name": x["deck_name"], "player": x.get("tournamentPlayerName") or x.get("username"),
                         "event": x.get("tournamentName") or name, "date": day, "placement": x.get("tournamentPlacement"),
                         "players": x.get("tournamentPlayerCount"),
-                        "main": json.loads(x["main_deck"]), "extra": json.loads(x["extra_deck"] or "[]"), "side": json.loads(x["side_deck"] or "[]")}
+                        "main": json.loads(x.get("main_deck") or "[]"), "extra": json.loads(x.get("extra_deck") or "[]"), "side": json.loads(x.get("side_deck") or "[]")}
             new += 1
         added += new
+        # Decks are listed by upload date, not event date, so a late upload of an old event can sit among new ones:
+        # stop after three pages with nothing new, or nothing inside the window.
         known_pages = known_pages + 1 if new == 0 else 0
-        if (oldest and oldest < a.since) or known_pages >= 3: break
+        old_pages = old_pages + 1 if in_window == 0 else 0
+        if (known_pages >= 3 and not a.backfill) or old_pages >= 3: break
         offset += 20
     print(f"{added} new decks, {len(decks)} cached", flush=True)
 
@@ -74,6 +84,16 @@ def main():
             cards[str(c["id"])] = info
             for alt in imgs:  # alternate artworks share the card but have their own passcode
                 cards[str(alt.get("id"))] = info
+        if a.genesys:  # points only come back when the request names the format
+            try:
+                pres = get("https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&format=genesys&id=" + ",".join(ids[i:i + 50]))
+            except urllib.error.HTTPError:
+                pres = {"data": []}
+            for c in pres.get("data", []):
+                pts = ((c.get("misc_info") or [{}])[0]).get("genesys_points")
+                for alt in c.get("card_images") or [{"id": c["id"]}]:
+                    if str(alt.get("id")) in cards:
+                        cards[str(alt.get("id"))]["points"] = pts or 0
     print(f"{len(cards)} cards known, {len(set(ids) - set(cards))} unresolved", flush=True)
     dpath.write_bytes(gzip.compress(json.dumps(decks, separators=(",", ":")).encode()))
     cpath.write_text(json.dumps(cards, separators=(",", ":")))
