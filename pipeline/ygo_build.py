@@ -13,6 +13,15 @@ PLACE = {"Winner": "1st Place", "Runner-Up": "2nd Place"}
 EXTRA = ("fusion", "synchro", "xyz", "link")
 
 
+def stats(c):
+    """Level, ATK and DEF in one line for monsters, e.g. "Level 4 · ATK 1800 / DEF 1000"."""
+    if c.get("atk") is None: return ""
+    fr, lv = c.get("frame", ""), c.get("level") or 0
+    head = f"Link-{c.get('link') or lv}" if "link" in fr else f"Rank {lv}" if "xyz" in fr else f"Level {lv}" if lv else ""
+    if c.get("scale") is not None: head += f"{' · ' if head else ''}Scale {c['scale']}"
+    return f"{head}{' · ' if head else ''}ATK {c['atk']}" + ("" if "link" in fr else f" / DEF {c.get('def') if c.get('def') is not None else '?'}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
@@ -48,6 +57,9 @@ def main():
         types[c["name"]] = {"type": f"{group} — {c.get('type', '')}{' · ' + c['race'] if c.get('race') else ''}", "cost": "",
                             "cmc": c.get("level") or 0, "colors": "", "img": c.get("img", ""), "id": i, "ban": "" if a.genesys else c.get("ban", "")}
         if a.genesys: types[c["name"]]["points"] = c.get("points") or 0
+        if c.get("text"): types[c["name"]]["text"] = c["text"].replace("\r\n", "\n")
+        st = stats(c)
+        if st: types[c["name"]]["might"] = st
     Path(a.types).write_text(json.dumps(types, separators=(",", ":"), ensure_ascii=False))
     out = {"format": "Yu-Gi-Oh! Genesys" if a.genesys else "Yu-Gi-Oh! TCG", "since": a.since, "until": a.until, "events": events, "decks": decks, "matches": []}
     Path(a.out).write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")

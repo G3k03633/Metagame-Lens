@@ -80,7 +80,9 @@ def main():
             imgs = c.get("card_images") or [{}]
             info = {"name": c["name"], "type": c.get("type", ""), "frame": c.get("frameType", ""), "race": c.get("race", ""),
                     "attribute": c.get("attribute", ""), "level": c.get("level") or c.get("linkval") or 0, "img": imgs[0].get("image_url", ""),
-                    "ban": {"Forbidden": "forbidden", "Limited": "limited", "Semi-Limited": "semi"}.get((c.get("banlist_info") or {}).get("ban_tcg"), "")}
+                    "ban": {"Forbidden": "forbidden", "Limited": "limited", "Semi-Limited": "semi"}.get((c.get("banlist_info") or {}).get("ban_tcg"), ""),
+                    "text": c.get("desc", ""), "atk": c.get("atk"), "def": c.get("def"), "link": c.get("linkval"), "scale": c.get("scale")}
+            if c["id"] and str(c["id"]) in cards and "points" in cards[str(c["id"])]: info["points"] = cards[str(c["id"])]["points"]
             cards[str(c["id"])] = info
             for alt in imgs:  # alternate artworks share the card but have their own passcode
                 cards[str(alt.get("id"))] = info
