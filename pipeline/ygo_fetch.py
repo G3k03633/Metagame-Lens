@@ -28,6 +28,35 @@ def tdate(desc):
     return html.unescape(m[1]).strip(), datetime.strptime(d, "%B %d %Y").strftime("%Y-%m-%d")
 
 
+def fetch_cards(ids, cards, genesys=False):
+    """Fill cards (passcode -> info) from YGOPRODeck for these passcodes, 50 per request."""
+    for i in range(0, len(ids), 50):
+        try:
+            res = get("https://db.ygoprodeck.com/api/v7/cardinfo.php?id=" + ",".join(ids[i:i + 50]))
+        except urllib.error.HTTPError:
+            res = {"data": []}
+        for c in res.get("data", []):
+            imgs = c.get("card_images") or [{}]
+            info = {"name": c["name"], "type": c.get("type", ""), "frame": c.get("frameType", ""), "race": c.get("race", ""),
+                    "attribute": c.get("attribute", ""), "level": c.get("level") or c.get("linkval") or 0, "img": imgs[0].get("image_url", ""),
+                    "ban": {"Forbidden": "forbidden", "Limited": "limited", "Semi-Limited": "semi"}.get((c.get("banlist_info") or {}).get("ban_tcg"), ""),
+                    "text": c.get("desc", ""), "atk": c.get("atk"), "def": c.get("def"), "link": c.get("linkval"), "scale": c.get("scale")}
+            if c["id"] and str(c["id"]) in cards and "points" in cards[str(c["id"])]: info["points"] = cards[str(c["id"])]["points"]
+            cards[str(c["id"])] = info
+            for alt in imgs:  # alternate artworks share the card but have their own passcode
+                cards[str(alt.get("id"))] = info
+        if genesys:  # points only come back when the request names the format
+            try:
+                pres = get("https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&format=genesys&id=" + ",".join(ids[i:i + 50]))
+            except urllib.error.HTTPError:
+                pres = {"data": []}
+            for c in pres.get("data", []):
+                pts = ((c.get("misc_info") or [{}])[0]).get("genesys_points")
+                for alt in c.get("card_images") or [{"id": c["id"]}]:
+                    if str(alt.get("id")) in cards:
+                        cards[str(alt.get("id"))]["points"] = pts or 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
@@ -71,31 +100,7 @@ def main():
     print(f"{added} new decks, {len(decks)} cached", flush=True)
 
     ids = sorted({i for d in decks.values() for i in d["main"] + d["extra"] + d["side"]})  # all, to pick up ban list changes
-    for i in range(0, len(ids), 50):
-        try:
-            res = get("https://db.ygoprodeck.com/api/v7/cardinfo.php?id=" + ",".join(ids[i:i + 50]))
-        except urllib.error.HTTPError:
-            res = {"data": []}
-        for c in res.get("data", []):
-            imgs = c.get("card_images") or [{}]
-            info = {"name": c["name"], "type": c.get("type", ""), "frame": c.get("frameType", ""), "race": c.get("race", ""),
-                    "attribute": c.get("attribute", ""), "level": c.get("level") or c.get("linkval") or 0, "img": imgs[0].get("image_url", ""),
-                    "ban": {"Forbidden": "forbidden", "Limited": "limited", "Semi-Limited": "semi"}.get((c.get("banlist_info") or {}).get("ban_tcg"), ""),
-                    "text": c.get("desc", ""), "atk": c.get("atk"), "def": c.get("def"), "link": c.get("linkval"), "scale": c.get("scale")}
-            if c["id"] and str(c["id"]) in cards and "points" in cards[str(c["id"])]: info["points"] = cards[str(c["id"])]["points"]
-            cards[str(c["id"])] = info
-            for alt in imgs:  # alternate artworks share the card but have their own passcode
-                cards[str(alt.get("id"))] = info
-        if a.genesys:  # points only come back when the request names the format
-            try:
-                pres = get("https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&format=genesys&id=" + ",".join(ids[i:i + 50]))
-            except urllib.error.HTTPError:
-                pres = {"data": []}
-            for c in pres.get("data", []):
-                pts = ((c.get("misc_info") or [{}])[0]).get("genesys_points")
-                for alt in c.get("card_images") or [{"id": c["id"]}]:
-                    if str(alt.get("id")) in cards:
-                        cards[str(alt.get("id"))]["points"] = pts or 0
+    fetch_cards(ids, cards, a.genesys)
     print(f"{len(cards)} cards known, {len(set(ids) - set(cards))} unresolved", flush=True)
     dpath.write_bytes(gzip.compress(json.dumps(decks, separators=(",", ":")).encode()))
     cpath.write_text(json.dumps(cards, separators=(",", ":")))

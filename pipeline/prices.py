@@ -138,7 +138,7 @@ def yugioh(*cards_paths):
     cards = {}
     for path in cards_paths:  # TCG and Genesys cards share the same "ygo:" price keys
         if __import__("os").path.exists(path): cards.update(json.load(open(path)))
-    ids = {v["id"]: k for k, v in cards.items() if v.get("id")}
+    ids = {v["id"]: k for k, v in cards.items() if str(v.get("id") or "").isdigit()}
     out, idl = {}, list(ids)
     for i in range(0, len(idl), 80):
         try:
@@ -212,7 +212,7 @@ def main():
     jobs = {
         "mtg": ("", lambda: magic(f"{d}/card_types.json", f"{d}/card_aliases.json")),
         "ptcg": ("ptcg:", lambda: pokemon(f"{d}/ptcg_cards.json")),
-        "ygo": ("ygo:", lambda: yugioh(f"{d}/ygo_cards.json", f"{d}/ygg_cards.json")),
+        "ygo": ("ygo:", lambda: yugioh(f"{d}/ygo_cards.json", f"{d}/ygg_cards.json", f"{d}/yge_cards.json")),
         "rb": ("rb:", lambda: riftbound(f"{d}/rb_cards.json")),
         "op": ("op:", lambda: onepiece(f"{d}/op_cards.json")),
     }

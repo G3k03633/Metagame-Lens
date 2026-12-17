@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Daily data refresh: rebuilds Magic (Modern, Pioneer, Pauper, Standard), Pokémon, Yu-Gi-Oh! (TCG and Genesys), Riftbound and One Piece data.
+# Daily data refresh: rebuilds Magic (Modern, Pioneer, Pauper, Standard), Pokémon, Yu-Gi-Oh! (TCG, Genesys and Edison), Riftbound and One Piece data.
 # Usage: pipeline/update.sh [work dir]   (run from anywhere; default work dir /tmp/mlens)
 # Leaves fresh data/*.gz.b64.txt, updated card caches and any new data/cards sheets in the repo.
 set -euo pipefail
@@ -59,6 +59,12 @@ python3 -I -u ygo_fetch.py --cache ../data/cache/ygg --since "$YG_SINCE" --genes
 python3 -I ygo_build.py --cache ../data/cache/ygg --since "$YG_SINCE" --until "$TODAY" --types ../data/ygg_cards.json --out ../data/ygg.raw.json --genesys
 python3 -I site_data.py --raw ../data/ygg.raw.json --types ../data/ygg_cards.json --out ../data/ygg.json
 gzip -9 -k -f ../data/ygg.json && base64 -w0 ../data/ygg.json.gz > ../data/ygg.gz.b64.txt
+# Yu-Gi-Oh! Edison: Format Library top cuts (cached in data/cache/yge). Few events, so the site uses 30-day buckets: 24 of them.
+YE_SINCE=$(date -u -d "$TODAY -719 days" +%F)
+python3 -I -u edison_fetch.py --cache ../data/cache/yge --since "$YE_SINCE"
+python3 -I ygo_build.py --cache ../data/cache/yge --since "$YE_SINCE" --until "$TODAY" --types ../data/yge_cards.json --out ../data/yge.raw.json --edison
+python3 -I site_data.py --raw ../data/yge.raw.json --types ../data/yge_cards.json --out ../data/yge.json
+gzip -9 -k -f ../data/yge.json && base64 -w0 ../data/yge.json.gz > ../data/yge.gz.b64.txt
 
 # Riftbound: BoundRift events with 32+ players (cached in data/cache/rb); card details from Riftcodex.
 python3 -I -u riftbound_fetch.py --cache ../data/cache/rb --since "$YG_SINCE" | tail -2
@@ -71,6 +77,8 @@ gzip -9 -k -f ../data/rb.json && base64 -w0 ../data/rb.json.gz > ../data/rb.gz.b
 "$IMGPY" -I -u card_images.py --append --urls ../data/ygo_cards.json --prefix "ygo:" --raw ../data/ygo.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
 "$IMGPY" -I -u card_images.py --append --urls ../data/ygg_cards.json --prefix "ygo:" --raw ../data/ygg.raw.json \
+  --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
+"$IMGPY" -I -u card_images.py --append --urls ../data/yge_cards.json --prefix "ygo:" --raw ../data/yge.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
 "$IMGPY" -I -u card_images.py --append --urls ../data/rb_cards.json --prefix "rb:" --raw ../data/rb.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
