@@ -6,6 +6,8 @@ data/pauper.json
 data/standard.json
 data/ptcg.json
 data/ygo.json
+data/ygg.json
+data/yge.json
 data/rb.json
 data/op.json
 data/riftcodex.json

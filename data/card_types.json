@@ -155,6 +155,18 @@
 },
 "type": "Legendary Creature \u2014 Bird Bard"
 },
+"Abigale, Poet Laureate // Heroic Stanza": {
+"cmc": 3.0,
+"colors": "WB",
+"cost": "{1}{W}{B} // {1}{W/B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Bird Bard // Sorcery"
+},
 "Abjure": {
 "cmc": 1.0,
 "colors": "U",
@@ -334,6 +346,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Demon Warlock"
+},
+"Abzan Charm": {
+"cmc": 3.0,
+"colors": "WBG",
+"cost": "{W}{B}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Academic Ascent": {
 "cmc": 2.0,
@@ -515,6 +539,18 @@
 },
 "type": "Sorcery"
 },
+"Action News Crew": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Citizen"
+},
 "Active Volcano": {
 "cmc": 1.0,
 "colors": "R",
@@ -647,6 +683,18 @@
 },
 "type": "Sorcery"
 },
+"Adventurer's Airship": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact \u2014 Vehicle"
+},
 "Adventurer's Inn": {
 "cmc": 0.0,
 "colors": "",
@@ -755,6 +803,18 @@
 },
 "type": "Legendary Creature \u2014 Elder Sphinx"
 },
+"Aerie Auxiliary": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{3}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Bird Soldier"
+},
 "Aerith Gainsborough": {
 "cmc": 3.0,
 "colors": "W",
@@ -778,6 +838,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Wizard"
+},
+"Aether Chaser": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Artificer"
 },
 "Aether Gust": {
 "cmc": 2.0,
@@ -887,6 +959,18 @@
 },
 "type": "Instant"
 },
+"Aetherling": {
+"cmc": 6.0,
+"colors": "U",
+"cost": "{4}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Shapeshifter"
+},
 "Aethermage's Touch": {
 "cmc": 4.0,
 "colors": "WU",
@@ -898,6 +982,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Aethersnipe": {
+"cmc": 6.0,
+"colors": "U",
+"cost": "{5}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elemental"
 },
 "Aethersphere Harvester": {
 "cmc": 3.0,
@@ -934,6 +1030,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Aetherworks Marvel": {
+"cmc": 4.0,
+"colors": "",
+"cost": "{4}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Artifact"
 },
 "Aettir and Priwen": {
 "cmc": 6.0,
@@ -1018,6 +1126,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Soldier"
+},
+"Agent Maria Hill": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Spy Hero"
 },
 "Agent Phil Coulson": {
 "cmc": 2.0,
@@ -1679,6 +1799,18 @@
 },
 "type": "Sorcery"
 },
+"Alseid of Life's Bounty": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment Creature \u2014 Nymph"
+},
 "Altanak, the Thrice-Called": {
 "cmc": 7.0,
 "colors": "G",
@@ -1786,6 +1918,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Peasant // Creature \u2014 Human Knight"
+},
+"Ambling Stormshell": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{3}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Turtle"
 },
 "Ambrosia Whiteheart": {
 "cmc": 2.0,
@@ -1930,6 +2074,18 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Ancestral Blade": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Equipment"
 },
 "Ancestral Mask": {
 "cmc": 3.0,
@@ -2567,6 +2723,18 @@
 },
 "type": "Legendary Creature \u2014 Spider Human Hero"
 },
+"Arachnoid Adaptation": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Arahbo, the First Fang": {
 "cmc": 3.0,
 "colors": "W",
@@ -3047,6 +3215,18 @@
 },
 "type": "Instant"
 },
+"Archway Angel": {
+"cmc": 6.0,
+"colors": "W",
+"cost": "{5}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Angel"
+},
 "Archway Commons": {
 "cmc": 0.0,
 "colors": "",
@@ -3263,6 +3443,18 @@
 },
 "type": "Legendary Creature \u2014 Shark Horror Mutant"
 },
+"Armed and Armored": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Armor Wars": {
 "cmc": 4.0,
 "colors": "UR",
@@ -3407,6 +3599,30 @@
 },
 "type": "Instant"
 },
+"Artificer's Assistant": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Bird"
+},
+"Artificial Anomaly": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land"
+},
 "Artifist Acumen": {
 "cmc": 1.0,
 "colors": "R",
@@ -3527,6 +3743,18 @@
 },
 "type": "Legendary Creature \u2014 Elemental"
 },
+"Ashcoat Bear": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Bear"
+},
 "Ashen Rider": {
 "cmc": 8.0,
 "colors": "WB",
@@ -3563,6 +3791,18 @@
 },
 "type": "Sorcery"
 },
+"Ashiok's Erasure": {
+"cmc": 4.0,
+"colors": "U",
+"cost": "{2}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
 "Ashiok's Forerunner": {
 "cmc": 5.0,
 "colors": "UB",
@@ -3591,6 +3831,18 @@
 "cmc": 5.0,
 "colors": "UB",
 "cost": "{3}{U}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Ashiok"
+},
+"Ashiok, Nightmare Weaver": {
+"cmc": 3.0,
+"colors": "UB",
+"cost": "{1}{U}{B}",
 "legal": {
 "modern": "legal",
 "pauper": "not_legal",
@@ -3815,6 +4067,18 @@
 },
 "type": "Instant"
 },
+"Atlantean Cavalry": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Merfolk Soldier"
+},
 "Atomic Microsizer": {
 "cmc": 1.0,
 "colors": "U",
@@ -3874,6 +4138,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Merfolk Warrior Villain"
+},
+"Attune with Aether": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Audacity": {
 "cmc": 1.0,
@@ -4199,6 +4475,18 @@
 },
 "type": "Creature \u2014 Avatar"
 },
+"Avatar of the Resolute": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Avatar"
+},
 "Avatar's Wrath": {
 "cmc": 4.0,
 "colors": "W",
@@ -4210,6 +4498,18 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Aven Fogbringer": {
+"cmc": 4.0,
+"colors": "U",
+"cost": "{3}{U}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Bird Wizard"
 },
 "Aven Interrupter": {
 "cmc": 3.0,
@@ -4319,6 +4619,18 @@
 },
 "type": "Creature \u2014 Dwarf Artificer"
 },
+"Aviation Pioneer": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Artificer"
+},
 "Avishkar Raceway": {
 "cmc": 0.0,
 "colors": "",
@@ -4402,6 +4714,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Druid"
+},
+"Axiom Engraver": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Phyrexian Wizard"
 },
 "Ayli, Eternal Pilgrim": {
 "cmc": 2.0,
@@ -4607,6 +4931,18 @@
 },
 "type": "Artifact \u2014 Food"
 },
+"Bajor": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land \u2014 Planet"
+},
 "Bake into a Pie": {
 "cmc": 4.0,
 "colors": "B",
@@ -4654,6 +4990,30 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Dinosaur"
+},
+"Balduvian Bears": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Bear"
+},
+"Baleful Ammit": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Crocodile Demon"
 },
 "Baleful Mastery": {
 "cmc": 4.0,
@@ -4799,6 +5159,18 @@
 },
 "type": "Creature \u2014 Angel"
 },
+"Banishing Betrayal": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Banishing Knack": {
 "cmc": 1.0,
 "colors": "U",
@@ -4943,6 +5315,18 @@
 },
 "type": "Legendary Creature \u2014 Human Noble Villain"
 },
+"Barrage of Boulders": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Barrels of Blasting Jelly": {
 "cmc": 1.0,
 "colors": "",
@@ -5002,6 +5386,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Bird"
+},
+"Basal Thrull": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{B}{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Thrull"
 },
 "Basic Conjuration": {
 "cmc": 3.0,
@@ -5098,6 +5494,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Archer"
+},
+"Bastion of Remembrance": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
 },
 "Bat Whisperer": {
 "cmc": 4.0,
@@ -5483,6 +5891,18 @@
 },
 "type": "Sorcery"
 },
+"Behind the Mask": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Behold the Beyond": {
 "cmc": 7.0,
 "colors": "B",
@@ -5555,6 +5975,18 @@
 },
 "type": "Creature \u2014 Frog Advisor"
 },
+"Beluna Grandsquall": {
+"cmc": 3.0,
+"colors": "URG",
+"cost": "{G}{U}{R} // {2}{G}{U}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Giant Noble // Instant \u2014 Adventure"
+},
 "Bender's Waterskin": {
 "cmc": 3.0,
 "colors": "",
@@ -5626,6 +6058,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Unicorn"
+},
+"Benthic Biomancer": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Merfolk Wizard Mutant"
 },
 "Beorn the Fierce": {
 "cmc": 5.0,
@@ -5710,6 +6154,18 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Bestow Greatness": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Betrayal": {
 "cmc": 1.0,
@@ -6167,6 +6623,18 @@
 },
 "type": "Kindred Enchantment \u2014 Faerie"
 },
+"Black Cat": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Zombie Cat"
+},
 "Black Cat, Cunning Thief": {
 "cmc": 5.0,
 "colors": "B",
@@ -6203,6 +6671,18 @@
 },
 "type": "Artifact \u2014 Equipment"
 },
+"Black Sun's Zenith": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{X}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Black Widow, Super Spy": {
 "cmc": 2.0,
 "colors": "B",
@@ -6238,6 +6718,30 @@
 "standard": "not_legal"
 },
 "type": "Land"
+},
+"Blacklance Paragon": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Knight"
+},
+"Blackmail": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Blacksmith's Skill": {
 "cmc": 1.0,
@@ -6491,6 +6995,18 @@
 },
 "type": "Legendary Creature \u2014 Pest"
 },
+"Bleeding Woods": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land"
+},
 "Blessed Alliance": {
 "cmc": 2.0,
 "colors": "W",
@@ -6743,6 +7259,18 @@
 },
 "type": "Creature \u2014 Vampire"
 },
+"Blood Aspirant": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Satyr Berserker"
+},
 "Blood Bairn": {
 "cmc": 3.0,
 "colors": "B",
@@ -6863,6 +7391,18 @@
 },
 "type": "Enchantment"
 },
+"Blood-Chin Rager": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
+},
 "Bloodbraid Elf": {
 "cmc": 4.0,
 "colors": "RG",
@@ -6971,6 +7511,18 @@
 },
 "type": "Creature \u2014 Vampire Shaman"
 },
+"Bloodsoaked Champion": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
+},
 "Bloodsoaked Insight": {
 "cmc": 7.0,
 "colors": "BR",
@@ -7055,6 +7607,18 @@
 },
 "type": "Creature \u2014 Elemental"
 },
+"Bloody Betrayal": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Bloom Tender": {
 "cmc": 2.0,
 "colors": "G",
@@ -7102,6 +7666,18 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Blooming Stinger": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Plant Scorpion"
 },
 "Bloomvine Regent": {
 "cmc": 5.0,
@@ -7198,6 +7774,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Blow Your House Down": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Blue Elemental Blast": {
 "cmc": 1.0,
@@ -7306,6 +7894,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Pirate"
+},
+"Body Dropper": {
+"cmc": 2.0,
+"colors": "BR",
+"cost": "{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Devil Warrior"
 },
 "Bofur, Reliable Guardian": {
 "cmc": 1.0,
@@ -7627,6 +8227,18 @@
 "modern": "legal",
 "pauper": "legal",
 "pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Bone Splinters": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
 "standard": "not_legal"
 },
 "type": "Sorcery"
@@ -8471,6 +9083,18 @@
 },
 "type": "Enchantment \u2014 Aura"
 },
+"Briarbridge Tracker": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Scout"
+},
 "Bribery": {
 "cmc": 5.0,
 "colors": "U",
@@ -8555,6 +9179,18 @@
 },
 "type": "Enchantment"
 },
+"Brimstone Volley": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Brindle Boar": {
 "cmc": 3.0,
 "colors": "G",
@@ -8563,6 +9199,18 @@
 "modern": "legal",
 "pauper": "legal",
 "pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Boar"
+},
+"Brindle Shoat": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Boar"
@@ -8686,6 +9334,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Boar"
+},
+"Bristling Hydra": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{2}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Hydra"
 },
 "Bristly Bill, Spine Sower": {
 "cmc": 2.0,
@@ -8987,6 +9647,18 @@
 },
 "type": "Legendary Creature \u2014 Human Assassin Villain"
 },
+"Bulwark Ox": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Ox Mount"
+},
 "Bumbleflower's Sharepot": {
 "cmc": 2.0,
 "colors": "",
@@ -9227,6 +9899,18 @@
 },
 "type": "Instant"
 },
+"Bushmaster, Coiled Henchman": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Snake Human Villain"
+},
 "Bushwhack": {
 "cmc": 1.0,
 "colors": "G",
@@ -9250,6 +9934,18 @@
 "standard": "legal"
 },
 "type": "Artifact \u2014 Equipment"
+},
+"Butcher Ghoul": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Zombie"
 },
 "By Force": {
 "cmc": 1.0,
@@ -9419,6 +10115,18 @@
 },
 "type": "Creature \u2014 Plant Mercenary"
 },
+"Cadaver Imp": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Imp"
+},
 "Caelorna, Coral Tyrant": {
 "cmc": 2.0,
 "colors": "U",
@@ -9526,6 +10234,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Call the Bloodline": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
 },
 "Call to the Netherworld": {
 "cmc": 1.0,
@@ -9671,6 +10391,18 @@
 },
 "type": "Enchantment \u2014 Aura"
 },
+"Canopy Vista": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land \u2014 Forest Plains"
+},
 "Cantankerous Keepers": {
 "cmc": 6.0,
 "colors": "G",
@@ -9694,6 +10426,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Crab"
+},
+"Canyon Slough": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land \u2014 Swamp Mountain"
 },
 "Capital City": {
 "cmc": 0.0,
@@ -9850,6 +10594,30 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Carapace Forger": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elf Artificer"
+},
+"Cardassia Prime": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land \u2014 Planet"
 },
 "Careful Cultivation": {
 "cmc": 3.0,
@@ -10223,6 +10991,18 @@
 },
 "type": "Instant"
 },
+"Cast Out": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{3}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
 "Cast into the Fire": {
 "cmc": 2.0,
 "colors": "R",
@@ -10487,6 +11267,30 @@
 },
 "type": "Instant"
 },
+"Cavalcade of Calamity": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
+"Cavalier of Flame": {
+"cmc": 5.0,
+"colors": "R",
+"cost": "{2}{R}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elemental Knight"
+},
 "Cavalier of Thorns": {
 "cmc": 5.0,
 "colors": "G",
@@ -10690,6 +11494,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Unicorn"
+},
+"Cemetery Gatekeeper": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire"
 },
 "Cemetery Illuminator": {
 "cmc": 3.0,
@@ -11099,6 +11915,18 @@
 },
 "type": "Creature \u2014 Elemental"
 },
+"Chandra's Pyreling": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elemental Lizard"
+},
 "Chandra, Acolyte of Flame": {
 "cmc": 3.0,
 "colors": "R",
@@ -11171,6 +11999,18 @@
 },
 "type": "Legendary Planeswalker \u2014 Chandra"
 },
+"Chandra, Flameshaper": {
+"cmc": 7.0,
+"colors": "R",
+"cost": "{5}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Planeswalker \u2014 Chandra"
+},
 "Chandra, Hope's Beacon": {
 "cmc": 6.0,
 "colors": "R",
@@ -11228,6 +12068,18 @@
 "pauper": "legal",
 "pioneer": "not_legal",
 "standard": "not_legal"
+},
+"type": "Creature \u2014 Shapeshifter"
+},
+"Changeling Wayfinder": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
 },
 "type": "Creature \u2014 Shapeshifter"
 },
@@ -11387,6 +12239,18 @@
 },
 "type": "Creature \u2014 Mouse // Sorcery \u2014 Adventure"
 },
+"Chemister's Insight": {
+"cmc": 4.0,
+"colors": "U",
+"cost": "{3}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Chevill, Bane of Monsters": {
 "cmc": 2.0,
 "colors": "BG",
@@ -11410,6 +12274,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Wolf"
+},
+"Chief of the Edge": {
+"cmc": 2.0,
+"colors": "WB",
+"cost": "{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
 },
 "Children of Korlis": {
 "cmc": 1.0,
@@ -11566,6 +12442,30 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Chosen by Heliod": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
+"Chromanticore": {
+"cmc": 5.0,
+"colors": "WUBRG",
+"cost": "{W}{U}{B}{R}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment Creature \u2014 Manticore"
 },
 "Chromatic Lantern": {
 "cmc": 3.0,
@@ -11806,6 +12706,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Gnome Druid"
+},
+"Circuit Mender": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Insect"
 },
 "Circuitous Route": {
 "cmc": 4.0,
@@ -12119,6 +13031,18 @@
 },
 "type": "Creature \u2014 Shapeshifter"
 },
+"Clever Lumimancer": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Wizard"
+},
 "Cliffgate": {
 "cmc": 0.0,
 "colors": "",
@@ -12202,6 +13126,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Hero"
+},
+"Cloak and Phaser": {
+"cmc": 9.0,
+"colors": "U",
+"cost": "{8}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
 },
 "Cloakwood Swarmkeeper": {
 "cmc": 1.0,
@@ -12334,6 +13270,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Human Scout"
+},
+"Cloudkin Seer": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elemental Wizard"
 },
 "Cloudshift": {
 "cmc": 1.0,
@@ -12647,6 +13595,18 @@
 },
 "type": "Artifact \u2014 Equipment"
 },
+"Colossal Plow": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Vehicle"
+},
 "Colossal Rattlewurm": {
 "cmc": 4.0,
 "colors": "G",
@@ -12690,6 +13650,18 @@
 "legal": {
 "modern": "legal",
 "pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Construct"
+},
+"Combat Thresher": {
+"cmc": 7.0,
+"colors": "",
+"cost": "{7}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
 "pioneer": "legal",
 "standard": "not_legal"
 },
@@ -12755,6 +13727,18 @@
 },
 "type": "Land"
 },
+"Command Decision": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Command the Stage": {
 "cmc": 3.0,
 "colors": "R",
@@ -12803,6 +13787,18 @@
 },
 "type": "Land \u2014 Mountain Forest"
 },
+"Commit // Memory": {
+"cmc": 10.0,
+"colors": "U",
+"cost": "{3}{U} // {4}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant // Sorcery"
+},
 "Commune with Beavers": {
 "cmc": 1.0,
 "colors": "G",
@@ -12812,6 +13808,18 @@
 "pauper": "legal",
 "pioneer": "legal",
 "standard": "legal"
+},
+"type": "Sorcery"
+},
+"Commune with Dinosaurs": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
 },
 "type": "Sorcery"
 },
@@ -13247,6 +14255,18 @@
 },
 "type": "Enchantment \u2014 Plan"
 },
+"Consulate Dreadnought": {
+"cmc": 1.0,
+"colors": "",
+"cost": "{1}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Vehicle"
+},
 "Consult the Star Charts": {
 "cmc": 2.0,
 "colors": "U",
@@ -13270,6 +14290,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Consumed by Greed": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Consuming Corruption": {
 "cmc": 2.0,
@@ -13344,6 +14376,18 @@
 "type": "Land"
 },
 "Contentious Plan": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Contingency Plan": {
 "cmc": 2.0,
 "colors": "U",
 "cost": "{1}{U}",
@@ -13523,6 +14567,18 @@
 },
 "type": "Instant"
 },
+"Corpse Cobble": {
+"cmc": 2.0,
+"colors": "UB",
+"cost": "{U}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Corpse Cur": {
 "cmc": 4.0,
 "colors": "",
@@ -13619,6 +14675,18 @@
 },
 "type": "Creature \u2014 Otter Wizard"
 },
+"Cosi's Trickster": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Merfolk Wizard"
+},
 "Cosmic Cube": {
 "cmc": 5.0,
 "colors": "",
@@ -13703,6 +14771,18 @@
 },
 "type": "Sorcery"
 },
+"Costly Plunder": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Count on Luck": {
 "cmc": 3.0,
 "colors": "R",
@@ -13751,6 +14831,18 @@
 },
 "type": "Instant"
 },
+"Countervailing Winds": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Courageous Goblin": {
 "cmc": 2.0,
 "colors": "R",
@@ -13762,6 +14854,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Goblin"
+},
+"Courier of Comestibles": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Citizen"
 },
 "Courser of Kruphix": {
 "cmc": 3.0,
@@ -13847,6 +14951,18 @@
 },
 "type": "Creature \u2014 Cyclops Wizard"
 },
+"Crackling Doom": {
+"cmc": 3.0,
+"colors": "WBR",
+"cost": "{R}{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Crackling Drake": {
 "cmc": 4.0,
 "colors": "UR",
@@ -13858,6 +14974,30 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Drake"
+},
+"Crackling Perimeter": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
+"Cradle Clearcutter": {
+"cmc": 6.0,
+"colors": "",
+"cost": "{6}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Golem"
 },
 "Craftwork Crusher": {
 "cmc": 7.0,
@@ -14243,6 +15383,18 @@
 },
 "type": "Sorcery"
 },
+"Crippling Fear": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{2}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Crookshank Kobolds": {
 "cmc": 0.0,
 "colors": "R",
@@ -14387,6 +15539,18 @@
 },
 "type": "Sorcery"
 },
+"Cruel Celebrant": {
+"cmc": 2.0,
+"colors": "WB",
+"cost": "{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire"
+},
 "Cruel Somnophage": {
 "cmc": 2.0,
 "colors": "B",
@@ -14482,6 +15646,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Human Soldier"
+},
+"Crush": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Crux of Fate": {
 "cmc": 5.0,
@@ -15119,6 +16295,18 @@
 },
 "type": "Creature \u2014 Klingon Assassin"
 },
+"Daggerfang Duo": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Rat Squirrel"
+},
 "Dai Li Indoctrination": {
 "cmc": 2.0,
 "colors": "B",
@@ -15227,6 +16415,18 @@
 },
 "type": "Artifact"
 },
+"Dance of the Manse": {
+"cmc": 2.0,
+"colors": "WU",
+"cost": "{X}{W}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Dance of the Tumbleweeds": {
 "cmc": 2.0,
 "colors": "G",
@@ -15310,6 +16510,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Goblin Artificer"
+},
+"Daring Discovery": {
+"cmc": 5.0,
+"colors": "R",
+"cost": "{4}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
 },
 "Daring Waverider": {
 "cmc": 6.0,
@@ -15635,6 +16847,18 @@
 },
 "type": "Instant"
 },
+"Dathon and Picard at El-Adrel": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Dauntless Bodyguard": {
 "cmc": 1.0,
 "colors": "W",
@@ -15719,6 +16943,18 @@
 },
 "type": "Creature \u2014 Dauthi Rogue"
 },
+"Davriel, Rogue Shadowmage": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Davriel"
+},
 "Dawn Charm": {
 "cmc": 2.0,
 "colors": "W",
@@ -15766,6 +17002,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Dawn-Blessed Pennant": {
+"cmc": 1.0,
+"colors": "",
+"cost": "{1}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact"
 },
 "Dawnbringer Cleric": {
 "cmc": 2.0,
@@ -16187,6 +17435,18 @@
 },
 "type": "Creature \u2014 Elf Shaman"
 },
+"Debris Beetle": {
+"cmc": 4.0,
+"colors": "BG",
+"cost": "{2}{B}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact \u2014 Vehicle"
+},
 "Debt to the Kami": {
 "cmc": 3.0,
 "colors": "B",
@@ -16258,6 +17518,18 @@
 "standard": "not_legal"
 },
 "type": "Land"
+},
+"Decisive Denial": {
+"cmc": 2.0,
+"colors": "UG",
+"cost": "{G}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Declaration in Stone": {
 "cmc": 2.0,
@@ -16426,6 +17698,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Merfolk Wizard"
+},
+"Defabricate": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Defend the Celestus": {
 "cmc": 4.0,
@@ -16727,6 +18011,18 @@
 },
 "type": "Sorcery"
 },
+"Demonic Counsel": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Demonic Dread": {
 "cmc": 3.0,
 "colors": "BR",
@@ -16835,6 +18131,18 @@
 },
 "type": "Instant"
 },
+"Depopulate": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{2}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Deprive": {
 "cmc": 2.0,
 "colors": "U",
@@ -16932,6 +18240,18 @@
 "type": "Creature \u2014 Dragon Wurm"
 },
 "Desert of the Glorified": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land \u2014 Desert"
+},
+"Desert of the Mindful": {
 "cmc": 0.0,
 "colors": "",
 "cost": "",
@@ -17267,6 +18587,18 @@
 },
 "type": "Instant \u2014 Arcane"
 },
+"Devouring Sugarmaw": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{2}{B}{B} // {1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Horror // Instant \u2014 Adventure"
+},
 "Devout Decree": {
 "cmc": 2.0,
 "colors": "W",
@@ -17519,6 +18851,18 @@
 },
 "type": "Creature \u2014 Horror"
 },
+"Dire Tactics": {
+"cmc": 2.0,
+"colors": "WB",
+"cost": "{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Diresight": {
 "cmc": 3.0,
 "colors": "B",
@@ -17590,6 +18934,42 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Elf Druid // Land"
+},
+"Disciple of Grace": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Cleric"
+},
+"Disciple of Phenax": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{2}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Cleric"
+},
+"Discontinuity": {
+"cmc": 6.0,
+"colors": "U",
+"cost": "{3}{U}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Disdainful Stroke": {
 "cmc": 2.0,
@@ -17831,6 +19211,18 @@
 },
 "type": "Instant"
 },
+"Dissolve": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{1}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Distant Melody": {
 "cmc": 4.0,
 "colors": "U",
@@ -17926,6 +19318,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Disturbing Conversion": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
 },
 "Disturbing Mirth": {
 "cmc": 2.0,
@@ -18203,6 +19607,30 @@
 },
 "type": "Creature \u2014 Shapeshifter"
 },
+"Dominion Supervisor": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Vorta Doctor"
+},
+"Domri, Anarch of Bolas": {
+"cmc": 3.0,
+"colors": "RG",
+"cost": "{1}{R}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Domri"
+},
 "Don & Leo, Problem Solvers": {
 "cmc": 5.0,
 "colors": "WU",
@@ -18214,6 +19642,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Mutant Ninja Turtle"
+},
+"Don't Make a Sound": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Donatello's Technique": {
 "cmc": 3.0,
@@ -18599,6 +20039,30 @@
 },
 "type": "Sorcery"
 },
+"Dragon Hatchling": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dragon"
+},
+"Dragon Mantle": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
 "Dragon Sniper": {
 "cmc": 1.0,
 "colors": "G",
@@ -18646,6 +20110,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact"
+},
+"Dragon's Fire": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Dragon's Prey": {
 "cmc": 3.0,
@@ -18755,6 +20231,18 @@
 },
 "type": "Legendary Creature \u2014 Elder Dragon"
 },
+"Dragonlord's Servant": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Goblin Shaman"
+},
 "Dragonskull Summit": {
 "cmc": 0.0,
 "colors": "",
@@ -18790,6 +20278,18 @@
 "standard": "legal"
 },
 "type": "Artifact \u2014 Equipment"
+},
+"Drain Life": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{X}{1}{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Drainpipe Vermin": {
 "cmc": 1.0,
@@ -18827,6 +20327,18 @@
 },
 "type": "Creature \u2014 Human Wizard"
 },
+"Drake Haven": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
 "Dramatic Reversal": {
 "cmc": 2.0,
 "colors": "U",
@@ -18850,6 +20362,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 Vampire Angel"
+},
+"Drana, Liberator of Malakir": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Vampire Ally"
 },
 "Drannith Healer": {
 "cmc": 2.0,
@@ -18887,6 +20411,18 @@
 },
 "type": "Creature \u2014 Human Wizard"
 },
+"Dread Fugue": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Dread Linnorm": {
 "cmc": 7.0,
 "colors": "G",
@@ -18919,6 +20455,18 @@
 "modern": "banned",
 "pauper": "legal",
 "pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Dreadbore": {
+"cmc": 2.0,
+"colors": "BR",
+"cost": "{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
 "standard": "not_legal"
 },
 "type": "Sorcery"
@@ -19151,6 +20699,18 @@
 },
 "type": "Creature \u2014 Zubera Spirit"
 },
+"Driven // Despair": {
+"cmc": 4.0,
+"colors": "BG",
+"cost": "{1}{G} // {1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery // Sorcery"
+},
 "Drogskol Captain": {
 "cmc": 3.0,
 "colors": "WU",
@@ -19210,6 +20770,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact Land"
+},
+"Drover Grizzly": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Bear Mount"
 },
 "Drown in Ichor": {
 "cmc": 2.0,
@@ -19307,6 +20879,18 @@
 },
 "type": "Creature \u2014 Eldrazi Trilobite"
 },
+"Drudge Skeletons": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Skeleton"
+},
 "Druid of the Cowl": {
 "cmc": 2.0,
 "colors": "G",
@@ -19402,6 +20986,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"Dual-Sun Technique": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Dubious Delicacy": {
 "cmc": 3.0,
@@ -19667,6 +21263,18 @@
 },
 "type": "Artifact \u2014 Equipment"
 },
+"Dwarven Warriors": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dwarf Warrior"
+},
 "Dwynen's Elite": {
 "cmc": 2.0,
 "colors": "G",
@@ -19690,6 +21298,18 @@
 "standard": "legal"
 },
 "type": "Legendary Artifact Creature \u2014 Construct"
+},
+"Dynacharge": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "D\u00e1in Ironfoot": {
 "cmc": 3.0,
@@ -19966,6 +21586,18 @@
 "standard": "legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"Eater of Virtue": {
+"cmc": 1.0,
+"colors": "",
+"cost": "{1}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Artifact \u2014 Equipment"
 },
 "Ebondeath, Dracolich": {
 "cmc": 4.0,
@@ -20267,6 +21899,18 @@
 },
 "type": "Enchantment \u2014 Aura"
 },
+"Edgewall Innkeeper": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Peasant"
+},
 "Eerie Gravestone": {
 "cmc": 2.0,
 "colors": "",
@@ -20291,6 +21935,18 @@
 },
 "type": "Instant"
 },
+"Efflorescence": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Ego Drain": {
 "cmc": 1.0,
 "colors": "B",
@@ -20302,6 +21958,30 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Egon, God of Death": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 God // Legendary Artifact"
+},
+"Eidolon of Countless Battles": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{1}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment Creature \u2014 Spirit"
 },
 "Eidolon of Rhetoric": {
 "cmc": 3.0,
@@ -20723,6 +22403,18 @@
 },
 "type": "Legendary Creature \u2014 Vampire Knight"
 },
+"Elephant Guide": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
 "Elesh Norn": {
 "cmc": 4.0,
 "colors": "W",
@@ -20831,6 +22523,18 @@
 },
 "type": "Creature \u2014 Human Cleric"
 },
+"Elixir": {
+"cmc": 1.0,
+"colors": "",
+"cost": "{1}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact"
+},
 "Elixir of Immortality": {
 "cmc": 1.0,
 "colors": "",
@@ -20914,6 +22618,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Planeswalker \u2014 Elspeth"
+},
+"Elturgard Ranger": {
+"cmc": 5.0,
+"colors": "G",
+"cost": "{4}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Elf Ranger"
 },
 "Eluge, the Shoreless Sea": {
 "cmc": 4.0,
@@ -21239,6 +22955,18 @@
 },
 "type": "Instant"
 },
+"Embrace Oblivion": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Embrace the Paradox": {
 "cmc": 5.0,
 "colors": "UG",
@@ -21248,6 +22976,18 @@
 "pauper": "legal",
 "pioneer": "legal",
 "standard": "legal"
+},
+"type": "Instant"
+},
+"Emerald Charm": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
 },
 "type": "Instant"
 },
@@ -21286,6 +23026,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Emergency Medical Hologram": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact Creature \u2014 Illusion Doctor"
 },
 "Emergency Phytomedic // Seed Suture": {
 "cmc": 1.0,
@@ -22151,6 +23903,18 @@
 },
 "type": "Sorcery"
 },
+"Epicure of Blood": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{4}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire"
+},
 "Equinox": {
 "cmc": 1.0,
 "colors": "W",
@@ -22186,6 +23950,42 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Dwarf Artificer"
+},
+"Erebos's Titan": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{1}{B}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Giant"
+},
+"Erebos, Bleak-Hearted": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{3}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Enchantment Creature \u2014 God"
+},
+"Erg Raiders": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
 },
 "Eriette's Tempting Apple": {
 "cmc": 4.0,
@@ -22258,6 +24058,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Erudite Wizard": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Wizard"
 },
 "Escape Routes": {
 "cmc": 3.0,
@@ -22378,6 +24190,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact Creature \u2014 Human Soldier"
+},
+"Esper Sojourners": {
+"cmc": 3.0,
+"colors": "WUB",
+"cost": "{W}{U}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Vedalken Wizard"
 },
 "Essence Burn": {
 "cmc": 2.0,
@@ -22979,6 +24803,18 @@
 },
 "type": "Creature \u2014 Ooze"
 },
+"Expansion // Explosion": {
+"cmc": 6.0,
+"colors": "UR",
+"cost": "{U/R}{U/R} // {X}{U}{U}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant // Instant"
+},
 "Expedite": {
 "cmc": 1.0,
 "colors": "R",
@@ -23375,6 +25211,18 @@
 },
 "type": "Artifact"
 },
+"Face Yourself": {
+"cmc": 7.0,
+"colors": "R",
+"cost": "{5}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Faceless Haven": {
 "cmc": 0.0,
 "colors": "",
@@ -23663,6 +25511,18 @@
 },
 "type": "Instant"
 },
+"Falkenrath Gorger": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire Berserker"
+},
 "Falkenrath Noble": {
 "cmc": 4.0,
 "colors": "B",
@@ -23727,6 +25587,18 @@
 "cmc": 2.0,
 "colors": "U",
 "cost": "{1}{U}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
+"Falter": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
 "legal": {
 "modern": "not_legal",
 "pauper": "legal",
@@ -24071,6 +25943,7 @@
 },
 "type": "Creature \u2014 Zombie Wizard"
 },
+"Fateweaver": {},
 "Faultgrinder": {
 "cmc": 7.0,
 "colors": "R",
@@ -24227,6 +26100,18 @@
 },
 "type": "Enchantment \u2014 Aura"
 },
+"Feather, the Redeemed": {
+"cmc": 3.0,
+"colors": "WR",
+"cost": "{R}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Angel"
+},
 "Fecund Greenshell": {
 "cmc": 5.0,
 "colors": "G",
@@ -24251,6 +26136,18 @@
 },
 "type": "Enchantment"
 },
+"Federation Field Medic": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{3}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Doctor"
+},
 "Federation Outpost": {
 "cmc": 0.0,
 "colors": "",
@@ -24262,6 +26159,18 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Feed the Cauldron": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Feed the Clan": {
 "cmc": 2.0,
@@ -24779,6 +26688,18 @@
 },
 "type": "Enchantment"
 },
+"Fighter Class": {
+"cmc": 2.0,
+"colors": "WR",
+"cost": "{R}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Class"
+},
 "Figure of Fable": {
 "cmc": 1.0,
 "colors": "WG",
@@ -24790,6 +26711,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Kithkin"
+},
+"Filigree Familiar": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Fox"
 },
 "Filigree Sages": {
 "cmc": 4.0,
@@ -24814,6 +26747,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Alien Dragon Villain"
+},
+"Final Flourish": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Final Frontier": {
 "cmc": 3.0,
@@ -25187,6 +27132,18 @@
 },
 "type": "Sorcery"
 },
+"Firewild Borderpost": {
+"cmc": 3.0,
+"colors": "RG",
+"cost": "{1}{R}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
+},
 "First Contact": {
 "cmc": 2.0,
 "colors": "G",
@@ -25222,6 +27179,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Phyrexian Horror"
+},
+"Fisk Tower": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land"
 },
 "Fists of Flame": {
 "cmc": 2.0,
@@ -25331,6 +27300,18 @@
 },
 "type": "Sorcery"
 },
+"Flame Sweep": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Flame of Anor": {
 "cmc": 3.0,
 "colors": "UR",
@@ -25402,6 +27383,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Elemental Shaman"
+},
+"Flamescroll Celebrant": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Shaman // Instant"
 },
 "Flamewake Phoenix": {
 "cmc": 3.0,
@@ -25583,6 +27576,18 @@
 },
 "type": "Sorcery"
 },
+"Fleetfeather Sandals": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Equipment"
+},
 "Fleeting Effigy": {
 "cmc": 1.0,
 "colors": "R",
@@ -25607,6 +27612,18 @@
 },
 "type": "Creature \u2014 Spirit"
 },
+"Flesh // Blood": {
+"cmc": 7.0,
+"colors": "BRG",
+"cost": "{3}{B}{G} // {R}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery // Sorcery"
+},
 "Flesh to Dust": {
 "cmc": 5.0,
 "colors": "B",
@@ -25618,6 +27635,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Fleshbag Marauder": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Zombie Warrior"
 },
 "Flicker of Fate": {
 "cmc": 2.0,
@@ -25859,6 +27888,18 @@
 },
 "type": "Sorcery"
 },
+"Flow of Knowledge": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{4}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Flowerfoot Swordmaster": {
 "cmc": 1.0,
 "colors": "W",
@@ -25918,6 +27959,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Flywheel Racer": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Vehicle"
 },
 "Focus Fire": {
 "cmc": 1.0,
@@ -26111,6 +28164,18 @@
 },
 "type": "Creature \u2014 Human Ninja"
 },
+"Footfall Crater": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
 "Footsteps of the Goryo": {
 "cmc": 3.0,
 "colors": "B",
@@ -26243,6 +28308,18 @@
 },
 "type": "Instant"
 },
+"Force of Virtue": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{2}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
 "Forced Adaptation": {
 "cmc": 1.0,
 "colors": "G",
@@ -26254,6 +28331,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"Foreboding Fruit": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Foreboding Landscape": {
 "cmc": 0.0,
@@ -26350,6 +28439,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment"
+},
+"Forge Devil": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Devil"
 },
 "Forging the Anchor": {
 "cmc": 3.0,
@@ -26458,6 +28559,30 @@
 "standard": "not_legal"
 },
 "type": "Legendary Artifact"
+},
+"Fortified Beachhead": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
+},
+"Fortified Village": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Fortifying Provisions": {
 "cmc": 3.0,
@@ -26807,6 +28932,18 @@
 },
 "type": "Creature \u2014 Bird"
 },
+"Freeze in Place": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Frenzied Baloth": {
 "cmc": 2.0,
 "colors": "G",
@@ -26927,6 +29064,18 @@
 },
 "type": "Creature \u2014 Goblin Rogue"
 },
+"From Father to Son": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Frontier Bivouac": {
 "cmc": 0.0,
 "colors": "",
@@ -26951,6 +29100,18 @@
 },
 "type": "Instant"
 },
+"Frost Bite": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Snow Instant"
+},
 "Frostbite Pyromental": {
 "cmc": 3.0,
 "colors": "UR",
@@ -26962,6 +29123,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Elemental"
+},
+"Frostboil Snarl": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Frostcliff Siege": {
 "cmc": 3.0,
@@ -27155,6 +29328,18 @@
 },
 "type": "Creature \u2014 Phyrexian Warrior"
 },
+"Furnace Strider": {
+"cmc": 5.0,
+"colors": "R",
+"cost": "{4}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Phyrexian Beast"
+},
 "Furor of the Bitten": {
 "cmc": 1.0,
 "colors": "R",
@@ -27166,6 +29351,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"Furycalm Snarl": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Fyndhorn Elves": {
 "cmc": 1.0,
@@ -27263,6 +29460,18 @@
 },
 "type": "Creature \u2014 Elf Druid"
 },
+"Gallant Citizen": {
+"cmc": 2.0,
+"colors": "WG",
+"cost": "{G/W}{G/W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Citizen"
+},
 "Gallant Fowlknight": {
 "cmc": 4.0,
 "colors": "W",
@@ -27274,6 +29483,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Kithkin Knight"
+},
+"Gallant Strike": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Gallia, Tragic Host": {
 "cmc": 2.0,
@@ -27370,6 +29591,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Game Trail": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Gandalf, Goblins' Bane": {
 "cmc": 3.0,
@@ -27563,6 +29796,30 @@
 },
 "type": "Creature \u2014 Lizard Berserker"
 },
+"Gate Colossus": {
+"cmc": 8.0,
+"colors": "",
+"cost": "{8}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact Creature \u2014 Construct"
+},
+"Gatebreaker Ram": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Sheep"
+},
 "Gatecreeper Vine": {
 "cmc": 2.0,
 "colors": "G",
@@ -27586,6 +29843,30 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Vampire Warrior"
+},
+"Gates Ablaze": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Gateway Plaza": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land \u2014 Gate"
 },
 "Gather Courage": {
 "cmc": 1.0,
@@ -27643,6 +29924,18 @@
 "modern": "legal",
 "pauper": "not_legal",
 "pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Gaze of Justice": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
 "standard": "not_legal"
 },
 "type": "Sorcery"
@@ -27755,6 +30048,18 @@
 },
 "type": "Creature \u2014 Zombie"
 },
+"Gemrazer": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{3}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Beast"
+},
 "Gemstone Caverns": {
 "cmc": 0.0,
 "colors": "",
@@ -27802,6 +30107,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Insect Druid"
+},
+"General Kudro of Drannith": {
+"cmc": 3.0,
+"colors": "WB",
+"cost": "{1}{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Human Soldier"
 },
 "Generous Ent": {
 "cmc": 6.0,
@@ -27851,6 +30168,18 @@
 },
 "type": "Sorcery"
 },
+"Generous Visitor": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Spirit"
+},
 "Genesis Device": {
 "cmc": 3.0,
 "colors": "G",
@@ -27862,6 +30191,18 @@
 "standard": "legal"
 },
 "type": "Legendary Artifact"
+},
+"Genesis Ultimatum": {
+"cmc": 7.0,
+"colors": "URG",
+"cost": "{G}{G}{U}{U}{U}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Genesis Wave": {
 "cmc": 3.0,
@@ -28247,6 +30588,18 @@
 },
 "type": "Instant"
 },
+"Ghostly Dancers": {
+"cmc": 5.0,
+"colors": "W",
+"cost": "{3}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Spirit"
+},
 "Ghostly Flicker": {
 "cmc": 3.0,
 "colors": "U",
@@ -28294,6 +30647,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Ghoulraiser": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Zombie"
 },
 "Giada, Font of Hope": {
 "cmc": 2.0,
@@ -28343,6 +30708,18 @@
 },
 "type": "Creature \u2014 Human Peasant // Instant \u2014 Adventure"
 },
+"Giant Ox": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Ox"
+},
 "Giant's Boulder": {
 "cmc": 1.0,
 "colors": "",
@@ -28354,6 +30731,18 @@
 "standard": "legal"
 },
 "type": "Artifact"
+},
+"Giant's Skewer": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Equipment"
 },
 "Gideon Blackblade": {
 "cmc": 3.0,
@@ -28390,6 +30779,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Mercenary"
+},
+"Gideon's Defeat": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Gideon's Intervention": {
 "cmc": 4.0,
@@ -28455,6 +30856,18 @@
 "cmc": 3.0,
 "colors": "WB",
 "cost": "{1}{W/B}{W/B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
+"Gift of Paradise": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
 "legal": {
 "modern": "legal",
 "pauper": "legal",
@@ -28775,6 +31188,18 @@
 },
 "type": "Legendary Creature \u2014 Human Warrior"
 },
+"Glaive of the Guildpact": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Equipment"
+},
 "Glamdring, Foe-hammer": {
 "cmc": 2.0,
 "colors": "",
@@ -28906,6 +31331,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment \u2014 Aura // Land"
+},
+"Glassworks // Shattered Yard": {
+"cmc": 8.0,
+"colors": "R",
+"cost": "{2}{R} // {4}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment \u2014 Room // Enchantment \u2014 Room"
 },
 "Glaze Fiend": {
 "cmc": 2.0,
@@ -29195,6 +31632,18 @@
 },
 "type": "Creature \u2014 Bird"
 },
+"Glint-Sleeve Siphoner": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Rogue"
+},
 "Glissa Sunslayer": {
 "cmc": 3.0,
 "colors": "BG",
@@ -29290,6 +31739,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Vampire Soldier"
+},
+"Glorious Charge": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Glorious Decay": {
 "cmc": 2.0,
@@ -29387,6 +31848,18 @@
 },
 "type": "Creature \u2014 Treefolk Druid"
 },
+"Gnarlid Colony": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Beast"
+},
 "Gnaw to the Bone": {
 "cmc": 3.0,
 "colors": "G",
@@ -29456,6 +31929,18 @@
 "pauper": "legal",
 "pioneer": "legal",
 "standard": "legal"
+},
+"type": "Sorcery"
+},
+"Go for Blood": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
 },
 "type": "Sorcery"
 },
@@ -29699,6 +32184,18 @@
 },
 "type": "Creature \u2014 Goblin Scout"
 },
+"Goblin Heelcutter": {
+"cmc": 4.0,
+"colors": "R",
+"cost": "{3}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Goblin Berserker"
+},
 "Goblin Instigator": {
 "cmc": 2.0,
 "colors": "R",
@@ -29747,6 +32244,18 @@
 },
 "type": "Creature \u2014 Goblin"
 },
+"Goblin Medics": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Goblin Shaman"
+},
 "Goblin Piledriver": {
 "cmc": 2.0,
 "colors": "R",
@@ -29794,6 +32303,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Goblin"
+},
+"Goblin Surprise": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Goblin Tinkerer": {
 "cmc": 2.0,
@@ -29938,6 +32459,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Artifact"
+},
+"Goddric, Cloaked Reveler": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{1}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Noble"
 },
 "Godless Shrine": {
 "cmc": 0.0,
@@ -30191,6 +32724,18 @@
 },
 "type": "Creature \u2014 Giant Knight"
 },
+"Goliath Sphinx": {
+"cmc": 7.0,
+"colors": "U",
+"cost": "{5}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Sphinx"
+},
 "Gollum the Abandoned": {
 "cmc": 2.0,
 "colors": "B",
@@ -30226,6 +32771,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Artifact Creature \u2014 Scout"
+},
+"Goma Fada Vanguard": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
 },
 "Gongaga, Reactor Town": {
 "cmc": 0.0,
@@ -30395,6 +32952,18 @@
 },
 "type": "Creature \u2014 Human Peasant"
 },
+"Grand Entryway // Elegant Rotunda": {
+"cmc": 5.0,
+"colors": "W",
+"cost": "{1}{W} // {2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment \u2014 Room // Enchantment \u2014 Room"
+},
 "Granger Guildmage": {
 "cmc": 1.0,
 "colors": "G",
@@ -30526,6 +33095,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Gravelgill Duo": {
+"cmc": 3.0,
+"colors": "UB",
+"cost": "{2}{U/B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Merfolk Rogue Warrior"
 },
 "Graven Cairns": {
 "cmc": 0.0,
@@ -30959,6 +33540,18 @@
 },
 "type": "Creature \u2014 Zombie Bard"
 },
+"Grimdancer": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Nightmare"
+},
 "Grinding Station": {
 "cmc": 2.0,
 "colors": "",
@@ -31031,6 +33624,18 @@
 },
 "type": "Legendary Planeswalker \u2014 Grist"
 },
+"Grizzly Bears": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Bear"
+},
 "Ground Assault": {
 "cmc": 2.0,
 "colors": "RG",
@@ -31090,6 +33695,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Ox Mole Mutant"
+},
+"Groundskeeper": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Druid"
 },
 "Groundswell": {
 "cmc": 1.0,
@@ -31415,6 +34032,18 @@
 },
 "type": "Sorcery"
 },
+"Guild Summit": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
 "Guildsworn Prowler": {
 "cmc": 2.0,
 "colors": "B",
@@ -31642,6 +34271,18 @@
 "standard": "legal"
 },
 "type": "Enchantment"
+},
+"HYDRA Troopers": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Soldier Villain"
 },
 "Hada Freeblade": {
 "cmc": 1.0,
@@ -31882,6 +34523,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Warlock"
+},
+"Hammerhand": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
 },
 "Hana Kami": {
 "cmc": 1.0,
@@ -32171,6 +34824,18 @@
 },
 "type": "Enchantment"
 },
+"Harnessed Lightning": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Harried Spearguard": {
 "cmc": 1.0,
 "colors": "R",
@@ -32267,6 +34932,18 @@
 },
 "type": "Land \u2014 Desert"
 },
+"Hasran Ogress": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{B}{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Ogre"
+},
 "Haste Magic": {
 "cmc": 2.0,
 "colors": "R",
@@ -32278,6 +34955,30 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Hateful Eidolon": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment Creature \u2014 Spirit"
+},
+"Haughty Djinn": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{1}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Djinn"
 },
 "Haunt the Network": {
 "cmc": 5.0,
@@ -32375,6 +35076,18 @@
 },
 "type": "Creature \u2014 Beast Mutant"
 },
+"Haven of the Spirit Dragon": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
+},
 "Havoc Festival": {
 "cmc": 6.0,
 "colors": "BR",
@@ -32446,6 +35159,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Wurm"
+},
+"Hazardous Conditions": {
+"cmc": 4.0,
+"colors": "BG",
+"cost": "{2}{B}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Hazoret the Fervent": {
 "cmc": 4.0,
@@ -32554,6 +35279,30 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Sliver"
+},
+"Heart of Kiran": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Artifact \u2014 Vehicle"
+},
+"Heartfire": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Heartfire Hero": {
 "cmc": 1.0,
@@ -33479,6 +36228,18 @@
 },
 "type": "Land"
 },
+"Highly Illogical": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Highway Robbery": {
 "cmc": 2.0,
 "colors": "R",
@@ -33490,6 +36251,18 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Hindering Light": {
+"cmc": 2.0,
+"colors": "WU",
+"cost": "{W}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Hindering Touch": {
 "cmc": 4.0,
@@ -34007,6 +36780,30 @@
 },
 "type": "Creature \u2014 Sliver"
 },
+"Hornet Nest": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Insect"
+},
+"Hornet Queen": {
+"cmc": 7.0,
+"colors": "G",
+"cost": "{4}{G}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Insect"
+},
 "Hornet Sting": {
 "cmc": 1.0,
 "colors": "G",
@@ -34079,6 +36876,18 @@
 },
 "type": "Creature \u2014 Ogre Rogue Detective"
 },
+"Hotshot Mechanic": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Fox Pilot"
+},
 "How to Start a Riot": {
 "cmc": 3.0,
 "colors": "R",
@@ -34115,6 +36924,18 @@
 },
 "type": "Land"
 },
+"Huatli, the Sun's Heart": {
+"cmc": 3.0,
+"colors": "WG",
+"cost": "{2}{G/W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Huatli"
+},
 "Hugs, Grisly Guardian": {
 "cmc": 4.0,
 "colors": "RG",
@@ -34126,6 +36947,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Badger Warrior"
+},
+"Hulking Metamorph": {
+"cmc": 9.0,
+"colors": "",
+"cost": "{9}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Shapeshifter"
 },
 "Hulking Raptor": {
 "cmc": 4.0,
@@ -34150,6 +36983,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Kraken Horror"
+},
+"Hullcarver": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact Creature \u2014 Robot Assassin"
 },
 "Humbling Elder": {
 "cmc": 1.0,
@@ -34559,6 +37404,18 @@
 },
 "type": "Sorcery"
 },
+"Icefall Regent": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{3}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dragon"
+},
 "Icehide Troll": {
 "cmc": 3.0,
 "colors": "G",
@@ -34654,6 +37511,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Ideas Unbound": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery \u2014 Arcane"
 },
 "Identity Echo": {
 "cmc": 3.0,
@@ -34907,6 +37776,18 @@
 },
 "type": "Creature \u2014 Jellyfish Rogue"
 },
+"Immersturm Raider": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Demon Berserker"
+},
 "Immolating Souleater": {
 "cmc": 2.0,
 "colors": "",
@@ -35050,6 +37931,18 @@
 "standard": "legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"Improbable Alliance": {
+"cmc": 2.0,
+"colors": "UR",
+"cost": "{U}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
 },
 "Improvisation Capstone": {
 "cmc": 7.0,
@@ -35266,6 +38159,30 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Cleric"
+},
+"Infernal Grasp": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
+"Infernal Reckoning": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Inferno Titan": {
 "cmc": 6.0,
@@ -35602,6 +38519,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Vampire"
+},
+"Insomnia, Crown City": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land \u2014 Town"
 },
 "Inspiration from Beyond": {
 "cmc": 3.0,
@@ -36311,6 +39240,18 @@
 },
 "type": "Land \u2014 Plains Island"
 },
+"Isamaru, Hound of Konda": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Dog"
+},
 "Ishgard, the Holy See": {
 "cmc": 0.0,
 "colors": "",
@@ -36418,6 +39359,18 @@
 "standard": "legal"
 },
 "type": "Instant \u2014 Lesson"
+},
+"Itzquinth, Firstborn of Gishath": {
+"cmc": 2.0,
+"colors": "RG",
+"cost": "{R}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Dinosaur"
 },
 "Ivy Lane Denizen": {
 "cmc": 4.0,
@@ -36539,6 +39492,42 @@
 },
 "type": "Creature \u2014 Illusion"
 },
+"Jace's Triumph": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Jace, Architect of Thought": {
+"cmc": 4.0,
+"colors": "U",
+"cost": "{2}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Jace"
+},
+"Jace, Memory Adept": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{3}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Jace"
+},
 "Jace, Reality Sculptor": {
 "cmc": 5.0,
 "colors": "U",
@@ -36634,6 +39623,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Plant"
+},
+"Jaded Response": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Jadzi, Steward of Fate": {
 "cmc": 3.0,
@@ -36743,6 +39744,18 @@
 },
 "type": "Legendary Planeswalker \u2014 Jaya"
 },
+"Jecht, Reluctant Guardian": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{3}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Warrior // Legendary Enchantment Creature \u2014 Saga Nightmare"
+},
 "Jem Lightfoote, Sky Explorer": {
 "cmc": 4.0,
 "colors": "WU",
@@ -36838,6 +39851,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Monk"
+},
+"Jet's Brainwashing": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
 },
 "Jetmir's Garden": {
 "cmc": 0.0,
@@ -37031,6 +40056,18 @@
 },
 "type": "Creature \u2014 Bird"
 },
+"Judith, the Scourge Diva": {
+"cmc": 3.0,
+"colors": "BR",
+"cost": "{1}{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Human Shaman"
+},
 "Jugan, the Rising Star": {
 "cmc": 6.0,
 "colors": "G",
@@ -37043,6 +40080,18 @@
 },
 "type": "Legendary Creature \u2014 Dragon Spirit"
 },
+"Jund Sojourners": {
+"cmc": 3.0,
+"colors": "BRG",
+"cost": "{B}{R}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Lizard Shaman"
+},
 "Jungle Hollow": {
 "cmc": 0.0,
 "colors": "",
@@ -37054,6 +40103,18 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Junkblade Bruiser": {
+"cmc": 5.0,
+"colors": "RG",
+"cost": "{3}{R/G}{R/G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Raccoon Berserker"
 },
 "Justice, Vance Astrovik": {
 "cmc": 3.0,
@@ -37187,6 +40248,18 @@
 },
 "type": "Legendary Creature \u2014 Cat Beast"
 },
+"Kai Winn, Faithless Leader": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Bajoran Cleric"
+},
 "Kaito, Bane of Nightmares": {
 "cmc": 4.0,
 "colors": "UB",
@@ -37208,6 +40281,18 @@
 "pauper": "not_legal",
 "pioneer": "legal",
 "standard": "legal"
+},
+"type": "Legendary Planeswalker \u2014 Kaito"
+},
+"Kaito, Dancing Shadow": {
+"cmc": 4.0,
+"colors": "UB",
+"cost": "{2}{U}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
 },
 "type": "Legendary Planeswalker \u2014 Kaito"
 },
@@ -37295,6 +40380,18 @@
 },
 "type": "Legendary Creature \u2014 Human Villain"
 },
+"Kapow!": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Kappa Cannoneer": {
 "cmc": 6.0,
 "colors": "U",
@@ -37331,6 +40428,18 @@
 },
 "type": "Instant"
 },
+"Kargan Warleader": {
+"cmc": 3.0,
+"colors": "WR",
+"cost": "{1}{R}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
+},
 "Kari Zev's Expertise": {
 "cmc": 3.0,
 "colors": "R",
@@ -37342,6 +40451,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Kari Zev, Skyship Raider": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Human Pirate"
 },
 "Karmic Guide": {
 "cmc": 5.0,
@@ -37426,6 +40547,18 @@
 "standard": "not_legal"
 },
 "type": "Land"
+},
+"Karumonix, the Rat King": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Phyrexian Rat"
 },
 "Kasmina, Enigma Sage": {
 "cmc": 3.0,
@@ -38015,6 +41148,18 @@
 },
 "type": "Legendary Creature \u2014 Goblin Shaman"
 },
+"Killian's Confidence": {
+"cmc": 2.0,
+"colors": "WB",
+"cost": "{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Killing Wave": {
 "cmc": 1.0,
 "colors": "B",
@@ -38267,6 +41412,18 @@
 },
 "type": "Creature \u2014 Ape"
 },
+"Kirk, Commanding Officer": {
+"cmc": 3.0,
+"colors": "WR",
+"cost": "{1}{R}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Officer"
+},
 "Kirol, History Buff // Pack a Punch": {
 "cmc": 2.0,
 "colors": "WR",
@@ -38422,6 +41579,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Skeleton"
+},
+"Kjeldoran War Cry": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Klaw, Sonic Subjugator": {
 "cmc": 3.0,
@@ -38650,6 +41819,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Kolodin, Triumph Caster": {
+"cmc": 2.0,
+"colors": "WR",
+"cost": "{R}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Pilot"
 },
 "Koma, Cosmos Serpent": {
 "cmc": 7.0,
@@ -39023,6 +42204,18 @@
 },
 "type": "Sorcery"
 },
+"Krenko, Baron of Tin Street": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Goblin"
+},
 "Krenko, Mob Boss": {
 "cmc": 4.0,
 "colors": "R",
@@ -39046,6 +42239,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 Goblin"
+},
+"Kris Mage": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Spellshaper"
 },
 "Krosan Grip": {
 "cmc": 3.0,
@@ -39731,6 +42936,18 @@
 },
 "type": "Legendary Creature \u2014 Human Soldier"
 },
+"Law-Rune Enforcer": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Soldier"
+},
 "Lawbringer": {
 "cmc": 3.0,
 "colors": "W",
@@ -39742,6 +42959,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Kor Rebel"
+},
+"Lay Claim": {
+"cmc": 7.0,
+"colors": "U",
+"cost": "{5}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
 },
 "Lay Down Arms": {
 "cmc": 1.0,
@@ -39803,6 +43032,18 @@
 },
 "type": "Sorcery"
 },
+"Leaden Myr": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Myr"
+},
 "Leader's Talent": {
 "cmc": 2.0,
 "colors": "W",
@@ -39838,6 +43079,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Elf Druid"
+},
+"Leafkin Druid": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elemental Druid"
 },
 "Leap": {
 "cmc": 1.0,
@@ -39886,6 +43139,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Lecturing Scornmage": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Warlock"
 },
 "Ledger Shredder": {
 "cmc": 2.0,
@@ -40075,6 +43340,18 @@
 "modern": "legal",
 "pauper": "legal",
 "pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Cat Cleric"
+},
+"Leonin Lightscribe": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Cat Cleric"
@@ -40319,6 +43596,18 @@
 },
 "type": "Artifact \u2014 Equipment"
 },
+"Lich-Knights' Conquest": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{4}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Lier, Disciple of the Drowned": {
 "cmc": 5.0,
 "colors": "U",
@@ -40330,6 +43619,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 Human Wizard"
+},
+"Liesa, Forgotten Archangel": {
+"cmc": 5.0,
+"colors": "WB",
+"cost": "{2}{W}{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Angel"
 },
 "Lieutenant Commander Data": {
 "cmc": 3.0,
@@ -40474,6 +43775,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Kor Rebel"
+},
+"Lightless Evangel": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Vampire Cleric"
 },
 "Lightning Axe": {
 "cmc": 1.0,
@@ -40666,6 +43979,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Warlock"
+},
+"Liliana's Contract": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{3}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
 },
 "Liliana, Dreadhorde General": {
 "cmc": 6.0,
@@ -40870,6 +44195,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Little Bear": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Bear"
 },
 "Live or Die": {
 "cmc": 5.0,
@@ -41243,6 +44580,18 @@
 },
 "type": "Sorcery"
 },
+"Longtusk Cub": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Cat"
+},
 "Lonis, Cryptozoologist": {
 "cmc": 2.0,
 "colors": "UG",
@@ -41435,6 +44784,18 @@
 },
 "type": "Creature \u2014 Human Wizard"
 },
+"Lost Days": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{4}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant \u2014 Lesson"
+},
 "Lost Jitte": {
 "cmc": 1.0,
 "colors": "",
@@ -41458,6 +44819,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Lost Legion": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Spirit Knight"
 },
 "Lost in the Maze": {
 "cmc": 2.0,
@@ -41579,6 +44952,18 @@
 },
 "type": "Creature \u2014 Elephant Cleric"
 },
+"Loxodon Restorer": {
+"cmc": 6.0,
+"colors": "W",
+"cost": "{4}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elephant Cleric"
+},
 "Loyal Cathar": {
 "cmc": 2.0,
 "colors": "W",
@@ -41626,6 +45011,30 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Lucky Clover": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
+},
+"Lucky Offering": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Lukka, Coppercoat Outcast": {
 "cmc": 5.0,
@@ -41698,6 +45107,30 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Cleric"
+},
+"Luminesce": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
+"Luminous Bonds": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
 },
 "Luminous Broodmoth": {
 "cmc": 4.0,
@@ -42371,6 +45804,18 @@
 },
 "type": "Creature \u2014 Human Wizard"
 },
+"Magus of the Moat": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{2}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Wizard"
+},
 "Magus of the Moon": {
 "cmc": 3.0,
 "colors": "R",
@@ -42611,6 +46056,18 @@
 },
 "type": "Instant"
 },
+"Manaform Hellkite": {
+"cmc": 4.0,
+"colors": "R",
+"cost": "{2}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dragon"
+},
 "Manamorphose": {
 "cmc": 2.0,
 "colors": "RG",
@@ -42646,6 +46103,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Beast"
+},
+"Manic Vandal": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
 },
 "Manifest Dread": {
 "cmc": 2.0,
@@ -42742,6 +46211,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Shark Pirate"
+},
+"Marauding Raptor": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dinosaur"
 },
 "Marauding Sphinx": {
 "cmc": 5.0,
@@ -42863,6 +46344,18 @@
 },
 "type": "Creature \u2014 Human Warrior"
 },
+"Mardu Strike Leader": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
+},
 "Marionette Apprentice": {
 "cmc": 2.0,
 "colors": "B",
@@ -42886,6 +46379,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment"
+},
+"Market Festival": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{3}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
 },
 "Market Gnome": {
 "cmc": 1.0,
@@ -42922,6 +46427,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Spirit Detective"
+},
+"Markov Baron": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire Noble"
 },
 "Marrow Shards": {
 "cmc": 1.0,
@@ -43006,6 +46523,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Spirit Soldier"
+},
+"Marut": {
+"cmc": 8.0,
+"colors": "",
+"cost": "{8}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Construct"
 },
 "Marvin, Murderous Mimic": {
 "cmc": 2.0,
@@ -43259,6 +46788,18 @@
 },
 "type": "Sorcery"
 },
+"Matca Rioters": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
+},
 "Mathemagics": {
 "cmc": 2.0,
 "colors": "U",
@@ -43402,6 +46943,18 @@
 "standard": "legal"
 },
 "type": "Enchantment \u2014 Room // Enchantment \u2014 Room"
+},
+"Mech Hangar": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Mechan Assembler": {
 "cmc": 5.0,
@@ -43919,6 +47472,18 @@
 },
 "type": "Creature \u2014 Merfolk Soldier"
 },
+"Mesa Pegasus": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Pegasus"
+},
 "Mesmeric Fiend": {
 "cmc": 2.0,
 "colors": "B",
@@ -43942,6 +47507,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact"
+},
+"Metallic Mimic": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Shapeshifter"
 },
 "Metallic Rebuke": {
 "cmc": 3.0,
@@ -44122,6 +47699,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Soldier"
+},
+"Midnight Reaper": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Zombie Knight"
 },
 "Midnight Snack": {
 "cmc": 3.0,
@@ -44399,6 +47988,18 @@
 },
 "type": "Sorcery"
 },
+"Mind Games": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Mind Meanderer": {
 "cmc": 6.0,
 "colors": "UG",
@@ -44555,6 +48156,18 @@
 },
 "type": "Instant"
 },
+"Miner's Guidewing": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Bird"
+},
 "Minion Missile": {
 "cmc": 2.0,
 "colors": "B",
@@ -44578,6 +48191,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Mintstrosity": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Horror"
 },
 "Mire Boa": {
 "cmc": 2.0,
@@ -44646,6 +48271,18 @@
 "legal": {
 "modern": "legal",
 "pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Elf Ranger"
+},
+"Mirkwood Pathmaker": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
 "pioneer": "legal",
 "standard": "legal"
 },
@@ -44807,6 +48444,18 @@
 },
 "type": "Land"
 },
+"Mishra's Foundry": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
+},
 "Mishra's Research Desk": {
 "cmc": 1.0,
 "colors": "",
@@ -44867,6 +48516,18 @@
 },
 "type": "Creature \u2014 Merfolk Wizard"
 },
+"Mistcutter Hydra": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{X}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Hydra"
+},
 "Mister Hyde, Monster Within": {
 "cmc": 3.0,
 "colors": "G",
@@ -44926,6 +48587,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact Land"
+},
+"Mistvein Borderpost": {
+"cmc": 3.0,
+"colors": "UB",
+"cost": "{1}{U}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
 },
 "Mistwalker": {
 "cmc": 3.0,
@@ -45047,6 +48720,18 @@
 },
 "type": "Creature \u2014 Human Rogue Villain"
 },
+"Mobilized District": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
+},
 "Mockingbird": {
 "cmc": 1.0,
 "colors": "U",
@@ -45167,6 +48852,18 @@
 },
 "type": "Enchantment \u2014 Aura"
 },
+"Mogis's Marauder": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Berserker"
+},
 "Mold Adder": {
 "cmc": 1.0,
 "colors": "G",
@@ -45263,6 +48960,18 @@
 },
 "type": "Sorcery"
 },
+"Molten Exhale": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Molten Gatekeeper": {
 "cmc": 3.0,
 "colors": "R",
@@ -45346,6 +49055,18 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Moment of Heroism": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Moment of Reckoning": {
 "cmc": 7.0,
@@ -45442,6 +49163,42 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Lemur Bat Ally"
+},
+"Mona Lisa, Science Geek": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Lizard Mutant"
+},
+"Monastery Mentor": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Monk"
+},
+"Monastery Messenger": {
+"cmc": 6.0,
+"colors": "WUR",
+"cost": "{2/U}{2/R}{2/W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Bird Scout"
 },
 "Monastery Swiftspear": {
 "cmc": 1.0,
@@ -45647,6 +49404,18 @@
 },
 "type": "Land"
 },
+"Morgue Burst": {
+"cmc": 6.0,
+"colors": "BR",
+"cost": "{4}{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Morlun, Devourer of Spiders": {
 "cmc": 2.0,
 "colors": "B",
@@ -45838,6 +49607,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Shapeshifter"
+},
+"Mother Bear": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Bear"
 },
 "Mount Doom": {
 "cmc": 0.0,
@@ -46151,6 +49932,18 @@
 },
 "type": "Instant"
 },
+"Murderous Redcap": {
+"cmc": 4.0,
+"colors": "BR",
+"cost": "{2}{B/R}{B/R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Goblin Assassin"
+},
 "Murderous Rider": {
 "cmc": 3.0,
 "colors": "B",
@@ -46391,6 +50184,18 @@
 },
 "type": "Artifact Creature \u2014 Myr"
 },
+"Myr Scrapling": {
+"cmc": 1.0,
+"colors": "",
+"cost": "{1}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Myr"
+},
 "Myr Servitor": {
 "cmc": 1.0,
 "colors": "",
@@ -46475,6 +50280,18 @@
 },
 "type": "Enchantment"
 },
+"Mystic Repeal": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Mystic Sanctuary": {
 "cmc": 0.0,
 "colors": "",
@@ -46522,6 +50339,18 @@
 "standard": "legal"
 },
 "type": "Enchantment"
+},
+"Mythos of Nethroi": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Nadier's Nightblade": {
 "cmc": 3.0,
@@ -46595,6 +50424,18 @@
 },
 "type": "Legendary Creature \u2014 Mutant Merfolk Villain"
 },
+"Nantuko Husk": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Zombie Insect"
+},
 "Nantuko Shade": {
 "cmc": 2.0,
 "colors": "B",
@@ -46654,6 +50495,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Planeswalker \u2014 Narset"
+},
+"Nashi, Moon's Legacy": {
+"cmc": 3.0,
+"colors": "UBG",
+"cost": "{B}{G}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Rat Shaman"
 },
 "Nashi, Searcher in the Dark": {
 "cmc": 2.0,
@@ -46834,6 +50687,30 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Spirit"
+},
+"Nebula Dragon": {
+"cmc": 7.0,
+"colors": "R",
+"cost": "{6}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Dragon"
+},
+"Necroblossom Snarl": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Necrodominance": {
 "cmc": 3.0,
@@ -47123,6 +51000,18 @@
 },
 "type": "Artifact"
 },
+"Neutralize": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{1}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Neutralize the Guards": {
 "cmc": 3.0,
 "colors": "B",
@@ -47242,6 +51131,18 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Nibelheim Aflame": {
+"cmc": 4.0,
+"colors": "R",
+"cost": "{2}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
 },
 "Nick Fury, Agent of S.H.I.E.L.D.": {
 "cmc": 1.0,
@@ -47519,6 +51420,18 @@
 },
 "type": "Enchantment"
 },
+"Nine-Lives Familiar": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Cat"
+},
 "Ninja Teen": {
 "cmc": 3.0,
 "colors": "B",
@@ -47578,6 +51491,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Elf Warrior"
+},
+"Nissa's Pilgrimage": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Nissa, Ascended Animist": {
 "cmc": 7.0,
@@ -47735,6 +51660,18 @@
 },
 "type": "Sorcery"
 },
+"No Witnesses": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{2}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Noble Hierarch": {
 "cmc": 1.0,
 "colors": "G",
@@ -47746,6 +51683,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Druid"
+},
+"Nocturnal Hunger": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Nog, Ambitious Cadet": {
 "cmc": 2.0,
@@ -47963,6 +51912,18 @@
 },
 "type": "Creature \u2014 Human Detective"
 },
+"Novice Occultist": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Wizard"
+},
 "Now for Wrath, Now for Ruin!": {
 "cmc": 4.0,
 "colors": "W",
@@ -48179,6 +52140,18 @@
 },
 "type": "Legendary Enchantment Creature \u2014 God"
 },
+"Nyx-Fleece Ram": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment Creature \u2014 Sheep"
+},
 "Nyxborn Hydra": {
 "cmc": 1.0,
 "colors": "G",
@@ -48215,6 +52188,30 @@
 },
 "type": "Artifact Creature \u2014 Scarecrow"
 },
+"Oath of Chandra": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Enchantment"
+},
+"Oath of Gideon": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Enchantment"
+},
 "Oath of Kaya": {
 "cmc": 3.0,
 "colors": "WB",
@@ -48238,6 +52235,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Enchantment"
+},
+"Ob Nixilis Reignited": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{3}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Nixilis"
 },
 "Ob Nixilis, the Adversary": {
 "cmc": 3.0,
@@ -48647,6 +52656,18 @@
 },
 "type": "Creature \u2014 Vampire Berserker"
 },
+"Olivia, Mobilized for War": {
+"cmc": 3.0,
+"colors": "BR",
+"cost": "{1}{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Vampire Knight"
+},
 "Omega, Heartless Evolution": {
 "cmc": 7.0,
 "colors": "UG",
@@ -48714,6 +52735,18 @@
 "legal": {
 "modern": "legal",
 "pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
+"Ominous Seas": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
 "pioneer": "legal",
 "standard": "not_legal"
 },
@@ -48898,6 +52931,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Open Communications": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
 },
 "Open the Armory": {
 "cmc": 2.0,
@@ -49102,6 +53147,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Cleric Knight"
+},
+"Order of the Ebon Hand": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{B}{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Cleric Knight"
 },
 "Oreplate Pangolin": {
 "cmc": 2.0,
@@ -49354,6 +53411,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Squirrel Warlock"
+},
+"Ostracize": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Oswald Fiddlebender": {
 "cmc": 2.0,
@@ -49967,6 +54036,18 @@
 },
 "type": "Enchantment"
 },
+"Painful Truths": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Painter's Servant": {
 "cmc": 2.0,
 "colors": "",
@@ -50159,6 +54240,18 @@
 },
 "type": "Instant"
 },
+"Paralyze": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
 "Paramecia Coloniex": {
 "cmc": 2.0,
 "colors": "B",
@@ -50183,6 +54276,18 @@
 },
 "type": "Sorcery"
 },
+"Parch": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Parhelion II": {
 "cmc": 8.0,
 "colors": "W",
@@ -50206,6 +54311,30 @@
 "standard": "legal"
 },
 "type": "Enchantment"
+},
+"Part in Friendship": {
+"cmc": 5.0,
+"colors": "G",
+"cost": "{4}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment"
+},
+"Part the Waterveil": {
+"cmc": 6.0,
+"colors": "U",
+"cost": "{4}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Parting Gust": {
 "cmc": 2.0,
@@ -50399,6 +54528,18 @@
 },
 "type": "Instant"
 },
+"Patron of the Arts": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dragon Noble"
+},
 "Patron of the Wild": {
 "cmc": 1.0,
 "colors": "G",
@@ -50458,6 +54599,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Peacewalker Colossus": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Vehicle"
 },
 "Peach Garden Oath": {
 "cmc": 1.0,
@@ -50747,6 +54900,18 @@
 },
 "type": "Artifact"
 },
+"Perils of the Past": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Perplex": {
 "cmc": 3.0,
 "colors": "UB",
@@ -50782,6 +54947,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Advisor"
+},
+"Persistent Specimen": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Skeleton"
 },
 "Personify": {
 "cmc": 2.0,
@@ -50855,6 +55032,18 @@
 },
 "type": "Enchantment"
 },
+"Pestilent Spirit": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Spirit"
+},
 "Pestilent Syphoner": {
 "cmc": 2.0,
 "colors": "B",
@@ -50890,6 +55079,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Spirit"
+},
+"Petals of Insight": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{4}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery \u2014 Arcane"
 },
 "Peter Parker": {
 "cmc": 2.0,
@@ -51047,6 +55248,18 @@
 },
 "type": "Legendary Creature \u2014 Dog"
 },
+"Phoenix Chick": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Phoenix"
+},
 "Phoenix Down": {
 "cmc": 1.0,
 "colors": "W",
@@ -51107,6 +55320,18 @@
 },
 "type": "Enchantment"
 },
+"Phyrexian Broodlings": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Phyrexian Minion"
+},
 "Phyrexian Crusader": {
 "cmc": 3.0,
 "colors": "B",
@@ -51166,6 +55391,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact Creature \u2014 Phyrexian Shapeshifter"
+},
+"Phyrexian Missionary": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Phyrexian Human Cleric"
 },
 "Phyrexian Obliterator": {
 "cmc": 4.0,
@@ -51238,6 +55475,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact Creature \u2014 Phyrexian Construct"
+},
+"Pia Nalaar": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Human Artificer"
 },
 "Pia's Revolution": {
 "cmc": 3.0,
@@ -51479,6 +55728,18 @@
 },
 "type": "Artifact"
 },
+"Piper of the Swarm": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warlock"
+},
 "Piracy Charm": {
 "cmc": 1.0,
 "colors": "U",
@@ -51671,6 +55932,30 @@
 },
 "type": "Enchantment"
 },
+"Planar Cleansing": {
+"cmc": 6.0,
+"colors": "W",
+"cost": "{3}{W}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Planar Disruption": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
 "Planar Engineering": {
 "cmc": 4.0,
 "colors": "G",
@@ -51691,6 +55976,18 @@
 "modern": "legal",
 "pauper": "not_legal",
 "pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
+"Planar Incision": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
 "standard": "not_legal"
 },
 "type": "Instant"
@@ -51790,6 +56087,18 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Plaza of Harmony": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Plaza of Heroes": {
 "cmc": 0.0,
@@ -52030,6 +56339,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Porcelain Legionnaire": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W/P}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Phyrexian Soldier"
 },
 "Pore Over the Pages": {
 "cmc": 5.0,
@@ -52427,6 +56748,18 @@
 },
 "type": "Creature \u2014 Dinosaur Ninja"
 },
+"Prehistoric Turtlesaurus": {
+"cmc": 5.0,
+"colors": "G",
+"cost": "{4}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Mutant Ninja Turtle Dinosaur"
+},
 "Preordain": {
 "cmc": 1.0,
 "colors": "U",
@@ -52462,6 +56795,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Pretending Poxbearers": {
+"cmc": 2.0,
+"colors": "WB",
+"cost": "{1}{W/B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Citizen Ally"
 },
 "Price of Freedom": {
 "cmc": 2.0,
@@ -52534,6 +56879,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Elf Druid"
+},
+"Priest of the Haunted Edge": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Snow Creature \u2014 Zombie Cleric"
 },
 "Primal Might": {
 "cmc": 1.0,
@@ -52751,6 +57108,18 @@
 },
 "type": "Land"
 },
+"Prismwake Merrow": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Merfolk Wizard"
+},
 "Prison Break": {
 "cmc": 5.0,
 "colors": "B",
@@ -52786,6 +57155,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Zombie"
+},
+"Prizefight": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Probe": {
 "cmc": 3.0,
@@ -53171,6 +57552,18 @@
 },
 "type": "Instant \u2014 Arcane"
 },
+"Psychic Venom": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
 "Psychotic Episode": {
 "cmc": 3.0,
 "colors": "B",
@@ -53182,6 +57575,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Pteramander": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Salamander Drake"
 },
 "PuPu UFO": {
 "cmc": 2.0,
@@ -53927,6 +58332,18 @@
 },
 "type": "Land"
 },
+"Quicksand Whirlpool": {
+"cmc": 6.0,
+"colors": "W",
+"cost": "{5}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Quicksilver, Brash Blur": {
 "cmc": 1.0,
 "colors": "R",
@@ -54083,6 +58500,30 @@
 },
 "type": "Instant"
 },
+"Rabid Gnaw": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
+"Raccoon Rallier": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Raccoon Bard"
+},
 "Radagast of Rhosgobel": {
 "cmc": 4.0,
 "colors": "G",
@@ -54092,6 +58533,18 @@
 "pauper": "not_legal",
 "pioneer": "legal",
 "standard": "legal"
+},
+"type": "Legendary Creature \u2014 Avatar Wizard"
+},
+"Radagast the Brown": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{2}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 Avatar Wizard"
 },
@@ -54239,6 +58692,18 @@
 },
 "type": "Creature \u2014 Mouse"
 },
+"Raging Goblin": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Goblin Berserker"
+},
 "Ragost, Deft Gastronaut": {
 "cmc": 2.0,
 "colors": "WR",
@@ -54295,6 +58760,18 @@
 "modern": "legal",
 "pauper": "not_legal",
 "pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Raise Dead": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
 "standard": "not_legal"
 },
 "type": "Sorcery"
@@ -54467,6 +58944,18 @@
 },
 "type": "Legendary Planeswalker \u2014 Ral"
 },
+"Ral, Izzet Viceroy": {
+"cmc": 5.0,
+"colors": "UR",
+"cost": "{3}{U}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Ral"
+},
 "Ral, Monsoon Mage": {
 "cmc": 2.0,
 "colors": "R",
@@ -54479,6 +58968,18 @@
 },
 "type": "Legendary Creature \u2014 Human Wizard // Legendary Planeswalker \u2014 Ral"
 },
+"Ral, Storm Conduit": {
+"cmc": 4.0,
+"colors": "UR",
+"cost": "{2}{U}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Ral"
+},
 "Rally at the Hornburg": {
 "cmc": 2.0,
 "colors": "R",
@@ -54490,6 +58991,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Rally the Ancestors": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{X}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Rally the Monastery": {
 "cmc": 4.0,
@@ -54647,6 +59160,18 @@
 },
 "type": "Sorcery"
 },
+"Rancid Rats": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Zombie Rat"
+},
 "Rancor": {
 "cmc": 1.0,
 "colors": "G",
@@ -54707,6 +59232,18 @@
 },
 "type": "Creature \u2014 Human Soldier Ranger"
 },
+"Ranging Raptors": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dinosaur"
+},
 "Rank Rat": {
 "cmc": 2.0,
 "colors": "B",
@@ -54730,6 +59267,18 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Rankle, Master of Pranks": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{2}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Faerie Rogue"
 },
 "Ransack the Lab": {
 "cmc": 2.0,
@@ -55007,6 +59556,18 @@
 },
 "type": "Creature \u2014 Wolf"
 },
+"Ravenous Chupacabra": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{2}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Beast Horror"
+},
 "Ravenous Cosmozoan": {
 "cmc": 6.0,
 "colors": "R",
@@ -55223,6 +59784,18 @@
 },
 "type": "Land"
 },
+"Razzle-Dazzler": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Wizard"
+},
 "Reach Through Mists": {
 "cmc": 1.0,
 "colors": "U",
@@ -55244,6 +59817,18 @@
 "pauper": "not_legal",
 "pioneer": "legal",
 "standard": "legal"
+},
+"type": "Sorcery"
+},
+"Read the Bones": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
 },
 "type": "Sorcery"
 },
@@ -55294,6 +59879,30 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Realm-Scorcher Hellkite": {
+"cmc": 6.0,
+"colors": "R",
+"cost": "{4}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Dragon"
+},
+"Realmbreaker, the Invasion Tree": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Artifact"
 },
 "Reap and Sow": {
 "cmc": 4.0,
@@ -55355,10 +59964,34 @@
 },
 "type": "Instant"
 },
+"Rebellious Strike": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Rebuff the Wicked": {
 "cmc": 1.0,
 "colors": "W",
 "cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
+"Rebuild": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
 "legal": {
 "modern": "legal",
 "pauper": "not_legal",
@@ -55390,6 +60023,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Reckless Barbarian": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dragon Barbarian"
 },
 "Reckless Bushwhacker": {
 "cmc": 3.0,
@@ -55498,6 +60143,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Reckless Stormseeker": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Werewolf // Creature \u2014 Werewolf"
 },
 "Reckless Wurm": {
 "cmc": 5.0,
@@ -55678,6 +60335,18 @@
 "standard": "legal"
 },
 "type": "Artifact Creature \u2014 Clue Fish"
+},
+"Red Hulk": {
+"cmc": 6.0,
+"colors": "R",
+"cost": "{4}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Gamma Berserker Villain"
 },
 "Red Mage's Rapier": {
 "cmc": 2.0,
@@ -55919,6 +60588,18 @@
 },
 "type": "Creature \u2014 Dinosaur"
 },
+"Regisaur Alpha": {
+"cmc": 5.0,
+"colors": "RG",
+"cost": "{3}{R}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dinosaur"
+},
 "Regrowth": {
 "cmc": 2.0,
 "colors": "G",
@@ -55966,6 +60647,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact Creature \u2014 Human Samurai"
+},
+"Reito Sentinel": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Construct"
 },
 "Reject": {
 "cmc": 2.0,
@@ -56195,6 +60888,18 @@
 },
 "type": "Instant \u2014 Arcane"
 },
+"Render Speechless": {
+"cmc": 4.0,
+"colors": "WB",
+"cost": "{2}{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Rending Vines": {
 "cmc": 3.0,
 "colors": "G",
@@ -56218,6 +60923,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Renegade Freighter": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Vehicle"
 },
 "Renegade Rallier": {
 "cmc": 3.0,
@@ -56303,6 +61020,18 @@
 },
 "type": "Instant"
 },
+"Reptilian Reflection": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
+},
 "Repudiate // Replicate": {
 "cmc": 5.0,
 "colors": "UG",
@@ -56367,6 +61096,18 @@
 "cmc": 1.0,
 "colors": "B",
 "cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
+"Reroute Systems": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
 "legal": {
 "modern": "legal",
 "pauper": "not_legal",
@@ -56639,6 +61380,18 @@
 },
 "type": "Sorcery \u2014 Lesson"
 },
+"Restorative Technique": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Restore Balance": {
 "cmc": 0.0,
 "colors": "W",
@@ -56662,6 +61415,18 @@
 "standard": "legal"
 },
 "type": "Instant"
+},
+"Restricted Office // Lecture Hall": {
+"cmc": 11.0,
+"colors": "WU",
+"cost": "{2}{W}{W} // {5}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment \u2014 Room // Enchantment \u2014 Room"
 },
 "Retether": {
 "cmc": 4.0,
@@ -56807,6 +61572,18 @@
 },
 "type": "Sorcery"
 },
+"Revenge of the Rats": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{2}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Reverberate": {
 "cmc": 2.0,
 "colors": "R",
@@ -56816,6 +61593,18 @@
 "pauper": "not_legal",
 "pioneer": "not_legal",
 "standard": "not_legal"
+},
+"type": "Instant"
+},
+"Reverent Howl": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
 },
 "type": "Instant"
 },
@@ -56866,6 +61655,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery // Sorcery"
+},
+"Revive": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Revive the Shire": {
 "cmc": 2.0,
@@ -57035,6 +61836,18 @@
 },
 "type": "Legendary Creature \u2014 Human Advisor"
 },
+"Riddle Gate Gargoyle": {
+"cmc": 2.0,
+"colors": "WU",
+"cost": "{W}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Gargoyle"
+},
 "Riddles in the Dark": {
 "cmc": 3.0,
 "colors": "U",
@@ -57119,6 +61932,18 @@
 },
 "type": "Instant"
 },
+"Righteous Charge": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{1}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Righteous Valkyrie": {
 "cmc": 3.0,
 "colors": "W",
@@ -57191,6 +62016,18 @@
 },
 "type": "Artifact"
 },
+"Rimewind Taskmage": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Wizard"
+},
 "Rimewood Falls": {
 "cmc": 0.0,
 "colors": "",
@@ -57239,6 +62076,18 @@
 },
 "type": "Sorcery"
 },
+"Ripjaw Raptor": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{2}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dinosaur"
+},
 "Ripples of Undeath": {
 "cmc": 2.0,
 "colors": "B",
@@ -57262,6 +62111,18 @@
 "standard": "legal"
 },
 "type": "Artifact Creature \u2014 Construct"
+},
+"Risa": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land \u2014 Planet"
 },
 "Rise // Fall": {
 "cmc": 4.0,
@@ -57334,6 +62195,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Merfolk"
+},
+"Rishkar, Peema Renegade": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Elf Druid"
 },
 "Risk Factor": {
 "cmc": 3.0,
@@ -57719,6 +62592,18 @@
 },
 "type": "Legendary Creature \u2014 Rhino Mutant"
 },
+"Rocky Rebuke": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Rofellos's Gift": {
 "cmc": 1.0,
 "colors": "G",
@@ -57827,6 +62712,18 @@
 },
 "type": "Sorcery"
 },
+"Romantic Rendezvous": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Rona's Vortex": {
 "cmc": 1.0,
 "colors": "U",
@@ -57886,6 +62783,18 @@
 "standard": "not_legal"
 },
 "type": "Land"
+},
+"Rootwire Amalgam": {
+"cmc": 5.0,
+"colors": "",
+"cost": "{5}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Golem"
 },
 "Rosie Cotton of South Lane": {
 "cmc": 3.0,
@@ -57995,6 +62904,18 @@
 },
 "type": "Sorcery // Sorcery"
 },
+"Roughshod Duo": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Mouse Raccoon"
+},
 "Rover Blades": {
 "cmc": 3.0,
 "colors": "",
@@ -58066,6 +62987,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Dwarf Sorcerer"
+},
+"Rubblebelt Maaka": {
+"cmc": 4.0,
+"colors": "R",
+"cost": "{3}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Cat"
 },
 "Rubblebelt Maverick": {
 "cmc": 1.0,
@@ -58151,6 +63084,18 @@
 },
 "type": "Creature \u2014 Eldrazi Processor"
 },
+"Ruin Rat": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Rat"
+},
 "Ruin-Lurker Bat": {
 "cmc": 1.0,
 "colors": "W",
@@ -58198,6 +63143,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment"
+},
+"Rules of Acquisition": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{3}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
 },
 "Rumble Arena": {
 "cmc": 0.0,
@@ -58307,6 +63264,18 @@
 },
 "type": "Creature \u2014 Goblin Warrior"
 },
+"Rune of Might": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura Rune"
+},
 "Rune of Mortality": {
 "cmc": 2.0,
 "colors": "B",
@@ -58402,6 +63371,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 Ogre Warrior"
+},
+"Rush of Adrenaline": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Rush of Dread": {
 "cmc": 3.0,
@@ -58703,6 +63684,18 @@
 },
 "type": "Instant"
 },
+"Sagu Pummeler": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{3}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Beast"
+},
 "Sagu Wildling": {
 "cmc": 5.0,
 "colors": "G",
@@ -58796,6 +63789,18 @@
 "pauper": "not_legal",
 "pioneer": "legal",
 "standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Artificer"
+},
+"Sai, Master Thopterist": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 Human Artificer"
 },
@@ -59207,6 +64212,18 @@
 },
 "type": "Creature \u2014 Human Artificer"
 },
+"Sandstorm Verge": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land \u2014 Desert"
+},
 "Sanguine Evangelist": {
 "cmc": 3.0,
 "colors": "W",
@@ -59302,6 +64319,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Druid"
+},
+"Sarkhan, Soul Aflame": {
+"cmc": 3.0,
+"colors": "UR",
+"cost": "{1}{U}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Human Shaman"
 },
 "Sarpadian Simulacrum": {
 "cmc": 1.0,
@@ -59423,6 +64452,18 @@
 },
 "type": "Instant"
 },
+"Savage Alliance": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Savage Land Dinosaur": {
 "cmc": 6.0,
 "colors": "G",
@@ -59446,6 +64487,18 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Savage Stomp": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Savage Swipe": {
 "cmc": 1.0,
@@ -59615,6 +64668,18 @@
 },
 "type": "Sorcery"
 },
+"Scale of Chiss-Goria": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
+},
 "Scales of Shale": {
 "cmc": 3.0,
 "colors": "B",
@@ -59722,6 +64787,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Scatter Ray": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Scatter the Seeds": {
 "cmc": 5.0,
@@ -59879,6 +64956,18 @@
 },
 "type": "Creature \u2014 Human Cleric"
 },
+"School Daze": {
+"cmc": 5.0,
+"colors": "U",
+"cost": "{3}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Scientist Supreme of A.I.M.": {
 "cmc": 2.0,
 "colors": "UB",
@@ -59926,6 +65015,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Dwarf Cleric"
+},
+"Scorch Spitter": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elemental Lizard"
 },
 "Scorched Rusalka": {
 "cmc": 1.0,
@@ -60155,6 +65256,18 @@
 },
 "type": "Artifact Creature \u2014 Phyrexian Construct"
 },
+"Scream Puff": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{4}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Horror"
+},
 "Screaming Nemesis": {
 "cmc": 3.0,
 "colors": "R",
@@ -60275,6 +65388,30 @@
 },
 "type": "Creature \u2014 Treefolk"
 },
+"Scute Swarm": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Insect"
+},
+"Scuttlemutt": {
+"cmc": 3.0,
+"colors": "",
+"cost": "{3}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Scarecrow"
+},
 "Scuzzback Scrounger": {
 "cmc": 2.0,
 "colors": "R",
@@ -60358,6 +65495,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"Sea-Dasher Octopus": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{1}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Octopus"
 },
 "Seachrome Coast": {
 "cmc": 0.0,
@@ -61139,6 +66288,18 @@
 },
 "type": "Artifact Creature \u2014 Robot Artificer"
 },
+"Selfless Police Captain": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Detective"
+},
 "Selfless Safewright": {
 "cmc": 5.0,
 "colors": "G",
@@ -61198,6 +66359,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Sengir Vampire": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{3}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire"
 },
 "Sentinel Sliver": {
 "cmc": 2.0,
@@ -61523,6 +66696,18 @@
 },
 "type": "Sorcery"
 },
+"Set Phasers to . . .": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Setessan Petitioner": {
 "cmc": 3.0,
 "colors": "G",
@@ -61571,6 +66756,18 @@
 },
 "type": "Instant"
 },
+"Seven Dwarves": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dwarf"
+},
 "Seven of Nine, Unassimilated": {
 "cmc": 2.0,
 "colors": "U",
@@ -61594,6 +66791,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Djinn Cleric"
+},
+"Severed Strands": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Sevinne's Reclamation": {
 "cmc": 3.0,
@@ -61955,6 +67164,18 @@
 },
 "type": "Enchantment"
 },
+"Shared Discovery": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Shared Roots": {
 "cmc": 2.0,
 "colors": "G",
@@ -62003,6 +67224,18 @@
 },
 "type": "Creature \u2014 Human Detective"
 },
+"Shatter": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Shatter Assumptions": {
 "cmc": 3.0,
 "colors": "B",
@@ -62011,6 +67244,18 @@
 "modern": "legal",
 "pauper": "not_legal",
 "pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Shatter the Sky": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{2}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
 "standard": "not_legal"
 },
 "type": "Sorcery"
@@ -62351,6 +67596,18 @@
 },
 "type": "Artifact Creature \u2014 Golem"
 },
+"Shielded Aether Thief": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vedalken Rogue"
+},
 "Shielded Passage": {
 "cmc": 1.0,
 "colors": "W",
@@ -62374,6 +67631,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"Shifting Ceratops": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{2}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dinosaur"
 },
 "Shifting Grift": {
 "cmc": 2.0,
@@ -62675,6 +67944,18 @@
 },
 "type": "Creature \u2014 Shapeshifter"
 },
+"Show of Confidence": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Showdown of the Skalds": {
 "cmc": 4.0,
 "colors": "WR",
@@ -62707,6 +67988,18 @@
 "modern": "legal",
 "pauper": "legal",
 "pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
+"Shredded Sails": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
 "standard": "not_legal"
 },
 "type": "Instant"
@@ -62903,6 +68196,30 @@
 },
 "type": "Instant"
 },
+"Siege-Gang Commander": {
+"cmc": 5.0,
+"colors": "R",
+"cost": "{3}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Goblin"
+},
+"Siegehorn Ceratops": {
+"cmc": 2.0,
+"colors": "WG",
+"cost": "{G}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dinosaur"
+},
 "Sigarda's Aid": {
 "cmc": 1.0,
 "colors": "W",
@@ -62938,6 +68255,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 Angel"
+},
+"Sigil of Distinction": {
+"cmc": 0.0,
+"colors": "",
+"cost": "{X}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Equipment"
 },
 "Sigil of Sleep": {
 "cmc": 1.0,
@@ -63118,6 +68447,18 @@
 "standard": "legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"Silkwrap": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
 },
 "Silumgar's Command": {
 "cmc": 5.0,
@@ -63623,6 +68964,18 @@
 },
 "type": "Creature \u2014 Goblin"
 },
+"Skirmish Rhino": {
+"cmc": 3.0,
+"colors": "WBG",
+"cost": "{W}{B}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Rhino"
+},
 "Skitterbeam Battalion": {
 "cmc": 9.0,
 "colors": "",
@@ -63635,6 +68988,18 @@
 },
 "type": "Artifact Creature \u2014 Construct"
 },
+"Skoa, Embermage": {
+"cmc": 6.0,
+"colors": "R",
+"cost": "{4}{R}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Goblin Wizard"
+},
 "Skola Grovedancer": {
 "cmc": 2.0,
 "colors": "G",
@@ -63646,6 +69011,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment Creature \u2014 Satyr Druid"
+},
+"Skophos Reaver": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Minotaur Warrior"
 },
 "Skred": {
 "cmc": 1.0,
@@ -63707,6 +69084,18 @@
 },
 "type": "Instant"
 },
+"Skullsnatcher": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Rat Ninja"
+},
 "Sky Hussar": {
 "cmc": 5.0,
 "colors": "WU",
@@ -63718,6 +69107,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Knight"
+},
+"Sky Skiff": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Vehicle"
 },
 "Sky Theater Strix": {
 "cmc": 2.0,
@@ -63742,6 +69143,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Kor Spirit"
+},
+"Skyclave Geopede": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Insect"
 },
 "Skyclave Shade": {
 "cmc": 2.0,
@@ -63922,6 +69335,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Artifact \u2014 Vehicle"
+},
+"Skystinger": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Insect Warrior"
 },
 "Skyward Spider": {
 "cmc": 2.0,
@@ -64211,6 +69636,18 @@
 },
 "type": "Creature \u2014 Plant Zombie"
 },
+"Slitherwisp": {
+"cmc": 3.0,
+"colors": "UB",
+"cost": "{U}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elemental Nightmare"
+},
 "Sliver Hivelord": {
 "cmc": 5.0,
 "colors": "WUBRG",
@@ -64367,6 +69804,18 @@
 },
 "type": "Instant"
 },
+"Smelted Chargebug": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Insect"
+},
 "Smile at Death": {
 "cmc": 5.0,
 "colors": "W",
@@ -64438,6 +69887,18 @@
 "standard": "not_legal"
 },
 "type": "Land"
+},
+"Smoldering Egg": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Dragon Egg // Creature \u2014 Dragon"
 },
 "Smoldering Marsh": {
 "cmc": 0.0,
@@ -64619,6 +70080,18 @@
 },
 "type": "Creature \u2014 Faerie Rogue"
 },
+"Snooping Page": {
+"cmc": 3.0,
+"colors": "WB",
+"cost": "{1}{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Cleric"
+},
 "Snow-Covered Forest": {
 "cmc": 0.0,
 "colors": "",
@@ -64690,6 +70163,18 @@
 "standard": "not_legal"
 },
 "type": "Basic Snow Land"
+},
+"Snowfield Sinkhole": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Snow Land \u2014 Plains Swamp"
 },
 "Snowslope Hunter": {
 "cmc": 3.0,
@@ -64810,6 +70295,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Warrior Ally"
+},
+"Sol Talisman": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
 },
 "Solarium Sentry": {
 "cmc": 2.0,
@@ -65075,6 +70572,18 @@
 },
 "type": "Instant"
 },
+"Sonorous Howlbonder": {
+"cmc": 3.0,
+"colors": "BR",
+"cost": "{1}{B/R}{B/R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
+},
 "Soothing of Sm\u00e9agol": {
 "cmc": 2.0,
 "colors": "U",
@@ -65207,6 +70716,18 @@
 },
 "type": "Legendary Enchantment"
 },
+"Soul Enervation": {
+"cmc": 4.0,
+"colors": "B",
+"cost": "{3}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment"
+},
 "Soul Manipulation": {
 "cmc": 3.0,
 "colors": "UB",
@@ -65254,6 +70775,18 @@
 "standard": "not_legal"
 },
 "type": "Sorcery"
+},
+"Soul Sear": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Soul Search": {
 "cmc": 2.0,
@@ -65350,6 +70883,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Wizard"
+},
+"Soulcage Fiend": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{1}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Demon"
 },
 "Soulfire Grand Master": {
 "cmc": 2.0,
@@ -65591,6 +71136,18 @@
 },
 "type": "Creature \u2014 Illusion"
 },
+"Spark Jolt": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Sparksmith": {
 "cmc": 2.0,
 "colors": "R",
@@ -65611,6 +71168,18 @@
 "modern": "legal",
 "pauper": "not_legal",
 "pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
+"Spawning Breath": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
 "standard": "not_legal"
 },
 "type": "Instant"
@@ -65699,6 +71268,18 @@
 },
 "type": "Sorcery"
 },
+"Spectral Adversary": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Spirit"
+},
 "Spectral Denial": {
 "cmc": 1.0,
 "colors": "U",
@@ -65770,6 +71351,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Hero"
+},
+"Spell Blast": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{X}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Spell Burst": {
 "cmc": 1.0,
@@ -65987,6 +71580,18 @@
 },
 "type": "Creature \u2014 Sphinx"
 },
+"Sphinx of the Steel Wind": {
+"cmc": 8.0,
+"colors": "WUB",
+"cost": "{5}{W}{U}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Sphinx"
+},
 "Sphinx's Approach": {
 "cmc": 3.0,
 "colors": "U",
@@ -66190,6 +71795,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Spike"
+},
+"Spiked Pit Trap": {
+"cmc": 1.0,
+"colors": "",
+"cost": "{1}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
 },
 "Spikefield Hazard": {
 "cmc": 1.0,
@@ -66539,6 +72156,18 @@
 },
 "type": "Artifact Creature \u2014 Toy"
 },
+"Spock, Always Your Friend": {
+"cmc": 2.0,
+"colors": "UR",
+"cost": "{U}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Vulcan Human Scientist"
+},
 "Spoils of the Vault": {
 "cmc": 1.0,
 "colors": "B",
@@ -66670,6 +72299,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment Creature \u2014 Insect Monk"
+},
+"Springjaw Trap": {
+"cmc": 1.0,
+"colors": "",
+"cost": "{1}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
 },
 "Springleaf Drum": {
 "cmc": 1.0,
@@ -66971,6 +72612,18 @@
 },
 "type": "Sorcery"
 },
+"Stand Up for Yourself": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Standard Bearer": {
 "cmc": 2.0,
 "colors": "W",
@@ -67102,6 +72755,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Bat Warlock"
+},
+"Start from Scratch": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery \u2014 Lesson"
 },
 "Starting Town": {
 "cmc": 0.0,
@@ -67270,6 +72935,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Steel Seraph": {
+"cmc": 6.0,
+"colors": "",
+"cost": "{6}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Angel"
 },
 "Steel Wrecking Ball": {
 "cmc": 5.0,
@@ -67739,6 +73416,18 @@
 },
 "type": "Creature \u2014 Giant"
 },
+"Stone-Seeder Hierophant": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{2}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Druid"
+},
 "Stonecoil Serpent": {
 "cmc": 0.0,
 "colors": "",
@@ -67991,6 +73680,18 @@
 },
 "type": "Enchantment \u2014 Class"
 },
+"Stormfist Crusader": {
+"cmc": 2.0,
+"colors": "BR",
+"cost": "{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Knight"
+},
 "Stormkeld Vanguard": {
 "cmc": 6.0,
 "colors": "G",
@@ -68087,6 +73788,18 @@
 },
 "type": "Enchantment"
 },
+"Strangle": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Strangled Cemetery": {
 "cmc": 0.0,
 "colors": "",
@@ -68131,6 +73844,30 @@
 "modern": "legal",
 "pauper": "legal",
 "pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Stray from History": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
+"Stream of Life": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{X}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
 "standard": "not_legal"
 },
 "type": "Sorcery"
@@ -68243,6 +73980,18 @@
 },
 "type": "Instant"
 },
+"Stromkirk Occultist": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire Horror"
+},
 "Structural Distortion": {
 "cmc": 4.0,
 "colors": "R",
@@ -68291,6 +74040,18 @@
 },
 "type": "Creature \u2014 Bear Wizard // Sorcery"
 },
+"Study Break": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Subcommander T'Pol": {
 "cmc": 3.0,
 "colors": "U",
@@ -68314,6 +74075,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Subterranean Schooner": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact \u2014 Vehicle"
 },
 "Subtlety": {
 "cmc": 4.0,
@@ -68396,6 +74169,18 @@
 "pauper": "legal",
 "pioneer": "legal",
 "standard": "not_legal"
+},
+"type": "Instant"
+},
+"Sugar Rush": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
 },
 "type": "Instant"
 },
@@ -68915,6 +74700,18 @@
 },
 "type": "Enchantment"
 },
+"Sunken Hollow": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land \u2014 Island Swamp"
+},
 "Sunken Ruins": {
 "cmc": 0.0,
 "colors": "",
@@ -69131,6 +74928,18 @@
 },
 "type": "Enchantment \u2014 Aura"
 },
+"Super Strength": {
+"cmc": 5.0,
+"colors": "G",
+"cost": "{4}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
 "Super Villain Lockup": {
 "cmc": 2.0,
 "colors": "W",
@@ -69335,6 +75144,18 @@
 },
 "type": "Creature \u2014 Human Archer"
 },
+"Surge Engine": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact Creature \u2014 Construct"
+},
 "Surge Node": {
 "cmc": 1.0,
 "colors": "",
@@ -69347,6 +75168,18 @@
 },
 "type": "Artifact"
 },
+"Surge of Righteousness": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Surge of Salvation": {
 "cmc": 1.0,
 "colors": "W",
@@ -69358,6 +75191,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Surgehacker Mech": {
+"cmc": 4.0,
+"colors": "",
+"cost": "{4}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact \u2014 Vehicle"
 },
 "Surgical Extraction": {
 "cmc": 1.0,
@@ -69490,6 +75335,18 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Surveilling Sprite": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Faerie Rogue"
 },
 "Survey Mechan": {
 "cmc": 4.0,
@@ -69635,6 +75492,18 @@
 },
 "type": "Legendary Creature \u2014 Insect Villain"
 },
+"Swarming Goblins": {
+"cmc": 5.0,
+"colors": "R",
+"cost": "{4}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Goblin"
+},
 "Sweatworks Brawler": {
 "cmc": 4.0,
 "colors": "R",
@@ -69646,6 +75515,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Human Artificer"
+},
+"Sweettooth Witch": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Warlock"
 },
 "Sweltering Suns": {
 "cmc": 3.0,
@@ -69851,6 +75732,18 @@
 },
 "type": "Creature \u2014 Human Wizard"
 },
+"Sylvan Scavenging": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{1}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment"
+},
 "Sylvan Scrying": {
 "cmc": 2.0,
 "colors": "G",
@@ -70007,6 +75900,18 @@
 },
 "type": "Land"
 },
+"TVA Bureaucrat": {
+"cmc": 2.0,
+"colors": "U",
+"cost": "{1}{U}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Advisor"
+},
 "Tablet of Discovery": {
 "cmc": 3.0,
 "colors": "R",
@@ -70126,6 +76031,30 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Elf Shaman"
+},
+"Take Down": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Take Out the Trash": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "Take Up the Shield": {
 "cmc": 2.0,
@@ -70583,6 +76512,18 @@
 },
 "type": "Kindred Instant \u2014 Goblin"
 },
+"Targ Wrangler": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Klingon Warrior"
+},
 "Tarmogoyf": {
 "cmc": 2.0,
 "colors": "G",
@@ -70763,6 +76704,18 @@
 },
 "type": "Creature \u2014 Shapeshifter"
 },
+"Tea, Earl Grey, Hot": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact \u2014 Food"
+},
 "Teach by Example": {
 "cmc": 2.0,
 "colors": "UR",
@@ -70895,6 +76848,18 @@
 },
 "type": "Land"
 },
+"Teething Wurmlet": {
+"cmc": 1.0,
+"colors": "G",
+"cost": "{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Wurm"
+},
 "Teferi's Time Twist": {
 "cmc": 2.0,
 "colors": "U",
@@ -70906,6 +76871,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Teferi's Tutelage": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
 },
 "Teferi, Hero of Dominaria": {
 "cmc": 5.0,
@@ -71315,6 +77292,18 @@
 },
 "type": "Creature \u2014 Beast"
 },
+"Tenacious Underdog": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Warrior"
+},
 "Tender Wildguide": {
 "cmc": 2.0,
 "colors": "G",
@@ -71351,6 +77340,18 @@
 },
 "type": "Sorcery"
 },
+"Tentative Connection": {
+"cmc": 4.0,
+"colors": "R",
+"cost": "{3}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Tenth District Hero": {
 "cmc": 2.0,
 "colors": "W",
@@ -71362,6 +77363,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Human"
+},
+"Tenth District Legionnaire": {
+"cmc": 2.0,
+"colors": "WR",
+"cost": "{R}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Soldier"
 },
 "Tenured Tethermage": {
 "cmc": 3.0,
@@ -71639,6 +77652,18 @@
 },
 "type": "Instant"
 },
+"Test of Loyalty": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "Test of Priorities": {
 "cmc": 2.0,
 "colors": "U",
@@ -71734,6 +77759,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Cleric"
+},
+"Teyo, the Shieldmage": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Teyo"
 },
 "Teysa, Opulent Oligarch": {
 "cmc": 3.0,
@@ -72035,6 +78072,18 @@
 },
 "type": "Enchantment \u2014 Saga"
 },
+"The Destruction of Praxis": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{3}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Sorcery"
+},
 "The Dross Pits": {
 "cmc": 0.0,
 "colors": "",
@@ -72215,6 +78264,18 @@
 },
 "type": "Legendary Creature \u2014 Sliver"
 },
+"The Gitrog Monster": {
+"cmc": 5.0,
+"colors": "BG",
+"cost": "{3}{B}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Frog Horror"
+},
 "The Gold Saucer": {
 "cmc": 0.0,
 "colors": "",
@@ -72275,6 +78336,18 @@
 },
 "type": "Land \u2014 Sphere"
 },
+"The Huntsman's Redemption": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment \u2014 Saga"
+},
 "The Infamous Cruelclaw": {
 "cmc": 3.0,
 "colors": "BR",
@@ -72334,6 +78407,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Villain"
+},
+"The Last Agni Kai": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "The Last Ride": {
 "cmc": 1.0,
@@ -72539,6 +78624,18 @@
 },
 "type": "Enchantment \u2014 Saga // Enchantment Creature \u2014 Spirit"
 },
+"The Mountain-king's Return": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment \u2014 Saga"
+},
 "The Mycosynth Gardens": {
 "cmc": 0.0,
 "colors": "",
@@ -72562,6 +78659,18 @@
 "standard": "legal"
 },
 "type": "Enchantment \u2014 Saga"
+},
+"The Needs of the Many": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
 },
 "The Notary Hobbits": {
 "cmc": 5.0,
@@ -73043,6 +79152,18 @@
 },
 "type": "Legendary Creature \u2014 Human Hero"
 },
+"The Wrath of Khan": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment \u2014 Saga"
+},
 "Theoretical Necromancer": {
 "cmc": 3.0,
 "colors": "B",
@@ -73427,6 +79548,18 @@
 },
 "type": "Creature \u2014 Squirrel Ranger"
 },
+"Thornweald Archer": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Elf Archer"
+},
 "Thornwood Falls": {
 "cmc": 0.0,
 "colors": "",
@@ -73667,6 +79800,18 @@
 },
 "type": "Creature \u2014 Human Soldier"
 },
+"Thraben Sentry": {
+"cmc": 4.0,
+"colors": "W",
+"cost": "{3}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Soldier // Creature \u2014 Human Soldier"
+},
 "Thragtusk": {
 "cmc": 5.0,
 "colors": "G",
@@ -73678,6 +79823,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Beast"
+},
+"Thran Portal": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land \u2014 Gate"
 },
 "Thran Power Suit": {
 "cmc": 2.0,
@@ -73714,6 +79871,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Elf Noble // Sorcery \u2014 Adventure"
+},
+"Thrashing Brontodon": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{1}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Dinosaur"
 },
 "Threads of Disloyalty": {
 "cmc": 3.0,
@@ -74075,6 +80244,18 @@
 },
 "type": "Creature \u2014 Dragon"
 },
+"Thunderclap Wyvern": {
+"cmc": 4.0,
+"colors": "WU",
+"cost": "{2}{W}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Drake"
+},
 "Thunderdrum Soloist": {
 "cmc": 2.0,
 "colors": "R",
@@ -74122,6 +80303,18 @@
 "standard": "legal"
 },
 "type": "Land \u2014 Island Mountain"
+},
+"Thundering Rebuke": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Thunderkin Awakener": {
 "cmc": 2.0,
@@ -74171,6 +80364,18 @@
 },
 "type": "Creature \u2014 Otter Wizard"
 },
+"Thwart the Enemy": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Tibalt, Rakish Instigator": {
 "cmc": 3.0,
 "colors": "R",
@@ -74206,6 +80411,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Kraken"
+},
+"Tidal Visionary": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Merfolk Wizard"
 },
 "Tidal Warrior": {
 "cmc": 1.0,
@@ -74531,6 +80748,18 @@
 },
 "type": "Legendary Creature \u2014 Skeleton Rogue"
 },
+"Tireless Provisioner": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elf Scout"
+},
 "Tireless Tracker": {
 "cmc": 3.0,
 "colors": "G",
@@ -74747,6 +80976,18 @@
 },
 "type": "Enchantment"
 },
+"Tocatli Honor Guard": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Soldier"
+},
 "Together as One": {
 "cmc": 6.0,
 "colors": "",
@@ -74927,6 +81168,18 @@
 },
 "type": "Legendary Creature \u2014 Human Advisor"
 },
+"Tomik, Wielder of Law": {
+"cmc": 3.0,
+"colors": "WB",
+"cost": "{1}{W}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Advisor"
+},
 "Tonberry": {
 "cmc": 1.0,
 "colors": "B",
@@ -75010,6 +81263,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Warrior Ally"
+},
+"Topiary Lecturer": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Elf Druid"
 },
 "Torch the Tower": {
 "cmc": 1.0,
@@ -75166,6 +81431,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment"
+},
+"Tough Cookie": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact Creature \u2014 Food Golem"
 },
 "Tourach, Dread Cantor": {
 "cmc": 2.0,
@@ -75443,6 +81720,18 @@
 },
 "type": "Creature \u2014 Avatar"
 },
+"Transcendent Envoy": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment Creature \u2014 Griffin"
+},
 "Transdimensional Bovine": {
 "cmc": 3.0,
 "colors": "G",
@@ -75466,6 +81755,18 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Transgress the Mind": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
 },
 "Transit Mage": {
 "cmc": 3.0,
@@ -75755,6 +82056,30 @@
 },
 "type": "Legendary Creature \u2014 Elf Cleric"
 },
+"Tremble": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
+"Tremor": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Sorcery"
+},
 "Treno, Dark City": {
 "cmc": 0.0,
 "colors": "",
@@ -75790,6 +82115,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment \u2014 Aura Curse"
+},
+"Trial of Ambition": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Enchantment"
 },
 "Tribal Flames": {
 "cmc": 2.0,
@@ -75947,6 +82284,18 @@
 },
 "type": "Creature \u2014 Horse"
 },
+"Trophy Mage": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Wizard"
+},
 "Troublemaker Ouphe": {
 "cmc": 2.0,
 "colors": "G",
@@ -75958,6 +82307,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Ouphe"
+},
+"Troubling Tribbles": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Tribble"
 },
 "True Ancestry": {
 "cmc": 2.0,
@@ -75994,6 +82355,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Dinosaur"
+},
+"Trusty Packbeast": {
+"cmc": 3.0,
+"colors": "W",
+"cost": "{2}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Beast"
 },
 "Tuktuk Rubblefort": {
 "cmc": 3.0,
@@ -76126,6 +82499,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Mutant Ninja Fox"
+},
+"Turntimber Grove": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Turntimber Symbiosis": {
 "cmc": 7.0,
@@ -76367,6 +82752,30 @@
 },
 "type": "Land"
 },
+"Twisted Spider-Clone": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{3}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Spider Human"
+},
+"Twitch": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Two-Headed Sliver": {
 "cmc": 2.0,
 "colors": "R",
@@ -76402,6 +82811,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Enchantment Creature \u2014 Demigod"
+},
+"Typhoid Rats": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Rat"
 },
 "Tyrant's Choice": {
 "cmc": 2.0,
@@ -76703,6 +83124,18 @@
 },
 "type": "Legendary Creature \u2014 Goblin Villain"
 },
+"Ultimate Price": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Ultimecia, Temporal Threat": {
 "cmc": 6.0,
 "colors": "U",
@@ -76726,6 +83159,18 @@
 "standard": "legal"
 },
 "type": "Legendary Artifact Creature \u2014 Robot Villain"
+},
+"Ulvenwald Bear": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Bear"
 },
 "Ulvenwald Captive": {
 "cmc": 2.0,
@@ -76930,6 +83375,30 @@
 "standard": "legal"
 },
 "type": "Enchantment"
+},
+"Undead Butler": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Zombie"
+},
+"Undead Sprinter": {
+"cmc": 2.0,
+"colors": "BR",
+"cost": "{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Zombie"
 },
 "Undercity Dire Rat": {
 "cmc": 2.0,
@@ -77159,6 +83628,18 @@
 },
 "type": "Instant"
 },
+"Unexplored Territory": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land"
+},
 "Unfathomable Truths": {
 "cmc": 5.0,
 "colors": "",
@@ -77195,6 +83676,18 @@
 },
 "type": "Creature \u2014 Human Cleric"
 },
+"Unforgiving Aim": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Instant"
+},
 "Unholy Annex // Ritual Chamber": {
 "cmc": 8.0,
 "colors": "B",
@@ -77218,6 +83711,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Unholy Strength": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
 },
 "Unidentified Hovership": {
 "cmc": 3.0,
@@ -77302,6 +83807,18 @@
 "standard": "legal"
 },
 "type": "Land"
+},
+"Unlicensed Disintegration": {
+"cmc": 3.0,
+"colors": "BR",
+"cost": "{1}{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Unlicensed Hearse": {
 "cmc": 2.0,
@@ -77408,6 +83925,18 @@
 "pauper": "not_legal",
 "pioneer": "legal",
 "standard": "legal"
+},
+"type": "Instant"
+},
+"Unravel the Aether": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
 },
 "type": "Instant"
 },
@@ -77675,6 +84204,18 @@
 },
 "type": "Sorcery"
 },
+"Urborg Scavengers": {
+"cmc": 3.0,
+"colors": "B",
+"cost": "{2}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Spirit"
+},
 "Urborg, Tomb of Yawgmoth": {
 "cmc": 0.0,
 "colors": "",
@@ -77807,6 +84348,18 @@
 },
 "type": "Legendary Creature \u2014 Human Artificer"
 },
+"Usher of the Fallen": {
+"cmc": 1.0,
+"colors": "W",
+"cost": "{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Spirit Warrior"
+},
 "Uthros Psionicist": {
 "cmc": 3.0,
 "colors": "U",
@@ -77890,6 +84443,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 Frog Beast"
+},
+"Vadmir, New Blood": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Vampire Rogue"
 },
 "Valakut Awakening": {
 "cmc": 3.0,
@@ -77999,6 +84564,18 @@
 },
 "type": "Legendary Creature \u2014 Elder Demon"
 },
+"Valiant Rescuer": {
+"cmc": 2.0,
+"colors": "W",
+"cost": "{1}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Soldier"
+},
 "Valki, God of Lies": {
 "cmc": 2.0,
 "colors": "B",
@@ -78010,6 +84587,18 @@
 "standard": "not_legal"
 },
 "type": "Legendary Creature \u2014 God // Legendary Planeswalker \u2014 Tibalt"
+},
+"Valkyrie Aerial Unit": {
+"cmc": 7.0,
+"colors": "U",
+"cost": "{5}{U}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Artifact Creature \u2014 Construct"
 },
 "Valley Flamecaller": {
 "cmc": 3.0,
@@ -78058,6 +84647,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Rabbit Warrior"
+},
+"Valor's Flagship": {
+"cmc": 7.0,
+"colors": "W",
+"cost": "{4}{W}{W}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Artifact \u2014 Vehicle"
 },
 "Valorous Stance": {
 "cmc": 2.0,
@@ -78335,6 +84936,18 @@
 },
 "type": "Creature \u2014 Human Wizard // Sorcery"
 },
+"Vash, Freelance Archaeologist": {
+"cmc": 3.0,
+"colors": "BG",
+"cost": "{1}{B}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Human Rogue Scientist"
+},
 "Vastlands Scavenger": {
 "cmc": 3.0,
 "colors": "G",
@@ -78431,6 +85044,18 @@
 },
 "type": "Instant"
 },
+"Vector, Imperial Capital": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Land \u2014 Town"
+},
 "Vedalken Aethermage": {
 "cmc": 2.0,
 "colors": "U",
@@ -78502,6 +85127,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Vampire Assassin"
+},
+"Veinfire Borderpost": {
+"cmc": 3.0,
+"colors": "BR",
+"cost": "{1}{B}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
 },
 "Velomachus Lorehold": {
 "cmc": 7.0,
@@ -78658,6 +85295,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Elemental"
+},
+"Venom, Evil Unleashed": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{4}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Symbiote Villain"
 },
 "Venomous Changeling": {
 "cmc": 3.0,
@@ -79031,6 +85680,18 @@
 },
 "type": "Sorcery"
 },
+"Vigean Graftmage": {
+"cmc": 3.0,
+"colors": "U",
+"cost": "{2}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vedalken Wizard Mutant"
+},
 "Vigor": {
 "cmc": 6.0,
 "colors": "G",
@@ -79186,6 +85847,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Plant Wall"
+},
+"Vineglimmer Snarl": {
+"cmc": 0.0,
+"colors": "",
+"cost": "",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Land"
 },
 "Vinelasher Adept": {
 "cmc": 6.0,
@@ -79571,6 +86244,18 @@
 },
 "type": "Legendary Planeswalker \u2014 Vivien"
 },
+"Vivien, Arkbow Ranger": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{1}{G}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Vivien"
+},
 "Vivien, Champion of the Wilds": {
 "cmc": 3.0,
 "colors": "G",
@@ -79859,6 +86544,18 @@
 },
 "type": "Creature \u2014 Hellion"
 },
+"Voldaren Bloodcaster": {
+"cmc": 2.0,
+"colors": "B",
+"cost": "{1}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire Wizard // Creature \u2014 Vampire Wizard"
+},
 "Voldaren Duelist": {
 "cmc": 4.0,
 "colors": "R",
@@ -79882,6 +86579,18 @@
 "standard": "not_legal"
 },
 "type": "Creature \u2014 Vampire"
+},
+"Voldaren Pariah": {
+"cmc": 5.0,
+"colors": "B",
+"cost": "{3}{B}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Vampire Horror // Creature \u2014 Eldrazi Vampire"
 },
 "Voldaren Stinger": {
 "cmc": 1.0,
@@ -79966,6 +86675,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Faerie Rogue"
+},
+"Voracious Typhon": {
+"cmc": 4.0,
+"colors": "G",
+"cost": "{2}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Snake Beast"
 },
 "Voracious Varmint": {
 "cmc": 2.0,
@@ -80110,6 +86831,18 @@
 "standard": "legal"
 },
 "type": "Sorcery"
+},
+"Vraska, Betrayal's Sting": {
+"cmc": 6.0,
+"colors": "B",
+"cost": "{4}{B}{B/P}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Vraska"
 },
 "Vraska, Golgari Queen": {
 "cmc": 4.0,
@@ -80279,6 +87012,18 @@
 },
 "type": "Instant"
 },
+"Wall of Blossoms": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Plant Wall"
+},
 "Wall of Forgotten Pharaohs": {
 "cmc": 2.0,
 "colors": "",
@@ -80363,6 +87108,18 @@
 },
 "type": "Sorcery"
 },
+"Wandertale Mentor": {
+"cmc": 2.0,
+"colors": "RG",
+"cost": "{R}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Raccoon Bard"
+},
 "Wanderwine Farewell": {
 "cmc": 7.0,
 "colors": "U",
@@ -80410,6 +87167,18 @@
 "standard": "legal"
 },
 "type": "Enchantment \u2014 Aura"
+},
+"War-Torch Goblin": {
+"cmc": 1.0,
+"colors": "R",
+"cost": "{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Goblin Warrior"
 },
 "Warbriar Blessing": {
 "cmc": 2.0,
@@ -80542,6 +87311,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Warrant // Warden": {
+"cmc": 7.0,
+"colors": "WU",
+"cost": "{W/U}{W/U} // {3}{W}{U}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant // Sorcery"
 },
 "Warren Soultrader": {
 "cmc": 3.0,
@@ -80987,6 +87768,18 @@
 },
 "type": "Instant \u2014 Arcane"
 },
+"Weakness": {
+"cmc": 1.0,
+"colors": "B",
+"cost": "{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Enchantment \u2014 Aura"
+},
 "Weakstone's Subjugation": {
 "cmc": 1.0,
 "colors": "U",
@@ -81131,6 +87924,18 @@
 },
 "type": "Enchantment"
 },
+"Web of Life and Destiny": {
+"cmc": 8.0,
+"colors": "G",
+"cost": "{6}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Enchantment"
+},
 "Webstrike Elite": {
 "cmc": 2.0,
 "colors": "G",
@@ -81250,6 +88055,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Elf Fox Knight"
+},
+"Werewolf Pack Leader": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Human Werewolf"
 },
 "Wesley Crusher, Starfleet Cadet": {
 "cmc": 4.0,
@@ -81443,6 +88260,18 @@
 },
 "type": "Sorcery"
 },
+"Whispers of the Muse": {
+"cmc": 1.0,
+"colors": "U",
+"cost": "{U}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Instant"
+},
 "Whispersilk Cloak": {
 "cmc": 3.0,
 "colors": "",
@@ -81454,6 +88283,18 @@
 "standard": "not_legal"
 },
 "type": "Artifact \u2014 Equipment"
+},
+"Whisperwood Elemental": {
+"cmc": 5.0,
+"colors": "G",
+"cost": "{3}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elemental"
 },
 "White Auracite": {
 "cmc": 4.0,
@@ -81695,6 +88536,18 @@
 },
 "type": "Instant"
 },
+"Wildborn Preserver": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Elf Archer"
+},
 "Wilderness Reclamation": {
 "cmc": 4.0,
 "colors": "G",
@@ -81910,6 +88763,18 @@
 "standard": "legal"
 },
 "type": "Enchantment"
+},
+"Winding Constrictor": {
+"cmc": 2.0,
+"colors": "BG",
+"cost": "{B}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Snake"
 },
 "Winding Way": {
 "cmc": 2.0,
@@ -82150,6 +89015,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Wirewood Savage": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elf"
 },
 "Wirewood Symbiote": {
 "cmc": 1.0,
@@ -82667,6 +89544,18 @@
 },
 "type": "Land"
 },
+"Woodland Champion": {
+"cmc": 2.0,
+"colors": "G",
+"cost": "{1}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elf Scout"
+},
 "Woodland Chasm": {
 "cmc": 0.0,
 "colors": "",
@@ -82679,6 +89568,18 @@
 },
 "type": "Snow Land \u2014 Swamp Forest"
 },
+"Woodland Liege": {
+"cmc": 3.0,
+"colors": "G",
+"cost": "{2}{G}",
+"legal": {
+"modern": "not_legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Elf Druid Noble"
+},
 "Woodland Weavemaster": {
 "cmc": 2.0,
 "colors": "G",
@@ -82690,6 +89591,18 @@
 "standard": "legal"
 },
 "type": "Creature \u2014 Elf Druid"
+},
+"Woodweaver's Puzzleknot": {
+"cmc": 2.0,
+"colors": "",
+"cost": "{2}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Artifact"
 },
 "Woodwork Prodigy": {
 "cmc": 3.0,
@@ -82726,6 +89639,18 @@
 "standard": "not_legal"
 },
 "type": "Instant"
+},
+"Worf, Intelligence Contractor": {
+"cmc": 3.0,
+"colors": "R",
+"cost": "{2}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Legendary Creature \u2014 Klingon Warrior Spy"
 },
 "Workshop Assistant": {
 "cmc": 3.0,
@@ -82959,6 +89884,18 @@
 "cmc": 3.0,
 "colors": "G",
 "cost": "{1}{G}{G}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Planeswalker \u2014 Wrenn"
+},
+"Wrenn and Seven": {
+"cmc": 5.0,
+"colors": "G",
+"cost": "{3}{G}{G}",
 "legal": {
 "modern": "legal",
 "pauper": "not_legal",
@@ -83495,6 +90432,18 @@
 },
 "type": "Legendary Creature \u2014 Human Ninja"
 },
+"Yuyan Archers": {
+"cmc": 2.0,
+"colors": "R",
+"cost": "{1}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "legal",
+"standard": "legal"
+},
+"type": "Creature \u2014 Human Archer"
+},
 "Zabaz, the Glimmerwasp": {
 "cmc": 1.0,
 "colors": "",
@@ -83530,6 +90479,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Human Soldier"
+},
+"Zada, Hedron Grinder": {
+"cmc": 4.0,
+"colors": "R",
+"cost": "{3}{R}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Legendary Creature \u2014 Goblin Ally"
 },
 "Zaffai and the Tempests": {
 "cmc": 7.0,
@@ -83626,6 +90587,18 @@
 "standard": "not_legal"
 },
 "type": "Enchantment"
+},
+"Zenith Flare": {
+"cmc": 4.0,
+"colors": "WR",
+"cost": "{2}{R}{W}",
+"legal": {
+"modern": "legal",
+"pauper": "not_legal",
+"pioneer": "legal",
+"standard": "not_legal"
+},
+"type": "Instant"
 },
 "Zenos yae Galvus": {
 "cmc": 5.0,
@@ -83758,6 +90731,18 @@
 "standard": "legal"
 },
 "type": "Legendary Creature \u2014 Dinosaur Soldier"
+},
+"Zombie Outlander": {
+"cmc": 2.0,
+"colors": "UB",
+"cost": "{U}{B}",
+"legal": {
+"modern": "legal",
+"pauper": "legal",
+"pioneer": "not_legal",
+"standard": "not_legal"
+},
+"type": "Creature \u2014 Zombie Scout"
 },
 "Zombify": {
 "cmc": 4.0,
