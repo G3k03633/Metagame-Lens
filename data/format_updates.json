@@ -1,0 +1,31 @@
+{
+  "_about": "Dates each format last changed, for the site's 'Since update' time period. Ban, restriction and points list changes for every format; for Standard and Pokémon also new set releases. The page uses the newest entry on or before each format's last data day. Edison never changes, so it has none.",
+  "modern": [
+    {"date": "2026-12-01", "label": "Nov 30 ban list update", "detail": "Basking Broodscale and Malevolent Rumble banned (MTGO from Dec 1)"}
+  ],
+  "pioneer": [
+    {"date": "2026-12-01", "label": "Nov 30 ban list update", "detail": "Wildgrowth Walker, Badgermole Cub, Academic Dispute and Monstrous Rage banned; Amalia Benavides Aguirre unbanned (MTGO from Dec 1)"}
+  ],
+  "pauper": [
+    {"date": "2026-09-07", "label": "September ban list update", "detail": "Narcomoeba and Price of Progress banned"}
+  ],
+  "standard": [
+    {"date": "2026-10-02", "label": "Reality Fracture release", "detail": "New set"},
+    {"date": "2026-11-13", "label": "Star Trek release", "detail": "New set"}
+  ],
+  "ptcg": [
+    {"date": "2026-11-06", "label": "Delta Reign release", "detail": "Mega Evolution—Delta Reign, playable in online events from release"}
+  ],
+  "ygo": [
+    {"date": "2026-10-19", "label": "October Forbidden & Limited list", "detail": "Effective Oct 19"}
+  ],
+  "ygg": [
+    {"date": "2026-12-21", "label": "December points update", "detail": "Konami's final Genesys points update of 2026, effective Dec 21"}
+  ],
+  "rb": [
+    {"date": "2026-11-23", "label": "November ban list", "detail": "Riven, Broken Blade, Zhonya's Hourglass and six more cards, plus two battlefields, banned"}
+  ],
+  "op": [
+    {"date": "2026-11-27", "label": "November banned pairs update", "detail": "Jewelry Bonney (EB05-001) can no longer be played with Luffy (OP13-001) or Law (OP01-002)"}
+  ]
+}

@@ -542,6 +542,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .nodata p{margin:0}
 @media (min-width:1000px){.masthead{flex-wrap:wrap}.masthead .game{order:3;margin-bottom:12px}.masthead .fmt:not(.game){order:4}}
 @media (max-width:719px){.fmt.game button{font-size:14px}}
+.summary .updnote{color:var(--ink);background:color-mix(in oklab,var(--s1) 14%,var(--surface));border-radius:6px;padding:1px 8px}
 .summary .thin{color:var(--ink);background:var(--accent-wash);border-radius:6px;padding:1px 8px;font-weight:500}
 /* rogue + footer */
 .rogue-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 24px;padding:20px}
@@ -680,6 +681,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
   <section class="notes">
     <h2>About this prototype</h2>
     <p>Magic uses MTGO Challenges and 5-0 league lists plus paper events, collected by the community MTGODecklistCache project (Jiliac's fork), with archetypes from MTGOFormatData and card details from Scryfall. Pokémon uses Limitless online events with 64 or more players, with Limitless' own deck labels and card details from the Pokémon TCG API. Yu-Gi-Oh! uses the curated top-cut decklists on YGOPRODeck, for both the Advanced (TCG) format and Genesys, where Genesys card points also come from YGOPRODeck. Yu-Gi-Oh! Edison uses the community event top cuts collected by Format Library, with the March 2010 ban list from Format Library; card text comes from YGOPRODeck and is the modern wording. Riftbound uses BoundRift's public data from UVS, Riot and Chinese events with 32 or more players, with card details and text from Riot's card gallery and Riftcodex. Since mid-October Riot's store events publish no decklists, so Riftbound card numbers now come mostly from Regionals and Chinese events (which publish lists but no match results). One Piece uses Limitless online events with 24 or more players. Data refreshes daily.</p>
+    <p>The <b>Since update</b> time period shows only results since a format's last ban list or points list change (for Standard and Pokémon, the last new set if that was later), and compares them with the same length of time before it. Hover it to see which update it uses.</p>
     <p>Matchups only come from rounds where both players' decklists are public, mostly paper events and Challenge top 8s. The proven-players filter doesn't apply to matchups.</p>
   </section>
 </div>
@@ -787,7 +789,7 @@ FORMATS.yge.cfg={...GCFG.ygo,events:[["all","All",1]],source:"Format Library top
 /* Time buckets: a week for most formats, 30 days for small ones like Edison. */
 let BUCKET=7;
 const UN=()=>BUCKET===7?"week":"month",UNC=()=>BUCKET===7?"Week":"Month",UNS=n=>`${n} ${UN()}${n===1?"":"s"}`;
-const winLabel=v=>BUCKET===7?`${v} wks`:v===12?"1 year":v===24?"2 years":`${v} mos`;
+const winLabel=v=>v==="u"?"Since update":BUCKET===7?`${v} wks`:v===12?"1 year":v===24?"2 years":`${v} mos`;
 const SB={
  energy:[["Wear // Tear",62,1.4],["High Noon",56,1.3],["Obsidian Charmaw",48,1.6],["Surgical Extraction",44,1.5],["Blood Moon",40,1.5],["Anger of the Gods",30,1.6]],
  storm:[["Wear // Tear",58,1.3],["Blood Moon",52,2],["Engineered Explosives",40,1.2],["Surgical Extraction",36,1.2],["Anger of the Gods",28,1.5]],
@@ -901,8 +903,8 @@ function purposeStats(r){
 }
 
 function compute(o={}){
-  const st0={...state,...o};setEnd(st0.format);if(isReal(st0.format))return computeReal(o);
-  const st={...st0,window:Math.min(st0.window,12)};
+  const st0={...state,...o};setEnd(st0.format,st0.window);if(isReal(st0.format))return computeReal(o);
+  const st={...st0,window:st0.window==="u"?4:Math.min(st0.window,12)};
   const fk=st.format,F=FORMATS[fk],A=F.arch,N=st.window,ev=st.events;
   const evScale=EVENTS.find(e=>e[0]===ev)[2];
   const evMod=A.map(a=>(ev==="all"?1:1+noise(fk+a.id+ev)*.22)*(st.proven?clamp(1+noise(fk+a.id+"pro")*.3,.6,1.4):1));
@@ -957,7 +959,9 @@ function renderControls(){
   document.querySelectorAll("[data-src]").forEach((b,i)=>{b.hidden=i>=cfg.pro.length;if(i<cfg.pro.length)b.textContent=cfg.pro[i]});
   $("#cards-nl").hidden=!cfg.res;$("#cards-nl").lastChild.textContent=`Hide ${cfg.resLabel}`;
   $("#board").hidden=!cfg.side;
-  $("#f-window").innerHTML=WINDOWS.map(([v])=>`<button data-w="${v}" aria-pressed="${v===state.window}">${winLabel(v)}</button>`).join("");
+  const upd=fmtUpdate(state.format);if(state.window==="u"&&!upd&&isReal(state.format))state.window=4;
+  $("#f-window").innerHTML=WINDOWS.map(([v])=>`<button data-w="${v}" aria-pressed="${v===state.window}">${winLabel(v)}</button>`).join("")
+    +(upd?`<button data-w="u" aria-pressed="${state.window==="u"}" title="Only results since the ${esc(upd.label)} (${fmtDate(new Date(upd.day*DAY))}, ${upd.date.slice(0,4)})${upd.detail?": "+esc(upd.detail):""}">${winLabel("u")}</button>`:"");
   $("#f-events").innerHTML=cfg.events.map(([v,l])=>`<button data-e="${v}" aria-pressed="${v===state.events}">${l}</button>`).join("");
   $("#f-top").setAttribute("aria-pressed",state.top);$("#f-pro").setAttribute("aria-pressed",state.proven);
   $("#f-prosrc").hidden=!state.proven;
@@ -968,10 +972,11 @@ function renderControls(){
 }
 
 function renderSummary(r){
-  const start=weekDate(24-r.N),end=new Date(END.getTime()+(BUCKET-1)*864e5);
-  const thin=r.real&&r.decks<(BUCKET===7?1000:150)?`<span class="thin" title="Few results in this window, so shares can swing a lot">⚠ Small sample: ${nf(r.decks)} decks. Try a longer window.</span>`:"";
+  const dEnd=new Date(((REAL&&(REAL.dataEnd||REAL.endDay))||0)*DAY),start=weekDate(24-r.N),end=r.real?new Date(Math.min(END.getTime()+(BUCKET-1)*864e5,dEnd.getTime())):new Date(END.getTime()+(BUCKET-1)*864e5);
+  const un=r.real&&REAL.update&&state.window==="u"?`<span class="updnote" title="${esc(REAL.update.detail||"")}">Since the <b>${esc(REAL.update.label)}</b></span>`:"";
+  const thin=r.real&&r.decks<(BUCKET===7?1000:150)?`<span class="thin" title="Few results in this window, so shares can swing a lot">⚠ Small sample: ${nf(r.decks)} decks. ${state.window==="u"?"Only this many results since the update so far.":"Try a longer window."}</span>`:"";
   const ri=r.real&&REAL&&REAL.rotation,rd=ri&&new Date(ri.date+"T00:00:00Z"),rnote=ri&&rd>new Date(END.getTime()+7*DAY)?`<span class="rotnote" title="${esc(ri.label)}">↻ ${ri.confirmed?"Rotation "+fmtDate(rd)+", "+ri.date.slice(0,4):"Rotation expected around "+rd.toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"})}. Cards leaving are marked.</span>`:"";
-  $("#summary").innerHTML=thin+rnote+`<span><b>${r.F.label}</b> · ${fmtDate(start)}${start.getUTCFullYear()!==end.getUTCFullYear()?", "+start.getUTCFullYear():""} – ${fmtDate(end)}, ${end.getUTCFullYear()}</span><span><b>${nf(r.decks)}</b> ${state.top?"top-finishing decklists":"decklists"}</span>${r.proven?`<span>from <b>${nf(r.players)}</b> proven players (${proText()} in the last 2 months)</span>`:""}${r.noWR?"":`<span><b>${nf(r.totalMatches)}</b> matches</span>`}<span>${r.real?`Real results through ${fmtDate(end)}, ${end.getUTCFullYear()}`:"Updated Nov 28, 2026"}</span>`;
+  $("#summary").innerHTML=thin+rnote+un+`<span><b>${r.F.label}</b> · ${fmtDate(start)}${start.getUTCFullYear()!==end.getUTCFullYear()?", "+start.getUTCFullYear():""} – ${fmtDate(end)}, ${end.getUTCFullYear()}</span><span><b>${nf(r.decks)}</b> ${state.top?"top-finishing decklists":"decklists"}</span>${r.proven?`<span>from <b>${nf(r.players)}</b> proven players (${proText()} in the last 2 months)</span>`:""}${r.noWR?"":`<span><b>${nf(r.totalMatches)}</b> matches</span>`}<span>${r.real?`Real results through ${fmtDate(dEnd)}, ${dEnd.getUTCFullYear()}`:"Updated Nov 28, 2026"}</span>`;
 }
 
 function sparkSvg(vals,color){
@@ -1107,10 +1112,27 @@ function prepReal(d,bk=7){
   return d;
 }
 const isReal=fk=>!!REALS[fk];
-function setEnd(fk){REAL=REALS[fk]||null;BUCKET=(FORMATS[fk]&&FORMATS[fk].bucket)||7;END=isReal(fk)?new Date((REAL.endDay-BUCKET+1)*DAY):new Date(Date.UTC(2026,10,22))}
+function setEnd(fk,win){REAL=(win==="u"&&isReal(fk)&&fmtUpdate(fk))?sinceReal(fk):(REALS[fk]||null);BUCKET=(FORMATS[fk]&&FORMATS[fk].bucket)||7;END=isReal(fk)?new Date((REAL.endDay-BUCKET+1)*DAY):new Date(Date.UTC(2026,10,22))}
+/* "Since update": the newest ban, points or set change for a format (data/format_updates.json), and a copy of
+   the format's data re-bucketed so the first bucket starts exactly on that day. */
+let UPDATES=null;
+async function loadUpdates(){try{const res=await fetch("data/format_updates.json");if(res.ok)UPDATES=await res.json()}catch(e){console.warn("Format updates unavailable",e)}}
+const dayOf=s=>Math.round(Date.parse(s+"T00:00:00Z")/DAY);
+function fmtUpdate(fk){const D=REALS[fk],list=UPDATES&&Array.isArray(UPDATES[fk])?UPDATES[fk]:null;if(!D||!list)return null;
+  const u=list.filter(x=>dayOf(x.date)<=D.endDay).sort((a,b)=>a.date<b.date?1:-1)[0];if(!u)return null;
+  const day=dayOf(u.date),B=FORMATS[fk].bucket||7;return{...u,day,N:Math.min(24,Math.max(1,Math.ceil((D.endDay-day+1)/B)))}}
+function sinceReal(fk){const D=REALS[fk],u=fmtUpdate(fk);if(D._since&&D._since.key===u.date)return D._since.d;
+  const B=FORMATS[fk].bucket||7,end=u.day-1+u.N*B,wk=day=>23-Math.floor((end-day)/B),d=Object.create(D);
+  d.endDay=end;d.dataEnd=D.endDay;d.update=u;
+  d.dk=D.dk.map(k=>({...k,wk:wk(k.day)})).filter(k=>k.wk>=0);
+  d.mt=D.mt.map(m=>({...m,wk:wk(D.ev[m.e].day)})).filter(m=>m.wk>=0);
+  d.evSize=new Array(D.ev.length).fill(0);d.dk.forEach(k=>d.evSize[k.e]++);
+  d.firstWk=new Array(D.cards.length).fill(99);d.firstDay=new Array(D.cards.length).fill(0);
+  d.dk.forEach(k=>{for(const [c] of k.main.concat(k.side)){if(k.wk<d.firstWk[c]||(k.wk===d.firstWk[c]&&k.day<d.firstDay[c])){d.firstWk[c]=k.wk;d.firstDay[c]=k.day}}});
+  D._since={key:u.date,d};return d}
 
 function computeReal(o={}){
-  const st={...state,...o},D=REAL,N=st.window,ev=st.events,A=D.archs.length;
+  const st={...state,...o},D=REAL,N=st.window==="u"?((D.update||{}).N||4):st.window,ev=st.events,A=D.archs.length;
   const typeOk=t=>ev==="all"||(ev==="leagues"&&t==="league")||(ev==="challenges"&&t==="challenge")||(ev==="paper"&&t==="paper");
   let proven=null;
   if(st.proven){proven=new Set();D.dk.forEach(k=>{if(k.wk>=16&&k.top&&((st.proSrc.league&&k.type==="league")||(st.proSrc.challenge&&k.type==="challenge")||(st.proSrc.paper&&k.type==="paper")))proven.add(k.p)})}
@@ -1811,6 +1833,9 @@ function render(){
     $("#nodata").innerHTML=st==="loading"?`<p>Loading ${lab} results…</p>`:`<p>${lab} results didn't load. Reload the page to try again.</p>`;return}
   if(state.view==="dotw"){renderDotw();return}
   R=compute();R.rows.forEach(a=>a.price=archPrice(a));
+  if(!R.rows.length){VIEWS.forEach(v=>$("#v-"+v).hidden=true);renderSummary(R);$("#nodata").hidden=false;
+    const u=state.window==="u"&&REAL&&REAL.update;
+    $("#nodata").innerHTML=`<p>${u?`No ${esc(FORMATS[state.format].label)} results have been published since the ${esc(u.label)} (${fmtDate(new Date(u.day*DAY))}) yet.`:"No results in this time period."} Pick a longer time period to see earlier results.</p>`;return}
   if(!R.rows.some(a=>a.id===state.sel))state.sel=[...R.rows].sort((a,b)=>b.share-a.share)[0].id;
   renderSummary(R);
   if(state.view==="meta"){renderTable(R);renderDrill(R);renderTrend(R);renderMatrix(R)}
@@ -1855,7 +1880,7 @@ document.addEventListener("click",e=>{
   else if(t.id==="copy-list-legacy"){const msg=$("#copy-msg");const done=()=>{msg.textContent="Copied. Paste it into MTGO, Arena or a deck builder."};const fail=()=>{const ta=$("#list-text");ta.hidden=false;ta.select();msg.textContent="Couldn't copy automatically. The list is selected below: press Ctrl+C or ⌘C."};try{navigator.clipboard.writeText(LIST_TEXT).then(done,fail)}catch(_){fail()}}
   else if(t.dataset.b){state.board=t.dataset.b;state.card=null;renderCards(R)}
   else if(t.dataset.card){state.card=t.dataset.card;renderCardTable(R);renderCardDetail(R);if(narrow())$("#card-detail").scrollIntoView({behavior:smooth(),block:"start"})}
-  else if(t.dataset.w){state.window=+t.dataset.w;render()}
+  else if(t.dataset.w){state.window=t.dataset.w==="u"?"u":+t.dataset.w;render()}
   else if(t.dataset.e){state.events=t.dataset.e;render()}
   else if(t.id==="dk-sb"){state.dkSb=!state.dkSb;renderDecks(R)}
   else if(t.id==="dk-nl"){state.dkNoLands=!state.dkNoLands;renderDecks(R)}
@@ -1895,6 +1920,7 @@ let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(sta
 render();
 loadPlans().then(()=>{if(state.view==="decks"&&R!==undefined)render()});
 loadPrices().then(()=>{if(PRICES&&R!==undefined)render()});
+loadUpdates().then(()=>{if(R!==undefined)render()});
 loadGuides().then(()=>{if(state.view==="decks"&&R!==undefined)render()});
 loadCardImages().then(()=>{if(["decks","dotw"].includes(state.view)&&R!==undefined)render()});
 (async()=>{const order=[state.format,...["modern","pioneer","pauper","standard","ptcg","ygo","ygg","yge","rb","op"].filter(f=>f!==state.format)];
