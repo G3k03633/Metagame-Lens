@@ -425,6 +425,9 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 .hcard .ctile{width:132px;height:184px}
 .hcard.drawn .ctile{box-shadow:0 0 0 3px var(--accent)}
 .hcard .turn{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-size:10px;font-weight:600;background:var(--accent);color:var(--surface);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.dlbtn,.dlnote{display:none}.can-dl .dlbtn{display:inline-flex}.can-dl .dlnote{display:inline}.can-dl .nodl{display:none}
+.expbtns{display:inline-flex;gap:6px;flex-shrink:0}
+.nowr .c-wr,.nowr .c-matches,.noconv .c-conv{display:none}
 .exports{display:flex;flex-direction:column;gap:12px;padding:0 16px 16px}
 .exp{display:flex;flex-direction:column;gap:6px}
 .exphead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
@@ -680,7 +683,7 @@ svg text{font-family:var(--font-mono);font-size:11px;fill:var(--ink-2)}
 
   <section class="notes">
     <h2>About this prototype</h2>
-    <p>Magic uses MTGO Challenges and 5-0 league lists plus paper events, collected by the community MTGODecklistCache project (Jiliac's fork), with archetypes from MTGOFormatData and card details from Scryfall. Pokémon uses Limitless online events with 64 or more players, with Limitless' own deck labels and card details from the Pokémon TCG API. Yu-Gi-Oh! uses the curated top-cut decklists on YGOPRODeck, for both the Advanced (TCG) format and Genesys, where Genesys card points also come from YGOPRODeck. Yu-Gi-Oh! Edison uses the community event top cuts collected by Format Library, with the March 2010 ban list from Format Library; card text comes from YGOPRODeck and is the modern wording. Riftbound uses BoundRift's public data from UVS, Riot and Chinese events with 32 or more players, with card details and text from Riot's card gallery and Riftcodex. Since mid-October Riot's store events publish no decklists, so Riftbound card numbers now come mostly from Regionals and Chinese events (which publish lists but no match results). One Piece uses Limitless online events with 24 or more players. Data refreshes daily.</p>
+    <p>Magic uses MTGO Challenges and 5-0 league lists plus paper events, collected by the community MTGODecklistCache project (Jiliac's fork), with archetypes from MTGOFormatData and card details from Scryfall. Pokémon uses Limitless online events with 64 or more players, with Limitless' own deck labels and card details from the Pokémon TCG API. Yu-Gi-Oh! uses the curated top-cut decklists on YGOPRODeck, for both the Advanced (TCG) format and Genesys, where Genesys card points also come from YGOPRODeck. Casual Genesys uses decks people uploaded to YGOPRODeck in the last 11 months, dated by upload and named by the archetypes most of their cards belong to; uploads that break deck size rules or count over 150 points by today's points are left out. Yu-Gi-Oh! Edison uses the community event top cuts collected by Format Library, with the March 2010 ban list from Format Library; card text comes from YGOPRODeck and is the modern wording. Riftbound uses BoundRift's public data from UVS, Riot and Chinese events with 32 or more players, with card details and text from Riot's card gallery and Riftcodex. Since mid-October Riot's store events publish no decklists, so Riftbound card numbers now come mostly from Regionals and Chinese events (which publish lists but no match results). One Piece uses Limitless online events with 24 or more players. Data refreshes daily.</p>
     <p>The <b>Since update</b> time period shows only results since a format's last ban list or points list change (for Standard and Pokémon, the last new set if that was later), and compares them with the same length of time before it. Hover it to see which update it uses.</p>
     <p>Matchups only come from rounds where both players' decklists are public, mostly paper events and Challenge top 8s. The proven-players filter doesn't apply to matchups.</p>
   </section>
@@ -768,10 +771,11 @@ FORMATS.pioneer={label:"Pioneer",decks:0,arch:[]};
 FORMATS.ptcg={label:"Pokémon",game:"ptcg",decks:0,arch:[]};
 FORMATS.ygo={label:"Yu-Gi-Oh! TCG",short:"Advanced",tip:"The standard TCG format, with the Forbidden & Limited list",game:"ygo",decks:0,arch:[]};
 FORMATS.ygg={label:"Yu-Gi-Oh! Genesys",short:"Genesys",tip:"Genesys: any legal cards, but the deck can hold at most 100 points",game:"ygo",decks:0,arch:[]};
+FORMATS.ygc={label:"Yu-Gi-Oh! Genesys (casual)",short:"Genesys casual",tip:"Casual Genesys: decks people uploaded to YGOPRODeck, not tournament results. Shows what people are building and brewing, named by the archetypes in each deck",game:"ygo",decks:0,arch:[]};
 FORMATS.yge={label:"Yu-Gi-Oh! Edison",short:"Edison",tip:"Edison: a retro format with the cards and March 2010 ban list from the April 2010 Shonen Jump Championship. Few events, so time periods are in months",game:"ygo",bucket:30,decks:0,arch:[]};
 FORMATS.rb={label:"Riftbound",game:"rb",decks:0,arch:[]};
 FORMATS.op={label:"One Piece",game:"op",decks:0,arch:[]};
-const GAMES={mtg:{label:"Magic",formats:["modern","pioneer","pauper","standard"]},ptcg:{label:"Pokémon",formats:["ptcg"]},ygo:{label:"Yu-Gi-Oh!",formats:["ygo","ygg","yge"]},rb:{label:"Riftbound",formats:["rb"]},op:{label:"One Piece",formats:["op"]}};
+const GAMES={mtg:{label:"Magic",formats:["modern","pioneer","pauper","standard"]},ptcg:{label:"Pokémon",formats:["ptcg"]},ygo:{label:"Yu-Gi-Oh!",formats:["ygo","ygg","ygc","yge"]},rb:{label:"Riftbound",formats:["rb"]},op:{label:"One Piece",formats:["op"]}};
 const GCFG={
   mtg:{events:EVENTS,res:"Lands",resName:"Land",resLabel:"lands",side:15,sideName:"Sideboard",cap:4,hand:7,mull:"london",img:"",source:"MTGO + paper",
     groups:["Creatures","Planeswalkers","Battles","Instants","Sorceries","Artifacts","Enchantments","Lands","Other"],pro:["5-0 league","Challenge Top 8","Paper Top 8"]},
@@ -785,6 +789,7 @@ const GCFG={
     groups:["Leader","Characters","Events","Stages","Other"],pro:["Top 8 at 24–63 players","Top 8 at 64+ players"],partialLists:true,draw:["Characters","Events","Stages","Other"],nameCap:true}};
 const gameOf=fk=>(FORMATS[fk]&&FORMATS[fk].game)||"mtg";
 const G=()=>FORMATS[state.format].cfg||GCFG[gameOf(state.format)];
+FORMATS.ygc.cfg={...GCFG.ygo,events:[["all","All",1]],source:"YGOPRODeck casual uploads",casual:true};
 FORMATS.yge.cfg={...GCFG.ygo,events:[["all","All",1]],source:"Format Library top cuts"};
 /* Time buckets: a week for most formats, 30 days for small ones like Edison. */
 let BUCKET=7;
@@ -964,11 +969,13 @@ function renderControls(){
     +(upd?`<button data-w="u" aria-pressed="${state.window==="u"}" title="Only results since the ${esc(upd.label)} (${fmtDate(new Date(upd.day*DAY))}, ${upd.date.slice(0,4)})${upd.detail?": "+esc(upd.detail):""}">${winLabel("u")}</button>`:"");
   $("#f-events").innerHTML=cfg.events.map(([v,l])=>`<button data-e="${v}" aria-pressed="${v===state.events}">${l}</button>`).join("");
   $("#f-top").setAttribute("aria-pressed",state.top);$("#f-pro").setAttribute("aria-pressed",state.proven);
-  $("#f-prosrc").hidden=!state.proven;
+  $("#f-top").hidden=$("#f-pro").hidden=!!cfg.casual;if(cfg.casual)state.top=state.proven=false;
+  $("#f-prosrc").hidden=!state.proven||!!cfg.casual;
   document.querySelectorAll("[data-src]").forEach(b=>b.setAttribute("aria-pressed",state.proSrc[b.dataset.src]));
   $("#fsum").textContent=[winLabel(state.window),(cfg.events.find(e=>e[0]===state.events)||cfg.events[0])[1],state.top&&"Top finishes",state.proven&&"Proven players"].filter(Boolean).join(" · ");
   $("#filters-open").hidden=state.view==="dotw";
-  $("#msort").value=state.sort.key;
+  {const noWR=!!cfg.noWR,opts=[["share","Share"],...(noWR?[]:[["wr","Win rate"]]),["delta","Change"],...(PRICES?[["price","Deck price"]]:[]),...(noWR?[]:[["matches","Matches"]]),...(cfg.casual?[]:[["conv","Top 8 conv."]]),["name","Name"]];
+   $("#msort").innerHTML=opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");$("#msort").value=opts.some(o=>o[0]===state.sort.key)?state.sort.key:"share";}
 }
 
 function renderSummary(r){
@@ -997,23 +1004,25 @@ function renderTable(r){
   $("#field-more").innerHTML=r.real?moreBtn(r):"";
   $("#mxsec").hidden=!!r.noWR;
   $("#field-note").textContent=r.noWR?"Only top-cut decklists are published for Yu-Gi-Oh!, without match records, so share is the share of top cuts and there are no win rates or matchups. Top 8 conversion compares Top 8 share with top-cut share.":r.real&&r.fk==="op"?"Win rate is each leader's match record across Limitless events with 24+ players, mirrors included. Every player's record is published, but most events don't publish full decklists, so card stats and average lists use the lists that are public.":r.real&&r.fk==="rb"?"Win rate is each legend's match record across BoundRift events with 32+ players, mirrors included, from every player whose legend is known. Matchups exclude mirrors. Only some players publish decklists, so card stats and average lists use those lists alone.":r.real&&r.fk==="ptcg"?"Win rate is each archetype's match record across Limitless events with 64+ players, mirrors included. Every player's record is published, so these are true win rates. The bar shows a 95% interval.":r.real?"Win rate compares each archetype's match record in Challenges and paper events with the average published deck, centred on 50%. MTGO only publishes the top 32 of each Challenge, so raw records run high; leagues only publish 5-0s and are left out. Mirrors are included. The bar shows a 95% interval; points are blue or red only when it clears 50%.":"Win rate excludes mirrors and always counts every match in the selected events, so the top-finishes filter doesn't inflate it. The bar shows a 95% interval; points are blue or red only when the interval clears 50%.";
-  const {key,dir}=state.sort;
+  const casual=!!G().casual,gone=k=>(r.noWR&&(k==="wr"||k==="matches"))||(casual&&k==="conv")||(k==="price"&&!PRICES);
+  const {key,dir}=gone(state.sort.key)?{key:"share",dir:-1}:state.sort;
+  $("#meta").classList.toggle("nowr",!!r.noWR);$("#meta").classList.toggle("noconv",casual);
   const rows=[...r.rows].sort((a,b)=>key==="name"?dir*a.name.localeCompare(b.name):dir*(a[key]-b[key]));
   const maxShare=Math.max(...r.rows.map(x=>x.share));
   const th=(k,l,cls="")=>`<th class="${cls}"><button data-sort="${k}" data-active="${key===k}" aria-label="Sort by ${l}" title="${COL_TIPS[l]||""}">${l}${key===k?(dir<0?" ↓":" ↑"):""}</button></th>`;
   const dl=d=>Math.abs(d)<.3?`<span class="delta">0.0</span>`:`<span class="delta ${d>0?"up":"down"}">${(d>0?"+":"")+d.toFixed(1)}</span>`;
-  $("#meta").innerHTML=`<thead><tr>${th("name","Deck")}${th("share","Play rate")}${th("delta","Change","r c-delta")}<th class="c-trend" title="${COL_TIPS.Trend}">Trend</th>${th("wr","Win rate","r")}${PRICES?th("price","Deck price","r c-price"):""}${th("matches","Matches","r c-matches")}${th("conv","Top 8 rate","r c-conv")}</tr></thead><tbody>`+
+  $("#meta").innerHTML=`<thead><tr>${th("name","Deck")}${th("share","Play rate")}${th("delta","Change","r c-delta")}<th class="c-trend" title="${COL_TIPS.Trend}">Trend</th>${th("wr","Win rate","r c-wr")}${PRICES?th("price","Deck price","r c-price"):""}${th("matches","Matches","r c-matches")}${th("conv","Top 8 rate","r c-conv")}</tr></thead><tbody>`+
   rows.map(a=>`<tr data-id="${a.id}" tabindex="0" aria-selected="${a.id===state.sel}">
     <td><div class="archcell">${pips(a.c)}<span class="aname">${DL(a)}</span></div></td>
     <td><div class="sharecell"><span class="num">${pct(a.share)}</span><span class="sbar"><i style="width:${a.share/maxShare*100}%;background:${sc(a.i)}"></i></span></div></td>
     <td class="r num c-delta">${r.noPrev?'<span class="muted">–</span>':dl(a.delta)}</td>
     <td class="c-trend">${sparkSvg(a.spark,sc(a.i))}</td>
-    <td class="r">${r.noWR?'<span class="muted">–</span>':`<div class="wrcell"><span class="num">${pct(a.wr*100)}</span>${ciSvg(a.wr,a.ci)}</div>`}</td>
+    <td class="r c-wr">${r.noWR?'<span class="muted">–</span>':`<div class="wrcell"><span class="num">${pct(a.wr*100)}</span>${ciSvg(a.wr,a.ci)}</div>`}</td>
     ${PRICES?`<td class="r num c-price">${money(a.price)}</td>`:""}
     <td class="r num c-matches">${r.noWR?'<span class="muted">–</span>':nf(a.matches)}</td>
     <td class="r num c-conv" title="Share among top finishes ÷ share of the whole field">${a.conv.toFixed(2)}×</td>
   </tr>`).join("")+
-  `<tr class="other"><td><div class="archcell"><span class="pips"><span class="pip" style="background:var(--s0)"></span></span>Other (${r.otherCount??(r.F.label==="Standard"?21:34)} archetypes)</div></td><td><div class="sharecell"><span class="num">${pct(r.other.share)}</span><span class="sbar"><i style="width:${r.other.share/maxShare*100}%;background:var(--s0)"></i></span></div></td><td class="r num c-delta">${dl(r.other.share-r.other.prev)}</td><td class="c-trend"></td><td class="r muted">–</td>${PRICES?'<td class="c-price"></td>':""}<td class="r c-matches muted">–</td><td class="r c-conv muted">–</td></tr></tbody>`;
+  `<tr class="other"><td><div class="archcell"><span class="pips"><span class="pip" style="background:var(--s0)"></span></span>Other (${r.otherCount??(r.F.label==="Standard"?21:34)} archetypes)</div></td><td><div class="sharecell"><span class="num">${pct(r.other.share)}</span><span class="sbar"><i style="width:${r.other.share/maxShare*100}%;background:var(--s0)"></i></span></div></td><td class="r num c-delta">${dl(r.other.share-r.other.prev)}</td><td class="c-trend"></td><td class="r c-wr muted">–</td>${PRICES?'<td class="c-price"></td>':""}<td class="r c-matches muted">–</td><td class="r c-conv muted">–</td></tr></tbody>`;
 }
 
 function renderDrill(r){
@@ -1079,7 +1088,7 @@ function renderMatrix(r){
 
 /* ---------- real data (Modern) ---------- */
 let REAL=null,REAL_STATUS="loading";
-const REALS={},REAL_ST={modern:"loading",pioneer:"loading",pauper:"loading",standard:"loading",ptcg:"loading",ygo:"loading",ygg:"loading",yge:"loading",rb:"loading",op:"loading"};
+const REALS={},REAL_ST={modern:"loading",pioneer:"loading",pauper:"loading",standard:"loading",ptcg:"loading",ygo:"loading",ygg:"loading",ygc:"loading",yge:"loading",rb:"loading",op:"loading"};
 const TYPE_NAMES=["league","challenge","paper","mtgo-other"];
 const DAY=864e5;
 async function loadReal(fk){
@@ -1118,7 +1127,7 @@ function setEnd(fk,win){REAL=(win==="u"&&isReal(fk)&&fmtUpdate(fk))?sinceReal(fk
 let UPDATES=null;
 async function loadUpdates(){try{const res=await fetch("data/format_updates.json");if(res.ok)UPDATES=await res.json()}catch(e){console.warn("Format updates unavailable",e)}}
 const dayOf=s=>Math.round(Date.parse(s+"T00:00:00Z")/DAY);
-function fmtUpdate(fk){const D=REALS[fk],list=UPDATES&&Array.isArray(UPDATES[fk])?UPDATES[fk]:null;if(!D||!list)return null;
+function fmtUpdate(fk){const D=REALS[fk],uk=fk==="ygc"?"ygg":fk,list=UPDATES&&Array.isArray(UPDATES[uk])?UPDATES[uk]:null;if(!D||!list)return null;
   const u=list.filter(x=>dayOf(x.date)<=D.endDay).sort((a,b)=>a.date<b.date?1:-1)[0];if(!u)return null;
   const day=dayOf(u.date),B=FORMATS[fk].bucket||7;return{...u,day,N:Math.min(24,Math.max(1,Math.ceil((D.endDay-day+1)/B)))}}
 function sinceReal(fk){const D=REALS[fk],u=fmtUpdate(fk);if(D._since&&D._since.key===u.date)return D._since.d;
@@ -1221,7 +1230,7 @@ function realLists(r,a,avgM,avgS){
     [[main,avgM,"main"],[sb,avgS,"sb"]].forEach(([m,av,b])=>new Set([...m.keys(),...av.keys()]).forEach(n=>{const d=(m.get(n)||0)-(av.get(n)||0);if(d){dist+=Math.abs(d);diffs.push({n,d,b,off:off.has(n)})}}));
     dist=Math.round(dist/2);diffs.sort((x,y)=>(y.off-x.off)||Math.abs(y.d)-Math.abs(x.d));
     const ev=D.ev[k.e];
-    return{key:"d"+k.idx,score:(k.top?100:0)+k.w-k.l,event:`${ev.name.replace(/ - Round.*$/,"")} · ${k.res||"—"}`,player:D.players[k.p],date:new Date(k.day*DAY),main,sb,diffs,dist,tier:SPICE_TIERS.findIndex(t=>dist<=t[1]),off};
+    return{key:"d"+k.idx,score:finishScore(k,D),event:`${ev.name.replace(/ - Round.*$/,"")}${k.res?" · "+k.res:""}`,player:D.players[k.p],date:new Date(k.day*DAY),main,sb,diffs,dist,tier:SPICE_TIERS.findIndex(t=>dist<=t[1]),off};
   });
 }
 function realRogue(r){
@@ -1284,14 +1293,15 @@ function renderCards(r){
   $("#purpose").innerHTML=ps.map(t=>`<div class="prow"><span class="pname">${t.tag}</span><span class="pval">${pct(t.pct)}${dlt(t.delta)}</span><span class="ptrack"><i style="width:${t.pct}%"></i></span><span class="pcards">${t.top.join(", ")}</span></div>`).join("");
 }
 function renderCardTable(r){
-  const q=state.q.trim().toLowerCase(),sb=state.board==="sb",{key,dir}=state.csort;
+  const q=state.q.trim().toLowerCase(),sb=state.board==="sb",{key,dir}=(r.noWR&&state.csort.key==="wr")||(state.csort.key==="price"&&!PRICES)?{key:"pct",dir:-1}:state.csort;
+  $("#cards-table").classList.toggle("nowr",!!r.noWR);
   const val=c=>key==="wr"?(c.n>=100?c.wr:-1):c[key];
   $("#cards-nl").setAttribute("aria-pressed",state.cardsNoLands);$("#ne-cards").innerHTML=neSeg();
   const list=CS.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!state.cardsNoLands||!isRes(c.name))&&neOk(c.name)).sort((a,b)=>dir*(val(a)-val(b))).slice(0,40);
   const max=Math.max(...CS.map(c=>c.pct));
   const th=(k,l,cls="")=>`<th class="${cls}"><button data-csort="${k}" data-active="${key===k}" aria-label="Sort by ${l}" title="${COL_TIPS[l]||""}">${l}${key===k?(dir<0?" ↓":" ↑"):""}</button></th>`;
-  $("#cards-table").innerHTML=`<thead><tr><th class="rank">#</th><th>Card</th>${th("pct","Decks")}${th("avg","Avg copies","r c-avg")}${PRICES?th("price","Price","r c-price"):""}${th("delta","Change","r c-delta")}${th("wr","Win rate","r")}<th class="c-trend" title="Play rate over the last ${UNS(12)}">Trend</th>${sb?'<th class="c-tag">Purpose</th>':""}</tr></thead><tbody>`+
-    (list.length?list.map(c=>`<tr data-card="${esc(c.name)}" tabindex="0" aria-selected="${c.name===state.card}"><td class="rank num">${CS.indexOf(c)+1}</td><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${ZOOM(c.name)}${banTag(c.name)}${rotTag(c.name)}${ptsTag(c.name)}</td><td><div class="decks"><span class="num">${pct(c.pct)}</span>${segbar(c,max)}</div></td><td class="r num c-avg">${c.avg.toFixed(1)}</td>${PRICES?`<td class="r num c-price">${money(c.price)}</td>`:""}<td class="r num c-delta">${r.noPrev?'<span class="muted">–</span>':dlt(c.delta)}</td><td class="r"><div class="wrcell"><span class="num">${c.n>=100?pct(c.wr*100):'<span class="muted">–</span>'}</span><span class="c-ci">${c.n>=100?ciSvg(c.wr,c.ci):""}</span></div></td><td class="c-trend">${sparkSvg(c.spark,"var(--ink-2)")}</td>${sb?`<td class="c-tag"><span class="tag">${c.tag}</span></td>`:""}</tr>`).join("")
+  $("#cards-table").innerHTML=`<thead><tr><th class="rank">#</th><th>Card</th>${th("pct","Decks")}${th("avg","Avg copies","r c-avg")}${PRICES?th("price","Price","r c-price"):""}${th("delta","Change","r c-delta")}${th("wr","Win rate","r c-wr")}<th class="c-trend" title="Play rate over the last ${UNS(12)}">Trend</th>${sb?'<th class="c-tag">Purpose</th>':""}</tr></thead><tbody>`+
+    (list.length?list.map(c=>`<tr data-card="${esc(c.name)}" tabindex="0" aria-selected="${c.name===state.card}"><td class="rank num">${CS.indexOf(c)+1}</td><td><span class="aname" data-prev="${esc(c.name)}">${esc(c.name)}</span>${ZOOM(c.name)}${banTag(c.name)}${rotTag(c.name)}${ptsTag(c.name)}</td><td><div class="decks"><span class="num">${pct(c.pct)}</span>${segbar(c,max)}</div></td><td class="r num c-avg">${c.avg.toFixed(1)}</td>${PRICES?`<td class="r num c-price">${money(c.price)}</td>`:""}<td class="r num c-delta">${r.noPrev?'<span class="muted">–</span>':dlt(c.delta)}</td><td class="r c-wr"><div class="wrcell"><span class="num">${c.n>=100?pct(c.wr*100):'<span class="muted">–</span>'}</span><span class="c-ci">${c.n>=100?ciSvg(c.wr,c.ci):""}</span></div></td><td class="c-trend">${sparkSvg(c.spark,"var(--ink-2)")}</td>${sb?`<td class="c-tag"><span class="tag">${c.tag}</span></td>`:""}</tr>`).join("")
     :`<tr><td colspan="8" class="muted">No cards match “${esc(state.q)}”. Try part of the name.</td></tr>`)+"</tbody>";
 }
 function renderCardDetail(r){
@@ -1492,7 +1502,7 @@ function renderDecks(r){
   const pctOf=n=>{const e=[...mainE,...sbE].find(e=>e[0]===n);return e?e[1]:0};
   if(state.deckList!=="avg"&&!lists.some(L=>L.key===state.deckList))state.deckList="avg";
   DECK={r,a,avgM,avgS,lists,pctOf};
-  const cards=r.real?realDeckCards(r,a):deckCards(r,a),{key,dir}=state.dsort;
+  const cards=r.real?realDeckCards(r,a):deckCards(r,a),{key,dir}=r.noWR&&["wrW","wrWo","diff"].includes(state.dsort.key)?{key:"pNow",dir:-1}:state.dsort;
   const rank=c=>key==="name"||r.noWR?0:(c.every||c.small)?1:0;
   const shownCards=cards.filter(c=>(!state.dkSb||c.board==="sb")&&(!state.dkNoLands||(c.board!=="land"&&!isRes(c.name)))&&neOk(c.name));
   const sorted=[...shownCards].sort((x,y)=>key==="name"?dir*x.name.localeCompare(y.name):(rank(x)-rank(y))||dir*(x[key]-y[key]));
@@ -1596,7 +1606,7 @@ async function loadGuides(){try{const res=await fetch("data/guides.json");if(res
 function topPlayer(r,a){if(!r.real||!r.winDecks)return null;const c=new Map();r.winDecks.forEach(k=>{if(k.a===a.i&&k.top){const e=c.get(k.p)||[0,0];e[0]++;e[1]+=k.w-k.l;c.set(k.p,e)}});
   let best=null;c.forEach((e,p)=>{if(!best||e[0]>best[1][0]||(e[0]===best[1][0]&&e[1]>best[1][1]))best=[p,e]});return best?{name:REAL.players[best[0]],tops:best[1][0]}:null}
 function topPlayerHtml(r,a){const t=topPlayer(r,a);return t?`<span title="Player with the most top finishes on this deck in the chosen window">Top player <b class="tp">${esc(t.name)}</b> · ${t.tops} top finish${t.tops===1?"":"es"}</span>`:""}
-const GUIDE_WORDS={modern:"MTG Modern",pioneer:"MTG Pioneer",pauper:"MTG Pauper",standard:"MTG Standard",ptcg:"Pokemon TCG",ygo:"Yu-Gi-Oh",ygg:"Yu-Gi-Oh Genesys",yge:"Yu-Gi-Oh Edison format",rb:"Riftbound",op:"One Piece TCG"};
+const GUIDE_WORDS={modern:"MTG Modern",pioneer:"MTG Pioneer",pauper:"MTG Pauper",standard:"MTG Standard",ptcg:"Pokemon TCG",ygo:"Yu-Gi-Oh",ygg:"Yu-Gi-Oh Genesys",ygc:"Yu-Gi-Oh Genesys",yge:"Yu-Gi-Oh Edison format",rb:"Riftbound",op:"One Piece TCG"};
 function guidesHtml(r,a){const rank=r.rows.indexOf(a);if(rank<0||rank>=32)return"";
   const g=(GUIDES&&GUIDES[r.fk])||{},lc=a.name.toLowerCase(),dk=Object.entries(g.decks||{}).filter(([k])=>k.toLowerCase()===lc).flatMap(([,v])=>v);
   const q=encodeURIComponent(`${GUIDE_WORDS[r.fk]||r.F.label} ${a.name.replace(/\s*\([A-Z0-9]+-\d+\)$/,"")} deck`);
@@ -1623,7 +1633,7 @@ function rotInfo(n){const m=cardMeta(n);if(!m.rot||!REAL||!REAL.rotation)return 
   if(d<new Date(END.getTime()+7*DAY))return null;
   const when=ri.confirmed?fmtDate(d):d.toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
   return{date:d,short:ri.confirmed?`Rotates ${when}`:`Expected to rotate ${when}`,title:`${ri.label}${ri.confirmed?"":" (not yet confirmed)"}: leaves the format ${ri.confirmed?"on":"around"} ${ri.confirmed?fmtDate(d)+", "+d.getUTCFullYear():when}`}}
-const isGenesys=()=>state.format==="ygg";
+const isGenesys=()=>state.format==="ygg"||state.format==="ygc";
 const ptsOf=n=>{const p=cardMeta(n).points;return typeof p==="number"?p:0};
 const ptsTag=n=>{if(!isGenesys())return"";const p=ptsOf(n);return p?` <span class="ptstag" title="Genesys points per copy">${p} pt${p===1?"":"s"}</span>`:""};
 function listPoints(main,sb){let t=0;for(const m of [main,sb])m&&m.forEach((k,n)=>t+=k*ptsOf(n));return t}
@@ -1702,10 +1712,10 @@ function renderDeckPanel(){
     const g=gameOf(state.format),fm=g==="ptcg"?[["ptcgl","Pokémon TCG Live","Pokémon, Trainer and Energy sections with set codes."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card."]]
       :g==="op"?[["optext","OPTCGSim and Limitless","One line per card: count x card number, leader first."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card."]]
       :g==="rb"?[["rbtext","Decklist","Champion, main deck, battlefields, runes and sideboard sections."],["csv","Spreadsheet (CSV)","One row per card with its zone."]]
-      :g==="ygo"?[["ydk","YDK file","Paste into a .ydk file for EDOPro, Dueling Book and most deck builders."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card with its deck."]]
+      :g==="ygo"?[["ydk","YDK file","For EDOPro, Dueling Book and most deck builders: download it, or paste into a .ydk file."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card with its deck."]]
       :[["mtgo","MTGO and most deck sites","Main deck, a blank line, then the sideboard."],["arena","MTG Arena","Deck and Sideboard headings."],["text","Readable list","Grouped by card type, for sharing in chat."],["csv","Spreadsheet (CSV)","One row per card with its board."]];
-    body=`<div class="exports">${fm.map(([k,t,d])=>`<div class="exp"><div class="exphead"><span><b>${t}</b><span class="muted"> · ${d}</span></span><button class="ghost" data-copy="exp-${k}">Copy</button></div><textarea id="exp-${k}" readonly rows="6" aria-label="${t} export">${esc(exportText(L,k))}</textarea></div>`).join("")}
-      <p class="samplenote" id="copy-msg" role="status">Downloads are blocked inside this page, so copy the text and paste it where you need it.</p></div>`;
+    body=`<div class="exports">${fm.map(([k,t,d])=>`<div class="exp"><div class="exphead"><span><b>${t}</b><span class="muted"> · ${d}</span></span><span class="expbtns"><button class="ghost" data-copy="exp-${k}">Copy</button><button class="ghost dlbtn" data-dl="${k}">Download${k==="ydk"?" .ydk":k==="csv"?" .csv":""}</button></span></div><textarea id="exp-${k}" readonly rows="6" aria-label="${t} export">${esc(exportText(L,k))}</textarea></div>`).join("")}
+      <p class="samplenote" id="copy-msg" role="status"><span class="nodl">Copy the text and paste it where you need it.</span><span class="dlnote">Copy the text, or download it as a file.</span></p></div>`;
   }
   const lb=listBans(L.main,L.sb,L.date),warn=lb.length?`<p class="banwarn" role="note">${lb.every(x=>x.b.later)?"Legal when played, but ":""}${lb.length===1?"1 card":lb.length+" cards"} in this list ${lb.every(x=>x.b.later)?"have since been":"break the current"} ${lb.every(x=>x.b.later)?"banned":"ban list"}: ${lb.map(x=>`<b>${CL(x.n)}</b> (${esc(x.b.hard?x.b.text.charAt(0).toLowerCase()+x.b.text.slice(1):"over the "+x.b.limit+"-copy limit")})`).join(", ")}.</p>`:"";
   const gp=isGenesys()?listPoints(L.main,L.sb):null,pwarn=gp===null?"":`<p class="ptsnote${gp>100?" over":""}" role="note">Genesys points: <b>${gp}</b> of 100${gp>100?" (over the cap)":""}${L.avg?" for the average list":""}.</p>`;
@@ -1729,12 +1739,17 @@ function handAction(act,idx){const L=currentList();
   else if(act==="bottom"&&HAND.toBottom&&HAND.replace){const c=HAND.hand[idx];if(c.swapped)return;HAND.lib.push(c.n);HAND.hand[idx]={n:HAND.lib.shift(),t:0,swapped:true};HAND.toBottom--;if(!HAND.toBottom)HAND.replace=false}
   else if(act==="bottom"&&HAND.toBottom){const [c]=HAND.hand.splice(idx,1);HAND.lib.push(c.n);HAND.toBottom--}
   renderDeckPanel()}
+/* "Best finish": a top finish first, then the placement itself (1st, 2nd, Top 4, Top 8...), then match record,
+   with bigger events winning ties. Formats without match records (Yu-Gi-Oh!) still rank by placement. */
+function finishScore(k,D){const m=/^(\d+)(?:st|nd|rd|th)\b|^Top (\d+)/.exec(k.res||""),pr=m?+(m[1]||m[2]):0;
+  return(k.top?1e6:0)+(pr?(1000-Math.min(pr,999))*100:0)+((k.w||0)-(k.l||0))*5+Math.log10((D.evSize&&D.evSize[k.e])||1)}
 function filteredLists(){const D=DECK,s=state.listSort,score=L=>L.score??0,pl=state.listPlayer.trim().toLowerCase(),card=state.listCard;
   const base=D.lists.filter(L=>(!pl||(L.player||"").toLowerCase().includes(pl))&&(!card||L.main.has(card)||L.sb.has(card)));
   return base.sort(s==="best"?(x,y)=>score(y)-score(x)||y.date-x.date:s==="spicy"?(x,y)=>y.dist-x.dist:s==="stock"?(x,y)=>x.dist-y.dist:s==="player"?(x,y)=>(x.player||"").localeCompare(y.player||"",undefined,{sensitivity:"base"})||y.date-x.date:(x,y)=>y.date-x.date)}
 function renderBrowser(){
+  if(G().casual&&state.listSort==="best")state.listSort="new";
   const D=DECK,cardNames=[...new Set([...D.a.cards.map(c=>c[0]),...(D.a.sb||SB[D.a.id]||[]).map(c=>c[0])])].sort();
-  $("#browser").innerHTML=`<div class="phead"><h2>Decklists</h2><label class="msort">Sort <select id="lsort"><option value="new">Newest</option><option value="best">Best finish</option><option value="player">Player A–Z</option><option value="spicy">Spiciest</option><option value="stock">Closest to average</option></select></label></div>
+  $("#browser").innerHTML=`<div class="phead"><h2>Decklists</h2><label class="msort">Sort <select id="lsort"><option value="new">Newest</option>${G().casual?"":'<option value="best">Best finish</option>'}<option value="player">Player A–Z</option><option value="spicy">Spiciest</option><option value="stock">Closest to average</option></select></label></div>
     <div class="lfilters">${D.r.real?`<input class="search" id="lplayer" type="search" placeholder="Player name" aria-label="Filter decklists by player" value="${esc(state.listPlayer)}">`:""}
       <input class="search" id="lcard" type="search" list="lcard-list" placeholder="Runs a card…" aria-label="Filter decklists by card" value="${esc(state.listCard)}"><datalist id="lcard-list">${cardNames.map(n=>`<option value="${esc(n)}">`).join("")}</datalist></div>
     <div class="spicekey">${SPICE_TIERS.map((t,i)=>`<span>${meterHtml(i)} ${t[0]}</span>`).join("")}</div>
@@ -1875,6 +1890,11 @@ document.addEventListener("click",e=>{
   else if(t.dataset.more){state.listShow+=10;renderBrowserList()}
   else if(t.dataset.hand){handAction(t.dataset.hand)}
   else if(t.dataset.hcard!==undefined){if(HAND&&HAND.toBottom)handAction("bottom",+t.dataset.hcard)}
+  else if(t.dataset.dl&&DLS){const k=t.dataset.dl,ta=document.getElementById("exp-"+k),msg=$("#copy-msg");
+    const base=`${DECK&&DECK.a?DECK.a.name:"Deck"} - ${FORMATS[state.format].short||FORMATS[state.format].label}`.replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g," ").trim();
+    const ext=k==="ydk"?"ydk":k==="csv"?"csv":"txt",save=fn=>DLS.save({filename:fn,data:ta.value});
+    const fail=e=>{const c=e&&e.code;msg.textContent=c==="declined"?"Download cancelled.":c==="rate_limited"?"Another download is still waiting for an answer.":c==="host_unavailable"?"This app can't save files. Open the page in a browser, or use Copy.":"Downloads aren't available here. Use Copy instead."};
+    save(`${base}.${ext}`).then(()=>{msg.textContent="Saved."},e=>{if(e&&e.code==="rejected_extension"&&ext==="ydk")return save(`${base}.ydk.txt`).then(()=>{msg.textContent="Saved as a .ydk.txt file. Remove the .txt from the end of its name so EDOPro or your deck builder opens it."},fail);fail(e)})}
   else if(t.dataset.copy){const ta=document.getElementById(t.dataset.copy),msg=$("#copy-msg");const ok=()=>{msg.textContent="Copied. Paste it wherever you need it."};const fail=()=>{ta.hidden=false;ta.focus();ta.select();msg.textContent="Couldn't copy automatically. The text is selected: press Ctrl+C or ⌘C."};try{navigator.clipboard.writeText(ta.value).then(ok,fail)}catch(_){fail()}}
   else if(t.dataset.dsort){const k=t.dataset.dsort;state.dsort=state.dsort.key===k?{key:k,dir:-state.dsort.dir}:{key:k,dir:k==="name"?1:-1};renderDecks(R)}
   else if(t.id==="copy-list-legacy"){const msg=$("#copy-msg");const done=()=>{msg.textContent="Copied. Paste it into MTGO, Arena or a deck builder."};const fail=()=>{const ta=$("#list-text");ta.hidden=false;ta.select();msg.textContent="Couldn't copy automatically. The list is selected below: press Ctrl+C or ⌘C."};try{navigator.clipboard.writeText(LIST_TEXT).then(done,fail)}catch(_){fail()}}
@@ -1920,9 +1940,10 @@ let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(sta
 render();
 loadPlans().then(()=>{if(state.view==="decks"&&R!==undefined)render()});
 loadPrices().then(()=>{if(PRICES&&R!==undefined)render()});
+let DLS=null;(async()=>{try{DLS=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(_){DLS=null}if(DLS)document.body.classList.add("can-dl")})();
 loadUpdates().then(()=>{if(R!==undefined)render()});
 loadGuides().then(()=>{if(state.view==="decks"&&R!==undefined)render()});
 loadCardImages().then(()=>{if(["decks","dotw"].includes(state.view)&&R!==undefined)render()});
-(async()=>{const order=[state.format,...["modern","pioneer","pauper","standard","ptcg","ygo","ygg","yge","rb","op"].filter(f=>f!==state.format)];
+(async()=>{const order=[state.format,...["modern","pioneer","pauper","standard","ptcg","ygo","ygg","ygc","yge","rb","op"].filter(f=>f!==state.format)];
   for(const f of order){await loadReal(f);if(f===state.format){R=null;render()}}})();
 </script>

@@ -212,7 +212,7 @@ def main():
     jobs = {
         "mtg": ("", lambda: magic(f"{d}/card_types.json", f"{d}/card_aliases.json")),
         "ptcg": ("ptcg:", lambda: pokemon(f"{d}/ptcg_cards.json")),
-        "ygo": ("ygo:", lambda: yugioh(f"{d}/ygo_cards.json", f"{d}/ygg_cards.json", f"{d}/yge_cards.json")),
+        "ygo": ("ygo:", lambda: yugioh(f"{d}/ygo_cards.json", f"{d}/ygg_cards.json", f"{d}/yge_cards.json", f"{d}/ygc_cards.json")),
         "rb": ("rb:", lambda: riftbound(f"{d}/rb_cards.json")),
         "op": ("op:", lambda: onepiece(f"{d}/op_cards.json")),
     }

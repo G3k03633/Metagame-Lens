@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Daily data refresh: rebuilds Magic (Modern, Pioneer, Pauper, Standard), Pokémon, Yu-Gi-Oh! (TCG, Genesys and Edison), Riftbound and One Piece data.
+# Daily data refresh: rebuilds Magic (Modern, Pioneer, Pauper, Standard), Pokémon, Yu-Gi-Oh! (TCG, Genesys, casual Genesys and Edison), Riftbound and One Piece data.
 # Usage: pipeline/update.sh [work dir]   (run from anywhere; default work dir /tmp/mlens)
 # Leaves fresh data/*.gz.b64.txt, updated card caches and any new data/cards sheets in the repo.
 set -euo pipefail
@@ -66,6 +66,14 @@ python3 -I ygo_build.py --cache ../data/cache/yge --since "$YE_SINCE" --until "$
 python3 -I site_data.py --raw ../data/yge.raw.json --types ../data/yge_cards.json --out ../data/yge.json
 gzip -9 -k -f ../data/yge.json && base64 -w0 ../data/yge.json.gz > ../data/yge.gz.b64.txt
 
+# Yu-Gi-Oh! Genesys casual: YGOPRODeck "Genesys Decks" uploads (cached in data/cache/ygc), dated by upload and named by
+# their cards' archetypes. Uploads older than a year only say "1 year ago", so the site keeps the last 330 days.
+YC_SINCE=$(date -u -d "$TODAY -330 days" +%F)
+python3 -I -u ygo_fetch.py --cache ../data/cache/ygc --since "$YC_SINCE" --casual
+python3 -I ygo_build.py --cache ../data/cache/ygc --since "$YC_SINCE" --until "$TODAY" --types ../data/ygc_cards.json --out ../data/ygc.raw.json --casual
+python3 -I site_data.py --raw ../data/ygc.raw.json --types ../data/ygc_cards.json --out ../data/ygc.json
+gzip -9 -k -f ../data/ygc.json && base64 -w0 ../data/ygc.json.gz > ../data/ygc.gz.b64.txt
+
 # Riftbound: BoundRift events with 32+ players (cached in data/cache/rb); card details from Riftcodex.
 python3 -I -u riftbound_fetch.py --cache ../data/cache/rb --since "$YG_SINCE" | tail -2
 python3 -I riftbound_build.py --cache ../data/cache/rb --since "$YG_SINCE" --until "$TODAY" --cards "$WORK/riftcodex.json" --types ../data/rb_cards.json --out ../data/rb.raw.json | head -1
@@ -79,6 +87,8 @@ gzip -9 -k -f ../data/rb.json && base64 -w0 ../data/rb.json.gz > ../data/rb.gz.b
 "$IMGPY" -I -u card_images.py --append --urls ../data/ygg_cards.json --prefix "ygo:" --raw ../data/ygg.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
 "$IMGPY" -I -u card_images.py --append --urls ../data/yge_cards.json --prefix "ygo:" --raw ../data/yge.raw.json \
+  --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
+"$IMGPY" -I -u card_images.py --append --urls ../data/ygc_cards.json --prefix "ygo:" --raw ../data/ygc.raw.json --min-decks 3 \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true
 "$IMGPY" -I -u card_images.py --append --urls ../data/rb_cards.json --prefix "rb:" --raw ../data/rb.raw.json \
   --cache "$WORK/images" --out ../data/cards | grep -v '^skip' || true

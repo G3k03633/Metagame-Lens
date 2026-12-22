@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--prefix", default="", help="index key prefix for this game, e.g. ptcg: or ygo:")
     ap.add_argument("--append", action="store_true",
                     help="keep the existing index.json in --out and only add sheets for cards it lacks (daily updates)")
+    ap.add_argument("--min-decks", type=int, default=1, help="only cards in at least this many decks (saves space for big casual pools)")
     a = ap.parse_args()
     cache, out = Path(a.cache), Path(a.out)
     cache.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
@@ -40,7 +41,7 @@ def main():
         for d in json.loads(Path(p).read_text(encoding="utf-8"))["decks"]:
             for _, n in d["main"] + d["side"]:
                 counts[n] = counts.get(n, 0) + 1
-    counts = {a.prefix + n: k for n, k in counts.items()}
+    counts = {a.prefix + n: k for n, k in counts.items() if k >= a.min_decks}
     names = sorted(counts, key=lambda n: -counts[n])
     old = {}
     if a.append and (out / "index.json").exists():
